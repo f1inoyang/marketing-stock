@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0b1018">
   <meta name="color-scheme" content="dark">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://marketing-stock-briefs.f1inoyang.chatgpt.site; script-src 'sha256-hULyCC5Kb6OpivH2YaBXgELETLMS2ZTXCaC5UDsZ5Hg='; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://marketing-stock-briefs.f1inoyang.chatgpt.site; script-src 'sha256-erkk7NgSruDU1CCqFuLHB775EHHdis0h6LKZDzTJVF0='; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <title>Marketing Stock · Bursa Malaysia</title>
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSI+CiAgPHBhdGggZD0iTTIgMjRIOUwxNSA4TDIxIDMyTDI3IDE2SDM3IiBzdHJva2U9IiMyOGRiYjkiIHN0cm9rZS13aWR0aD0iNC42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSIzMyIgY3k9IjciIHI9IjMiIGZpbGw9IiMyOGRiYjkiLz4KPC9zdmc+Cg==">
   <style>:root{color-scheme:dark;--page:#0b1018;--panel:#111822;--edge:#243041;--text:#edf4fc;--dim:#9aaac0;--muted:#8597ad;--mint:#2ad8b4;--pink:#ff788d;--gold:#ffba64;--mono:"SF Mono",Menlo,Consolas,monospace;font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;color:var(--text);background:var(--page);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
@@ -21,6 +21,42 @@
 @media(max-width:910px){.wrap{width:92%}.layout{grid-template-columns:1fr}.left{gap:13px}#stocks{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.exchange{display:none}#market .row{flex-wrap:nowrap}.stock small span{white-space:normal}.stock small{font-size:12px}.timeline-list{max-height:none}.key{flex-wrap:wrap;gap:8px}.key p{order:3;flex-basis:100%}.key .source{margin-left:auto}.top{gap:14px}.panel{padding:20px}.clock{font-size:11px}.top{height:64px}.brand{font-size:21px}.overview{margin:21px 0 16px}.event p{font-size:14px}.timeline-list{padding:0 17px}.filters{padding:16px 17px}.updates{gap:7px}}
 @media(max-width:640px){.overview{align-items:flex-start;flex-direction:column;gap:7px}.updates{padding-left:4px;font-size:11px}.clock{display:none}#langs{margin-left:auto}.brand{font-size:19px;gap:7px}.brand img{width:29px}.top{height:60px;gap:5px}#langs button{padding:4px 6px;min-width:34px}h1{font-size:22px}.stock{padding:12px}.badge{display:none}.stockhead{font-size:13px}.code{font-size:11px}.numbers{margin:10px 0 3px;gap:6px}.value{font-size:24px}.numbers svg{height:30px}.stock small{font-size:10.5px}.tiny{font-size:11px;gap:5px}.tiny strong{font-size:12px}#stocks{gap:9px}.key{padding:12px 14px}#focus{margin:12px 0}.layout,.left{gap:12px}.title{font-size:16px}.panel{padding:16px}.metric:not(:first-child){padding-left:11px}.metric b{font-size:22px}.metric span,.unit,.sub{font-size:11px}.metric em{margin-right:4px;width:7px;height:7px}.metrics{gap:8px}.charthead{align-items:start;margin-bottom:17px;flex-wrap:wrap;gap:3px}.charthead .unit{flex-basis:100%}.graph{height:191px}.bars{right:33px}.guide{right:33px}.guide span{right:-33px;width:32px;font-size:10px}.bar span{font-size:10px}.reportfoot{gap:7px}.row{gap:7px}#market .row{flex-wrap:wrap;gap:12px}.quotes{gap:6px;flex-wrap:wrap}.quotes a{min-height:35px}.event p{font-size:13px}.event time{font-size:10px}footer.wrap{flex-direction:column;gap:6px;font-size:11px}.tag{font-size:10px}}
 @media(max-width:370px){.wrap{width:94%}.brand{font-size:17px}.brand img{width:26px}.stock{padding:10px}.value{font-size:21px}.stockhead{font-size:12px}.code{font-size:10px}.panel{padding:12px}.metric b{font-size:19px}.metric:not(:first-child){padding-left:8px}.metric span{font-size:10.5px}.metrics{gap:5px}.stock small{font-size:10px}.bar span{font-size:9px}.event{padding-left:14px}.filters{padding:13px}.timeline-list{padding:0 13px}}
+
+/* Page fetch time and issuer check times are independent. */
+.overview{display:grid;grid-template-columns:1fr auto auto;column-gap:19px}
+#status{display:grid;justify-items:end;gap:2px;line-height:1.45}
+.updates{color:#d1deef;gap:9px}
+.updates.pending i{background:#82adff;box-shadow:0 0 0 4px #82adff15}
+.interval{font-size:11px;color:var(--muted)}
+#refresh{min-height:40px;display:flex;align-items:center;justify-content:center;gap:7px;padding:8px 15px;font-weight:600;font-size:13px;color:#072625;background:var(--mint);border:1px solid #5fe8d0;border-radius:9px;white-space:nowrap}
+#refresh:hover{color:#042320;background:#52e6c8}
+#refresh:disabled{cursor:progress;opacity:.74}
+#refresh:disabled .ico{animation:spin .96s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#refresh:disabled .ico{animation:none}}
+.checked{display:flex;align-items:center;gap:7px;padding-top:9px;margin-top:10px;border-top:1px solid #2a374740;font-size:11px;color:#a9bcce}
+.checked:before{content:"";width:6px;height:6px;background:var(--mint);border-radius:50%;flex:none}
+.checked.delayed{color:var(--gold)}
+.checked.delayed:before{background:currentColor}
+.key p{overflow-wrap:anywhere}
+@media(max-width:930px){
+ .overview{grid-template-columns:1fr auto;gap:9px;align-items:center}
+ #status{grid-row:2;grid-column:1/-1;justify-items:start;gap:3px;padding-left:3px}
+ .updates{padding-left:0}
+ #refresh{font-size:12px;padding:7px 12px}
+ h1{font-size:21px}
+}
+@media(max-width:640px){
+ #status{padding-left:2px}
+ .updates{max-width:100%;display:block;overflow-wrap:anywhere;font-size:11.5px}
+ .updates i{margin-right:8px}
+ .checked{font-size:10px;letter-spacing:-.1px;gap:5px;padding-top:7px;margin-top:7px}
+ .overview{margin:17px 0 14px}
+ #refresh{padding:7px 11px;min-height:38px}
+ .interval{font-size:10.5px}
+ .event .row{flex-wrap:wrap}
+}
+@media(max-width:380px){h1{font-size:18px}#refresh{gap:5px;padding:7px 10px}.overview{column-gap:6px}}
 </style>
 </head>
 <body>
@@ -42,7 +78,7 @@
 <symbol id="CalendarDays" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></symbol>
 <symbol id="FileText" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
 <symbol id="Globe2" viewBox="0 0 24 24"><path d="M21.54 15H17a2 2 0 0 0-2 2v4.54"/><path d="M7 3.34V5a3 3 0 0 0 3 3a2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17"/><path d="M11 21.95V18a2 2 0 0 0-2-2a2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05"/><circle cx="12" cy="12" r="10"/></symbol>
-<symbol id="BookOpen" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol></svg>
+<symbol id="BookOpen" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol><symbol id="RefreshCw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol></svg>
   <header><div class="wrap top">
     <a class="brand" href="./"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSI+CiAgPHBhdGggZD0iTTIgMjRIOUwxNSA4TDIxIDMyTDI3IDE2SDM3IiBzdHJva2U9IiMyOGRiYjkiIHN0cm9rZS13aWR0aD0iNC42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSIzMyIgY3k9IjciIHI9IjMiIGZpbGw9IiMyOGRiYjkiLz4KPC9zdmc+Cg==" width="35" height="35" alt="">Marketing Stock</a>
     <span class="exchange">Bursa Malaysia</span>
@@ -53,7 +89,11 @@
     </div>
   </div></header>
   <main class="wrap">
-    <div class="overview"><h1 id="heading"></h1><span id="status" role="status"></span></div>
+    <div class="overview">
+      <h1 id="heading"></h1>
+      <span id="status" role="status" aria-atomic="true"></span>
+      <button type="button" id="refresh" aria-controls="stocks timeline"><svg class="ico" aria-hidden="true"><use href="#RefreshCw"/></svg><span>刷新公告</span></button>
+    </div>
     <div id="stocks" role="group"></div>
     <div id="focus"></div>
     <div class="layout">
@@ -190,6 +230,8 @@ const reviewed = Object.fromEntries(Object.entries(selection).map(([code,list]) 
 
 const feedURL = 'https://marketing-stock-briefs.f1inoyang.chatgpt.site/api/briefs'
 const refreshInterval = 15 * 60 * 1000
+const maxSourceAge = 75 * 60 * 1000
+const cacheName = 'marketing-stock.public-filings.v1'
 const tickerColours = ['#2ad8b4','#82adff','#b8a0ff','#ffbd66']
 const categories = {
   '股东变动':['Shareholding','#88b8ff'], '停复牌':['Trading halt / restart','#ff8899'],
@@ -209,7 +251,10 @@ const percent = n => (n > 0 ? '+' : '') + n.toFixed(1).replace('-','−') + '%'
 const query = new URL(location.href).searchParams
 let lang = query.get('lang') === 'en' ? 'en' : 'zh'
 let current = companies.find(c => c.code === query.get('stock')) || companies[0]
-let quarter = 4, filter = '', count = 7, state = 'checking', cutOff = null, latest = new Map()
+let quarter = 4, filter = '', count = 7
+const latest = new Map()
+let busy=false, lastRead=0, failed=new Set(), feedback='', retries=0, timer, due=0, active
+let refreshing=false, backoff=false, waiting=false
 const tr = (zh,en) => lang === 'en' ? en : zh
 const category = k => tr(k,categories[k][0])
 const links = item => `<div class="links">${external(item.url,item.mirror ? tr('交易所原文','Bursa filing') : tr('公告全文','Read filing'))}${item.mirror ? external(item.mirror,tr('公告副本','Filing copy')) : ''}</div>`
@@ -219,14 +264,48 @@ function list(){
   for(const item of reviewed[current.code]) all.set(item.id,item)
   return [...all.values()].sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt))
 }
+function briefTime(time){
+  const local=calendar.format(new Date(time))
+  return local.slice(0,10)===stamp(Date.now()).slice(0,10)?local.slice(11):local.slice(5,16)
+}
+function sourceLate(row){
+  return !row?.checkedAt || row.stale || Date.now()-Date.parse(row.checkedAt)>maxSourceAge
+}
 function status(){
-  const row = selected()
-  const available = state === 'loaded' && row
-  const fresh = available && !row.stale && row.checkedAt && Date.now() - Date.parse(row.checkedAt) <= 2*refreshInterval
-  const note = fresh ? tr('公告核查','Filings checked')+' '+stamp(row.checkedAt) :
-    available ? tr('缓存公告','Cached filings')+' '+stamp(row.checkedAt || cutOff) :
-    tr('精选公告截至','Selected filings as of')+' '+stamp(reviewedAt)
-  $('#status').innerHTML = `<span class="updates ${fresh?'ok':''}"><i></i>${esc(note)} MYT <span>· ${state === 'checking' ? tr('检查中','Checking') : tr('每 15 分钟检查','Checked every 15 min')}</span></span>`
+  let delayed=false
+  for(const {code} of companies){
+    const row=latest.get(code)
+    const stale=sourceLate(row), fallback=failed.has(code)
+    const label=$('[data-check="'+code+'"]')
+    const text=!row?.checkedAt ?
+      (busy&&!row?tr('读取中','Loading'):tr('精选存档','Selected')) :
+      fallback ? tr('缓存','Cached') : stale ? tr('核查延迟','Delayed') : tr('公告核查','Checked')
+    label.classList.toggle('delayed',stale||fallback)
+    label.textContent=text+(busy&&!row?'':' '+(row?.checkedAt?briefTime(row.checkedAt):stamp(reviewedAt).slice(5,16)))
+    label.title=stamp(row?.checkedAt||reviewedAt)+' MYT'
+    if(stale)delayed=true
+  }
+  const hint=tr('每 15 分钟读取公告 · 季报单独核对','Filings refresh every 15 min · Quarterly results reviewed separately')
+  const success=lastRead?tr('页面读取 ','Page fetched ')+briefTime(lastRead)+' MYT':''
+  const trouble=failed.size===companies.length
+  const issue=trouble ?
+    (latest.size?tr('读取失败，保留缓存','Unavailable · Showing cache'):tr('读取失败，仅显示精选存档','Unavailable · Selected filings only')) :
+    failed.size?tr('部分公告读取失败','Partial update') :
+    backoff?tr('部分来源异常','Source unavailable'):
+    refreshing?tr('正在逐家核查公告','Checking sources'):
+    delayed?tr('来源核查延迟','Source check delayed'):''
+  const label=busy?tr('正在读取公告','Fetching filings'):issue||
+    (feedback==='same'?tr('已刷新，公告无变化','Refreshed · No changes'):feedback==='changed'?tr('公告已更新','Filings updated'):'')
+  const note=[label,success].filter(Boolean).join(' · ')
+  const detail=failed.size||backoff?tr('当前记录已保留，稍后自动重试','Keeping available records · Retrying automatically'):
+    refreshing?tr('核查期间自动读取进度','Updates appear as each check finishes'):hint
+  const markup=`<span class="updates ${busy?'pending':issue?'':'ok'}"><i></i>${esc(note)}</span><span class="interval">${detail}</span>`
+  if($('#status').innerHTML!==markup)$('#status').innerHTML=markup
+  const button=$('#refresh')
+  button.disabled=busy
+  button.setAttribute('aria-busy',String(busy))
+  button.title=tr('读取四家公司的最新公开公告摘要','Fetch the latest available summaries for all four companies')
+  $('#refresh span').textContent=busy?tr('读取中','Loading'):failed.size?tr('重试','Retry'):tr('刷新公告','Refresh')
 }
 
 function sparkline(rows,color){
@@ -248,7 +327,8 @@ function cards(){
       <span class="stockhead"><span class="badge">${c.symbol[0]}</span><strong>${c.symbol}</strong><span class="code">${c.code}</span></span>
       <span class="numbers"><span class="value">${money(r.revenue)}</span>${sparkline(rows,color)}</span>
       <span class="tiny"><strong style="color:${color}">${percent(change)}</strong>${tr('环比','QoQ')}</span>
-      <small>${tr('2026.09 季营收 · 百万令吉','Sep ’26 qtr revenue · RM m')}</small></button>`
+      <small>${tr('2026.09 季营收 · 百万令吉','Sep ’26 qtr revenue · RM m')}</small>
+      <span class="checked" data-check="${c.code}"></span></button>`
   }).join('')
 }
 
@@ -353,6 +433,8 @@ document.addEventListener('click',e=>{
     quarter=Number(button.dataset.quarter)
     quarterly()
     document.querySelector('[data-quarter="'+quarter+'"]').focus({preventScroll:true})
+  }else if(button.id==='refresh'){
+    refresh(true)
   }else if(button.id==='more'){
     const ul=$('.timeline-list'),top=ul.scrollTop,last=ul.children.length
     count+=7
@@ -375,54 +457,134 @@ function validTime(t){
   return typeof t==='string' && Number.isFinite(Date.parse(t)) && Date.parse(t)<=Date.now()+300000
 }
 function safeEvent(e){
-  if(!e || !/^klse-ann-\d+$/.test(e.id) || !validTime(e.publishedAt))return false
+  if(!e || typeof e.id!=='string'||!/^klse-ann-\d{1,20}$/.test(e.id) || !validTime(e.publishedAt))return false
   if(typeof e.zh!=='string' || typeof e.en!=='string' || !e.zh || !e.en || e.zh.length>600 || e.en.length>800)return false
-  return e.url==='https://www.klsescreener.com/v2/announcements/view/'+e.id.slice(9) && Object.hasOwn(categories,e.category)
+  return e.url==='https://www.klsescreener.com/v2/announcements/view/'+e.id.slice(9) && typeof e.category==='string' && Object.hasOwn(categories,e.category)
 }
-let busy=false, lastCheck=0
-async function refresh(){
-  if(busy)return
-  busy=true
-  lastCheck=Date.now()
-  try{
-    const result=await fetch(feedURL,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(13000)})
-    if(!result.ok)throw Error()
-    const data=await result.json()
-    if(!validTime(data.asOf) || !Array.isArray(data.companies))throw Error()
-    const next=new Map()
-    for(const company of companies){
-      const entry=data.companies.find(c=>c?.code===company.code && c.symbol===company.symbol)
-      if(!entry || !Array.isArray(entry.events))continue
-      next.set(entry.code,{
-        checkedAt:validTime(entry.checkedAt)?entry.checkedAt:null,
-        stale:entry.stale!==false,events:entry.events.filter(safeEvent).slice(0,100)
-      })
-    }
-    latest=next
-    cutOff=data.asOf
-    state='loaded'
-  }catch{
-    latest=new Map()
-    state='offline'
-  }finally{
-    busy=false
-    const scroll=$('.timeline-list')?.scrollTop||0
-    status()
-    focusNote()
-    timeline()
-    $('.timeline-list').scrollTop=scroll
+// Only save validated public records. Ignore incomplete, mismatched, or older
+// issuer snapshots independently so a single bad ticker cannot erase the rest.
+function normalize(entry,company,received){
+  if(entry?.code!==company.code||entry.symbol!==company.symbol||!validTime(received))return
+  if(!Array.isArray(entry.events)||!entry.events.length||entry.events.length>100||!entry.events.every(safeEvent))return
+  if(new Set(entry.events.map(e=>e.id)).size!==entry.events.length)return
+  if(entry.checkedAt!=null&&!validTime(entry.checkedAt))return
+  return {
+    code:company.code,symbol:company.symbol,checkedAt:entry.checkedAt||null,received,
+    stale:entry.stale===true,
+    events:entry.events.map(({id,category,publishedAt,url,zh,en})=>({id,category,publishedAt,url,zh,en}))
   }
 }
-function clock(){ $('#clock').textContent=calendar.format(new Date()).slice(11) }
+function restore(){
+  try{
+    const saved=JSON.parse(localStorage.getItem(cacheName))
+    if(!Array.isArray(saved))return
+    for(const c of companies){
+      const item=saved.find(x=>x?.code===c.code)
+      const row=normalize(item,c,item?.received)
+      if(row){
+        latest.set(c.code,row)
+        lastRead=Math.max(lastRead,Date.parse(row.received))
+      }
+    }
+  }catch{}
+}
+function displayData(){
+  const scroll=$('.timeline-list')?.scrollTop||0
+  const focus=document.activeElement
+  const link=focus?.closest('#timeline a')?.href
+  focusNote()
+  timeline()
+  $('.timeline-list').scrollTop=scroll
+  const target=link ? [...document.querySelectorAll('#timeline a')].find(a=>a.href===link)
+    : ['more','category'].includes(focus?.id)?document.getElementById(focus.id):null
+  target?.focus({preventScroll:true})
+}
+function schedule(ms){
+  clearTimeout(timer)
+  due=Date.now()+ms
+  timer=setTimeout(()=>{
+    if(!document.hidden)refresh()
+  },ms)
+}
+async function refresh(manual=false){
+  if(busy)return
+  clearTimeout(timer)
+  busy=true
+  feedback=''
+  status()
+  const initialRead=!latest.size
+  let changed=false, delay=refreshInterval
+  const controller=new AbortController()
+  active=controller
+  const timeout=setTimeout(()=>controller.abort(),15000)
+  try{
+    const url=new URL(feedURL)
+    url.searchParams.set('t',String(Date.now()))
+    const result=await fetch(url,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:controller.signal})
+    if(!result.ok)throw Error()
+    const data=await result.json()
+    if(!validTime(data?.asOf)||!Array.isArray(data.companies))throw Error()
+    const now=new Date().toISOString()
+    failed=new Set()
+    for(const c of companies){
+      const item=data.companies.find(x=>x?.code===c.code)
+      const next=normalize(item,c,now)
+      const old=latest.get(c.code)
+      if(!next || old?.checkedAt && (!next.checkedAt || Date.parse(next.checkedAt)<Date.parse(old.checkedAt))){
+        failed.add(c.code)
+        continue
+      }
+      if(!old || JSON.stringify(next.events)!==JSON.stringify(old.events))changed=true
+      latest.set(c.code,next)
+    }
+    if(failed.size===companies.length)throw Error()
+    lastRead=Date.now()
+    try{localStorage.setItem(cacheName,JSON.stringify([...latest.values()]))}catch{}
+    feedback=initialRead?'':changed?'changed':manual?'same':''
+    refreshing=data.refreshing===true
+    backoff=data.delayed===true
+    const retry=Number(data.retryAfterMs)
+    waiting=refreshing || retry>0
+    if(waiting)delay=Number.isFinite(retry)&&retry>0 ? Math.max(1000,Math.min(retry,refreshInterval)) : 23000
+    else if(!backoff && Number.isFinite(data.nextReadMs) && data.nextReadMs>=0)
+      delay=Math.max(1000,Math.min(data.nextReadMs,refreshInterval))
+    else if(backoff)delay=60000
+  }catch{
+    failed=new Set(companies.map(c=>c.code))
+    waiting=refreshing=backoff=false
+  }finally{
+    clearTimeout(timeout)
+    busy=false
+    active=null
+    if(failed.size){
+      delay=Math.min(delay,30000*2**Math.min(4,retries))
+      retries++
+    }else retries=0
+    schedule(delay)
+    status()
+    if(changed)displayData()
+  }
+}
+function clock(){
+  $('#clock').textContent=calendar.format(new Date()).slice(11)
+}
+function resume(){
+  if(!document.hidden && (Date.now()>=due||failed.size||waiting&&Date.now()-lastRead>23000))refresh()
+}
+restore()
 clock()
 render()
 refresh()
 setInterval(clock,1000)
-setInterval(refresh,refreshInterval)
-document.addEventListener('visibilitychange',()=>{
-  if(!document.hidden && Date.now()-lastCheck>=refreshInterval)refresh()
+setInterval(()=>{if(!document.hidden)status()},30000)
+document.addEventListener('visibilitychange',resume)
+window.addEventListener('pageshow',resume)
+window.addEventListener('online',()=>refresh())
+window.addEventListener('offline',()=>{
+  if(active){active.abort();return}
+  failed=new Set(companies.map(c=>c.code))
+  status()
 })
-
 </script>
 </body>
 </html>
