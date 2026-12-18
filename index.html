@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0b1018">
   <meta name="color-scheme" content="dark">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://marketing-stock-briefs.f1inoyang.chatgpt.site; script-src 'sha256-erkk7NgSruDU1CCqFuLHB775EHHdis0h6LKZDzTJVF0='; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; frame-src https://klse.i3investor.com; connect-src 'self' https://marketing-stock-briefs.f1inoyang.chatgpt.site; script-src 'sha256-4fmaUJzUcox3joZBvMjWytL6+lqzAMuwjDUTLfKnvtE='; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <title>Marketing Stock · Bursa Malaysia</title>
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSI+CiAgPHBhdGggZD0iTTIgMjRIOUwxNSA4TDIxIDMyTDI3IDE2SDM3IiBzdHJva2U9IiMyOGRiYjkiIHN0cm9rZS13aWR0aD0iNC42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSIzMyIgY3k9IjciIHI9IjMiIGZpbGw9IiMyOGRiYjkiLz4KPC9zdmc+Cg==">
   <style>:root{color-scheme:dark;--page:#0b1018;--panel:#111822;--edge:#243041;--text:#edf4fc;--dim:#9aaac0;--muted:#8597ad;--mint:#2ad8b4;--pink:#ff788d;--gold:#ffba64;--mono:"SF Mono",Menlo,Consolas,monospace;font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;color:var(--text);background:var(--page);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
@@ -57,6 +57,120 @@
  .event .row{flex-wrap:wrap}
 }
 @media(max-width:380px){h1{font-size:18px}#refresh{gap:5px;padding:7px 10px}.overview{column-gap:6px}}
+
+/* Public monitor. The chart, disclosure stream and source reader stay independent. */
+html{scroll-padding:18px}
+:root{--edge:#233143;--dim:#acbace;--muted:#92a6c1;--panel:#101924;--page:#090f18}
+body{background:radial-gradient(ellipse 66% 360px at 70% -120px,#10294365,transparent),var(--page)}
+nav,nav>* ,.heading-line,.filterline,.quicktabs,.tools,.tools>button,.railbottom,.byline,.dialog-head,.finder,.findstate,.route-links,.kind{display:flex;align-items:center}
+nav{height:100%;gap:24px;margin-left:12px}
+nav>*{height:100%;gap:7px;border-bottom:2px solid transparent;font-size:13px;color:var(--dim);white-space:nowrap;font-weight:520}
+nav .nav-active{border-color:var(--mint);color:var(--mint)}
+nav .ico{width:16px;height:16px}
+.heading-line{gap:16px}
+.exchange{padding-left:14px}.brand{letter-spacing:-.65px}
+.wrap{width:min(1440px,93%)}
+.overview{margin:21px 0 16px}
+.stock{padding:16px 18px 12px}.stock .value{font:600 29px/1.1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.9px}
+.stock .numbers{margin:9px 0 3px}.stock .tiny,.stock small{display:inline-flex;align-items:center;margin-top:4px}
+.stock small{padding-left:7px;margin-left:5px;border-left:1px solid #34445c;line-height:1.1}
+.stock .checked{margin-top:9px;padding-top:8px}
+.stock[aria-pressed=true]{background:linear-gradient(105deg,#0e3736,#10202b)}
+#focus{margin:15px 0}.key{padding:12px 16px}.key strong{font-size:12px;margin-right:12px;color:#fce5bb}
+.key .eyebrow{border-right:1px solid #634f37;padding-right:14px}
+.layout,.bottom{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(386px,1fr);gap:16px}
+.layout{align-items:start}.left{gap:16px}.panel{padding:20px 21px}
+.bottom,#resources{margin-top:16px}
+.title small,.panel small{font:12px var(--mono);color:var(--dim);letter-spacing:0}
+.tools{gap:6px}.tools>button,.picker select,.filters select{appearance:none;-webkit-appearance:none;font-size:12px;min-height:32px;border-radius:7px;border:1px solid #29394c;background:#162231;line-height:1.3;color:#d4e1ef;max-width:none}
+.tools>button{padding:5px 10px;gap:5px}
+.tools>button:hover,.route-links a:hover{color:var(--mint);border-color:#1f877c}.tools .ico{width:13px;height:13px}
+.chartnote{color:var(--dim);margin:7px 0 12px;font-size:12px}
+.embed{background:#0c151e;border-radius:9px;overflow:hidden;border:1px solid var(--edge);isolation:isolate}
+.embed iframe{width:100%;height:clamp(430px,34vw,500px);display:block;background:white;border:none;color-scheme:light}
+.embed iframe.night{filter:invert(.92) hue-rotate(180deg) saturate(.92) brightness(.96)}
+.marketinfo{justify-content:space-between;gap:5px 12px}
+.marketinfo .links{flex-wrap:wrap}.marketinfo .source{color:var(--mint)}
+.picker{position:relative;display:inline-flex;max-width:100%;min-width:0;align-items:center}
+.picker select{padding:5px 28px 5px 11px;width:100%}
+.picker .ico{position:absolute;right:8px;width:13px;height:13px;pointer-events:none;color:var(--dim)}
+#timeline{height:100%;min-height:0;position:relative}
+#timeline .filters{border:none;padding-bottom:4px}
+.quicktabs{border-bottom:1px solid var(--edge);padding:0 20px;gap:21px}
+.quicktabs button{font-size:13px;font-weight:500;padding:12px 3px;color:var(--dim);border-bottom:2px solid transparent}
+.quicktabs button[aria-pressed=true]{color:var(--mint);border-bottom-color:currentColor}
+.filterline,.findstate,.dialog-head,.railbottom,.byline{justify-content:space-between}
+.filterline{padding:10px 20px;border-bottom:1px solid #233041;font-size:12px;color:var(--dim)}
+.filterline select{min-height:29px}
+.timeline-list{height:0;max-height:none;min-height:0;flex:1;overflow:auto}
+.event{padding:0 0 0 17px;list-style:none}
+.event button{display:block;width:100%;padding:15px 0;text-align:left;border-radius:3px;line-height:1.52}
+.event .row{gap:6px;flex-wrap:wrap}
+.kind{gap:8px;font-size:11.5px;color:#b7cadf}
+.kind b{letter-spacing:.2px;font-weight:600}
+.event time{font:11px var(--mono);color:#94a9c1;margin-left:auto}
+.etitle{font-weight:540;font-size:14px;display:block;line-height:1.6;margin:7px 0;overflow-wrap:anywhere}
+.byline{font-size:11.5px;color:var(--muted);gap:5px;flex-wrap:wrap}
+.byline em{font-style:normal;color:#87b8c3}
+.event button:hover em{color:var(--mint)}
+.railbottom{border-top:1px solid var(--edge);padding:14px 20px;gap:10px;font-size:12px;flex-wrap:wrap;color:var(--dim)}
+.railbottom button:last-child,.blank button,.findstate button,.dialog-head [data-back]{margin-left:auto;color:var(--mint)}
+.railbottom .ico{width:13px;height:13px;margin-left:3px}
+.blank{color:var(--dim);padding:10% 0;text-align:center}
+.scroll{overflow:auto;margin:13px 0 12px;scrollbar-width:thin;scrollbar-color:#34495b transparent}
+.matrix{display:grid;grid-template-columns:98px repeat(10,minmax(40px,1fr));align-items:stretch;gap:5px;min-width:600px;text-align:center;font-size:12px}
+.matrix>*{border-radius:5px;padding:6px 0}
+.matrix>span{font-size:11px;color:var(--dim);white-space:nowrap}
+.matrix .firm,.matrix>span:first-child{position:sticky;left:0;z-index:1;text-align:left;background:var(--panel);font-weight:590}
+.matrix button:hover{outline:1px solid var(--mint);color:white}
+.matrix .zero-cell{color:#6b829f;background:#192535}
+.peer{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;align-items:center;gap:5px;position:relative;width:100%;font-size:13px;text-align:right;padding:18px 0;border-bottom:1px solid var(--edge)}
+.peer span:first-child,.peer b{text-align:left}.peer b{font-size:12px}
+.peer[aria-pressed=true] b{color:var(--mint)}
+.peer i{position:absolute;bottom:-1px;left:0;height:3px;background:#3fb6b5;border-radius:9px}.peer.names{font-size:12px;padding:23px 0 10px;color:var(--dim)}
+#peers .sub{margin-top:20px}.graph{height:207px}
+.resource-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:21px 0}
+.resource-grid>div{padding-left:15px;border-left:1px solid #273b50;display:grid;gap:8px}
+.resource-grid b{font-size:13px}.resource-grid a{font-size:13px;color:#72d7c7}
+.source-info{padding-top:15px;border-top:1px solid var(--edge);color:var(--dim);font-size:12px}
+.source:after{content:'';background:currentColor;width:4px;height:4px;border-radius:50%;opacity:.46}
+dialog{width:min(690px,94vw);max-height:88dvh;background:#101b28;border-radius:16px;border:1px solid #36475c;box-shadow:0 28px 100px #000a;padding:0;color:var(--text);overflow:auto;scrollbar-width:thin}
+dialog::backdrop{background:#020612bf;backdrop-filter:blur(5px)}
+body:has(dialog[open]){overflow:hidden}
+.dialog-head{padding:16px 22px;gap:12px;border-bottom:1px solid var(--edge);position:sticky;top:0;background:#101b28;z-index:2}
+.dialog-head h2{font-size:17px;margin-right:auto}.dialog-head [data-back]{margin-left:0;font-size:13px}
+[data-close]{font:24px/1 Arial;width:33px;height:33px;background:#233044;color:var(--dim);border-radius:50%}
+.dialog-body{padding:21px 23px 25px}
+.dialog-body h3{font-size:21px;margin:14px 0;line-height:1.45;overflow-wrap:anywhere}
+.dialog-body h4{margin:22px 0 10px}
+.description{line-height:1.9;color:#d4e1ef;overflow-wrap:anywhere}
+.identity,.facts{margin-top:20px;border-radius:10px;background:#182738;padding:14px 17px;display:grid;gap:5px;font-size:13px}
+.identity span,.facts span{color:var(--dim);font-size:12px}
+.facts b{color:var(--mint)}
+.route-links{flex-wrap:wrap;gap:9px;margin:12px 0}
+.route-links a{font-size:13px;color:var(--text);background:#1b2c40;border:1px solid #34506a;border-radius:8px;min-height:38px;padding:8px 12px}
+.route-links a:first-child{background:#0b3b39;color:#6fecd4;border-color:#227f71}
+.finder{gap:8px;flex-wrap:wrap}
+.finder input{background:#0b141f;border-radius:8px;border:1px solid #365166;flex:1;min-width:160px;min-height:40px;color:inherit;padding:7px 12px;font-size:14px}
+.finder select{min-height:39px}.findstate{margin:14px 0;font-size:13px;color:var(--dim)}
+#results{max-height:52dvh;overflow:auto;scrollbar-width:thin;padding:0 8px 0 1px}
+#results .event button:focus-visible{outline-offset:-2px}
+@media(min-width:911px){.layout{grid-template-rows:minmax(0,1fr)}#timeline{position:relative;height:100%;min-height:0}#timeline .timeline-list{flex-basis:0;min-height:0}}
+@media(max-width:1150px){nav{gap:15px;margin:0}nav .ico{display:none}.wrap{width:95%}.top{gap:14px}.stock small{border:0;padding:0;margin:4px 0 0;display:block}.stock{padding:14px}.stock .value{font-size:26px}.layout,.bottom{grid-template-columns:minmax(0,1.5fr) minmax(346px,1fr)}.exchange{display:none}.panel{padding:17px}.peer{font-size:12px}.quicktabs{gap:15px}}
+@media(max-width:910px){.wrap{width:93%}.layout,.bottom{grid-template-columns:1fr}.layout{display:grid;grid-template-areas:"market" "stream" "heat"}.left{display:contents}#market{grid-area:market}#heat{grid-area:heat}#timeline{grid-area:stream;height:auto}.timeline-list{max-height:550px;height:auto;flex:auto}.marketinfo{margin-top:10px}nav{gap:16px}.top{gap:10px}.clock{display:none}#langs{margin-left:auto}.panel{padding:17px}.resource-grid{grid-template-columns:repeat(2,1fr)}.stock small{padding-left:6px;display:inline-block}}
+@media(max-width:760px){.top{flex-wrap:wrap;min-height:94px;height:auto;padding-top:11px;gap:6px}nav{order:3;width:100%;height:42px;justify-content:space-between;gap:4px}nav>*{font-size:12px}.clock{display:block;margin-left:auto}#langs{margin:0}.brand{font-size:19px}.stock small{display:block;padding:0}.tools>button{font-size:11px;padding:5px 8px}.tools{gap:4px}.chartnote{font-size:11px}.title small{font-size:11px}.embed iframe{height:432px}.matrix{min-width:580px;grid-template-columns:85px repeat(10,1fr)}}
+@media(max-width:640px){.clock{display:none}#langs{margin-left:auto}.stock{padding:12px}.stock .value{font-size:24px}.panel{padding:15px}.stock .checked{font-size:10px}.key .eyebrow{border:0;padding:0}.key p{font-size:12px}.layout,.bottom{gap:12px}.tools{margin-left:auto}#market .row{gap:7px}#market .title{flex-wrap:wrap}.dialog-head{padding:12px 15px}.dialog-body{padding:15px}.dialog-body h3{font-size:18px}.filterline,.railbottom,.quicktabs{padding-left:15px;padding-right:15px}.route-links a{white-space:normal}.resource-grid{gap:18px 7px}.resource-grid>div{padding-left:9px}.resource-grid a{white-space:normal;font-size:12px;word-break:break-word}.finder input{font-size:16px;flex:1 0 100%}.finder .picker{flex:1}.picker select{font-size:12px}.kind{gap:5px}.event .row{gap:5px}.marketinfo .links,.links{flex-wrap:wrap}.byline{font-size:11px}.finder select{min-width:0}#results{max-height:46dvh}.embed{margin-inline:-7px}}
+@media(max-width:420px){.stock{padding:10px}.stock .value{font-size:22px}.panel{padding:12px}.stock small{font-size:10px}.peer{font-size:11.5px}.quicktabs{gap:11px}.etitle{font-size:13.5px}#market .title small{display:block}#market .title{flex:1 0 100%}#market .tools{margin:0}.event{padding-left:13px}#market .tools button{min-height:28px}.dialog-body{padding:12px}nav>*{font-size:11.5px}.filters .title{font-size:15px}.event time{font-size:10.5px}.peer b{font-size:11px}}
+
+
+.money-label{font:11px var(--mono);letter-spacing:0;color:var(--dim)}
+.embed{position:relative}
+.embed .loading-frame{position:absolute;left:8%;right:8%;top:46%;text-align:center;font-size:12px;color:var(--dim)}
+.embed iframe{opacity:0;transition:opacity .2s}
+.embed iframe.ready{opacity:1}
+@media(max-width:700px){.money-label{display:none}.embed iframe{height:470px}}
+
+.embed iframe{position:relative}.embed:has(.ready) .loading-frame{display:none}
 </style>
 </head>
 <body>
@@ -81,7 +195,7 @@
 <symbol id="BookOpen" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol><symbol id="RefreshCw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol></svg>
   <header><div class="wrap top">
     <a class="brand" href="./"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSI+CiAgPHBhdGggZD0iTTIgMjRIOUwxNSA4TDIxIDMyTDI3IDE2SDM3IiBzdHJva2U9IiMyOGRiYjkiIHN0cm9rZS13aWR0aD0iNC42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSIzMyIgY3k9IjciIHI9IjMiIGZpbGw9IiMyOGRiYjkiLz4KPC9zdmc+Cg==" width="35" height="35" alt="">Marketing Stock</a>
-    <span class="exchange">Bursa Malaysia</span>
+    <nav id="navigation"></nav>
     <span class="clock"><time id="clock"></time> MYT</span>
     <div id="langs" role="group" aria-label="Language">
       <button type="button" lang="zh-CN" data-lang="zh">中文</button>
@@ -90,7 +204,7 @@
   </div></header>
   <main class="wrap">
     <div class="overview">
-      <h1 id="heading"></h1>
+      <div class="heading-line"><h1 id="heading"></h1><span class="exchange">Bursa Malaysia</span></div>
       <span id="status" role="status" aria-atomic="true"></span>
       <button type="button" id="refresh" aria-controls="stocks timeline"><svg class="ico" aria-hidden="true"><use href="#RefreshCw"/></svg><span>刷新公告</span></button>
     </div>
@@ -98,14 +212,20 @@
     <div id="focus"></div>
     <div class="layout">
       <div class="left">
-        <section class="panel" id="quarterly"></section>
         <section class="panel" id="market"></section>
+        <section class="panel" id="heat"></section>
       </div>
       <section class="panel" id="timeline"></section>
     </div>
+    <div class="bottom" id="comparison">
+      <section class="panel" id="quarterly"></section>
+      <section class="panel" id="peers"></section>
+    </div>
+    <section class="panel" id="resources"></section>
     <noscript>请启用 JavaScript 查看公司公告和季报。 Enable JavaScript to view filings and quarterly results.</noscript>
   </main>
   <footer class="wrap" id="foot"></footer>
+  <dialog id="sheet" aria-labelledby="sheetTitle"></dialog>
   <script type="module">// Single-quarter figures from the "Individual period" column of the linked
 // filings. Both series are in MYR thousands. Net result includes non-controlling
 // interests. Reporting years differ, so use calendar quarter-end dates.
@@ -225,6 +345,508 @@ const reviewed = Object.fromEntries(Object.entries(selection).map(([code,list]) 
   }))
 ]))
 
+// Original bilingual abstracts. Keys pair the listing code with the filing ID.
+// A blank URL means the exchange link was not independently mapped.
+const ledger = {
+  "0200/11719275": ["原定每股配四股的安排失效","Four-for-one offer terms withdrawn","12 月 17 日通告撤回原配股安排。原定 12 月 18 日除权、21 日登记的日期均已失效。","The 17 December notice invalidated the four-for-one offer terms, including the 18 December ex-date and 21 December record date.","https://www.bursamalaysia.com/market_information/announcements/company_announcement/announcement_details?ann_id=3736444"],
+  "0200/11719251": ["配股权交易及缴款时间表撤回","Rights trading and payment dates withdrawn","原定 12 月 22 日起交易配股权、2027 年 1 月 7 日截止认购缴款。交易所已撤回这两个日期。","The exchange withdrew the 22 December start for rights trading and the 7 January 2027 subscription and payment deadline.","https://www.bursamalaysia.com/market_information/announcements/company_announcement/announcement_details?ann_id=3736422"],
+  "0200/11719239": ["股东售出 160.62 万股后不再是主要股东","Sale of 1.6062m shares ends substantial holding","一名股东于 12 月 15 日卖出 1,606,200 股，随后不再属于主要股东。公告未列剩余持股。","A 15 December sale of 1,606,200 shares took the seller below substantial-holder status. The notice does not specify the balance.","https://www.bursamalaysia.com/market_information/announcements/company_announcement/announcement_details?ann_id=3736340"],
+  "0200/11719011": ["交易所公布临时停牌及原定复牌时间","Temporary trading halt and scheduled restart","通告列明 12 月 17 日 15:50 起停牌，原定 18 日 09:00 复牌。该通告仅说明当时的安排。","Trading halted at 15:50 on 17 December. The notice scheduled a restart at 09:00 on 18 December. Check later disclosures for the current status.","https://www.bursamalaysia.com/market_information/announcements/company_announcement/announcement_details?ann_id=3736177"],
+  "0200/11719010": ["TA Securities 辞任首席顾问及承销商","TA Securities resigns as adviser and underwriter","TA Securities 宣布辞任并表示附送认股权证的配股计划将不再进行。此后交易所撤回了原时间表。","TA Securities stepped down and said the rights issue with warrants would not proceed. The exchange subsequently withdrew the original timetable.","https://www.bursamalaysia.com/market_information/announcements/company_announcement/announcement_details?ann_id=3736175"],
+  "0200/11718644": ["IF Security Solution 申报 6.197% 直接权益","IF Security Solution reports a 6.197% direct stake","12 月 15 日，IF Security Solution Pte. Ltd. 通过直接交易取得 3,750 万股，成为主要股东。","IF Security Solution Pte. Ltd. acquired 37.5 million shares in a direct business transaction on 15 December, becoming a substantial shareholder.","https://www.bursamalaysia.com/market_information/announcements/company_announcement/announcement_details?ann_id=3735799"],
+  "0200/11718645": ["同批 3,750 万股另有视作权益申报","Deemed interest in the same 37.5m shares","该视作权益源自 IF Security Solution Pte. Ltd. 买入的同批股份。汇总持股时应避免重复计算。","This deemed interest relates to the shares purchased by IF Security Solution Pte. Ltd. Count that block only once.",""],
+  "0200/11716941": ["拟向 Datasonic 收购 MyNasional 51% 股权","Offer to explore buying 51% of MyNasional","Revenue IF 于 12 月 9 日发出收购意向，Datasonic 次日原则同意洽谈。交易条款仍待磋商。","Revenue IF sent a letter of interest on 9 December. Datasonic agreed to explore a sale the following day. Terms remain open.",""],
+  "0200/11716571": ["除权日更正通知已失效","Ex-rights date correction superseded","12 月 9 日更正通知列出的 12 月 18 日除权安排，已由 12 月 17 日通告撤回。","The 9 December correction identified 18 December as the ex-rights date. The exchange withdrew that arrangement on 17 December.",""],
+  "0200/11716189": ["原配股权交易时段已撤回","Original rights trading window withdrawn","12 月 8 日通知原定 REVENUE-R1 于 12 月 22 日开始交易，12 月 17 日通告已撤回该安排。","The initial timetable called for REVENUE-R1 to start trading on 22 December. The 17 December circular withdrew the timetable.",""],
+  "0200/11716188": ["历史配股比例通知","Original rights ratio notice","原方案每持一股可认购四股，每认购两股附送一份认股权证。此后交易所撤回原安排。","The original offer allowed four new shares per share held and one warrant per two shares subscribed. These terms have since been withdrawn.",""],
+  "0200/11716079": ["原定可转让配股权关键日期","Initial dates for transferable rights","此表列出当时的认购和转让计划。12 月 17 日交易所撤回时间表，原表不再适用。","This schedule covered subscription and transfer dates. The exchange withdrew the original timetable on 17 December.",""],
+  "0200/11716050": ["附送认股权证的配股方案","Rights issue with detachable warrants","原方案拟发行最多约 24.20 亿股配股，附送最多约 12.10 亿份认股权证。原安排已失效。","The original proposal covered up to about 2.42 billion rights shares and 1.21 billion warrants. The original terms no longer apply.",""],
+  "0200/11716018": ["原承销协议认购额为 500 万令吉","Original underwriting commitment of RM5m","12 月 7 日签订的协议涵盖 6,250 万股配股及 3,125 万份认股权证。TA Securities 于 17 日辞任。","The 7 December agreement covered 62.5 million rights shares and 31.25 million warrants. TA Securities resigned on 17 December.",""],
+  "0200/11713357": ["Revenue Harvest 披露季度放贷情况","Revenue Harvest reports quarterly lending","集团披露持牌放贷子公司截至 9 月的季度财务资助情况，具体金额列于附件。","The group reported lending by its licensed subsidiary for the September quarter. The attachment provides the amounts.",""],
+  "0200/11711441": ["9 月季度净亏损 451.1 万令吉","RM4.511m net loss for the September quarter","单季营收 5,702.9 万令吉，较上季增加约 5.3%。净亏损由上季 312.6 万令吉扩大至 451.1 万令吉。","Revenue rose about 5.3% quarter on quarter to RM57.029m. The net loss widened from RM3.126m to RM4.511m.","https://www.bursamalaysia.com/market_information/announcements/company_announcement/announcement_details?ann_id=3729292"],
+  "0200/11709775": ["可持续发展委员会更新成员名单","Sustainability committee membership updated","11 月 25 日新任独立非执行董事加入该委员会，公告列明三名成员。","An independent non-executive director joined the sustainability committee on 25 November. The filing lists three members.",""],
+  "0200/11709781": ["薪酬委员会增补独立董事","Independent director joins remuneration committee","11 月 25 日起，新任独立非执行董事担任薪酬委员会委员。","The newly appointed independent non-executive director joined the remuneration committee on 25 November.",""],
+  "0200/11709783": ["提名委员会更新","Nomination committee updated","本次任命于 11 月 25 日生效。披露的三名委员均为独立非执行董事。","The appointment took effect on 25 November. All three listed members are independent non-executive directors.",""],
+  "0200/11709787": ["审计与风险管理委员会增补委员","Audit and risk committee adds a member","公告备注确认，新任独立非执行董事加入审计与风险管理委员会。","The filing clarifies that the new independent director sits on the audit and risk management committee.",""],
+  "0200/11709789": ["董事会任命独立非执行董事","Board appoints an independent director","任命自 11 月 25 日生效。同日另有审计、提名、薪酬和可持续发展委员会变动公告。","The appointment took effect on 25 November. Separate notices cover the audit, nomination, remuneration and sustainability committees.",""],
+  "0200/11698449": ["澄清支付合作方名称及仲裁安排","Payments partner and arbitration terms clarified","公司确认 10 月 21 日合作方为 Zhuhai Hengqin Vbao Digital Technology，争议提交新加坡仲裁，合作内容不变。","Revenue IF identified Zhuhai Hengqin Vbao Digital Technology as its 21 October counterparty. Arbitration will take place in Singapore. The scope remains unchanged.",""],
+  "0200/11696151": ["公开市场增持后直接权益达 5.012%","Open-market purchase takes direct stake to 5.012%","股东于 10 月 30 日买入 2,263,100 股，申报直接持股达 30,329,700 股。该股东于 12 月另报持股变动。","An investor bought 2,263,100 shares on 30 October, taking direct holdings to 30,329,700 shares. A December notice records a subsequent change.",""],
+  "0200/11690783": ["与 ATT 签订支付合作框架","Payments framework agreed with ATT","拟由 Revenue IF 在 Assets Singularity Technology Holding 已开展业务的市场提供支付服务。","The framework envisages Revenue IF providing payment services in markets where Assets Singularity Technology Holding operates.",""],
+  "0200/11688951": ["跨境支付及保险业合作框架","Cross-border and insurance payments framework","合作范围包括跨境支付和保险业聚合支付。11 月 5 日公告已澄清合作方名称。","The scope covers cross-border payments and aggregated payments for insurers. A 5 November filing clarified the counterparty’s name.",""],
+  "0200/11684127": ["证券改用 Revenue IF 名称","New listed name takes effect","10 月 16 日起按新公司名挂牌，股票简称 REVENUE 和代码 0200 均保持不变。","The listed name changed on 16 October. The REVENUE symbol and stock code 0200 stayed the same.",""],
+  "0200/11682379": ["公司完成更名登记","New corporate name registered","Revenue Group Berhad 收到马来西亚公司委员会登记通知，10 月 9 日起更名 Revenue IF Berhad。","The Companies Commission registered the change from Revenue Group Berhad to Revenue IF Berhad with effect from 9 October.",""],
+  "0200/11682381": ["子公司披露 9 月季度财务资助","Subsidiary reports September-quarter assistance","全资子公司 Revenue Harvest 披露正常经营中的放贷业务，数据涵盖截至 9 月 30 日的季度。","Revenue Harvest, a wholly owned subsidiary, disclosed its ordinary lending activity for the quarter ended 30 September.",""],
+  "0200/11681053": ["股东批准更名为 Revenue IF","Shareholders approve the Revenue IF name","10 月 8 日股东特别大会通过更名议案，公司随后于 10 月 9 日完成登记。","Shareholders approved the new corporate name on 8 October. Registration followed on 9 October.",""],
+  "0200/11672977": ["第九届股东周年大会获准延期","Ninth annual meeting deadline extended","因财年结算日调整至 2027 年 3 月 31 日，公司获准最迟于 2027 年 9 月 30 日举行股东周年大会。","Following the move to a 31 March 2027 year-end, the company received approval to hold its AGM by 30 September 2027.",""],
+  "5216/11719642": ["外劳 i-Kad 供货合同延长至 2029 年","i-Kad supply contract extended to 2029","全资子公司 Datasonic Technologies 于 12 月 18 日接受马来西亚内政部的续期安排，供货期延长 24 个月，自 2027 年 5 月 1 日至 2029 年 4 月 30 日。","On 18 December, Datasonic Technologies accepted the Home Ministry’s 24-month extension for foreign worker cards, covering 1 May 2027 to 30 April 2029.","https://www.bursamalaysia.com/market_information/announcements/company_announcement/announcement_details?ann_id=3736805"],
+  "5216/11717228": ["补充说明 MMR Capital 全部股权出售计划","Further details on proposed MMR Capital sale","公司补充披露 NexG Asset 与 Savepro Systems 的股份出售协议。该公告没有确认已完成交割。","Datasonic provided further details of the share sale agreement between NexG Asset and Savepro Systems. The notice does not confirm closing.","https://www.bursamalaysia.com/market_information/announcements/company_announcement/announcement_details?ann_id=3734312"],
+  "5216/11716925": ["原则同意与 Revenue IF 洽谈出售 51% 股权","Talks with Revenue IF on a 51% stake","Datasonic 于 12 月 10 日回函同意探讨出售 MyNasional EKYC Holdings 的 717,570 股，约占 51%。双方尚在洽谈。","On 10 December Datasonic agreed to explore selling 717,570 shares, or 51% of MyNasional EKYC Holdings. Terms remain under discussion.","https://www.bursamalaysia.com/market_information/announcements/company_announcement/announcement_details?ann_id=3734004"],
+  "5216/11716459": ["主要股东视作权益增至 24.706%","Deemed stake rises to 24.706%","12 月 7 日，Skyelimit Alliance 买入 2,400 万股，相关主要股东的视作权益相应增加。","A 24 million-share purchase by Skyelimit Alliance on 7 December increased a substantial holder’s deemed interest.",""],
+  "5216/11716460": ["主要股东因期权行权转出 2,000 万股","Option exercise transfers 20m shares","12 月 7 日，该股东因认购期权行权转出 2,000 万股，变动后申报直接权益 8.705%。","After transferring 20 million shares on 7 December through a call option exercise, the holder reported an 8.705% direct stake.","https://www.bursamalaysia.com/market_information/announcements/company_announcement/announcement_details?ann_id=3733507"],
+  "5216/11716461": ["董事申报 24.706% 间接权益","Director reports 24.706% indirect interest","董事通过 Raya Aviation Holdings 持有 Skyelimit Alliance 的权益。此次申报涉及 12 月 7 日同一笔增持。","The director’s interest runs through Raya Aviation Holdings into Skyelimit Alliance. This covers the same purchases on 7 December.",""],
+  "5216/11716462": ["Raya Aviation 申报 21.4% 视作权益","Raya Aviation reports 21.4% deemed interest","12 月 7 日，Skyelimit 增持 2,400 万股，Raya Aviation Holdings 因此申报间接持股变化。","Skyelimit’s purchase of 24 million shares on 7 December prompted Raya Aviation Holdings to report a change in deemed ownership.",""],
+  "5216/11716464": ["董事披露行权交易后的直接权益","Director discloses stake after option exercise","董事申报涉及同一笔 2,000 万股转让。变动后直接持股 8.705%，另有 0.301% 视作权益。","The director filing covers the same 20 million-share transfer. It lists 8.705% direct and 0.301% deemed interests afterward.",""],
+  "5216/11716463": ["Skyelimit 增持 2,400 万股","Skyelimit acquires 24m shares","12 月 7 日通过行权取得 2,000 万股，另从公开市场买入 400 万股。直接持股增至 17.101%。","A 20 million-share option exercise and a four million-share market purchase lifted the direct stake to 17.101%.",""],
+  "5216/11716465": ["另一主要股东申报 17.101% 视作权益","Another holder reports 17.101% deemed interest","这份申报也涉及 Skyelimit 于 12 月 7 日购入的 2,400 万股，汇总时应避免重复计算。","This filing also covers the 24 million shares purchased by Skyelimit on 7 December. Count the block only once.",""],
+  "5216/11716466": ["高管披露行权转让及公开市场增持","Executives report option and market transactions","12 月 7 日的披露包括一笔 2,000 万股转让及 400 万股市场买入。转让双方分别进行了申报。","The 7 December dealings include a 20 million-share transfer reported by both sides and a separate four million-share purchase.",""],
+  "5216/11716234": ["拟以 19 万令吉出售 MMR Capital","Proposed RM190,000 sale of MMR Capital","全资子公司 NexG Asset 于 12 月 8 日签署协议，拟向 Savepro Systems 出售 MMR Capital 全部 200 万股。","NexG Asset signed an agreement on 8 December to sell all two million shares in MMR Capital to Savepro Systems.",""],
+  "5216/11716051": ["与 AIMAX Assets 修订拟收购 PDSB 的条款","PDSB acquisition terms amended","Datasonic 作为买方，于 12 月 7 日与 AIMAX Assets 签署补充协议。公告涉及 PDSB 的交易条件，交割仍待确认。","Datasonic and AIMAX Assets signed a supplementary agreement on 7 December covering the proposed purchase of PDSB. Completion remains unconfirmed.",""],
+  "5216/11715496": ["董事申报 24.018% 间接权益","Director reports 24.018% indirect interest","董事通过 Raya Aviation Holdings 持有 Skyelimit Alliance 的权益。此次申报涉及 12 月 3 日同一笔增持。","The director’s interest runs through Raya Aviation Holdings into Skyelimit Alliance. This covers the same purchases on 3 December.",""],
+  "5216/11715498": ["Skyelimit 增持 150 万股","Skyelimit acquires 1.5m shares","12 月 3 日，Skyelimit Alliance 从公开市场买入股份，直接持股比例增至 16.413%。","An open-market purchase on 3 December raised Skyelimit Alliance’s direct stake to 16.413%.",""],
+  "5216/11715497": ["另一主要股东申报 16.413% 视作权益","Another holder reports 16.413% deemed interest","这份申报也涉及 Skyelimit 于 12 月 3 日购入的 150 万股，汇总时应避免重复计算。","This filing also covers the 1.5 million shares purchased by Skyelimit on 3 December. Count the block only once.",""],
+  "5216/11715499": ["主要股东视作权益增至 24.018%","Deemed stake rises to 24.018%","12 月 3 日，Skyelimit Alliance 买入 150 万股，相关主要股东的视作权益相应增加。","A 1.5 million-share purchase by Skyelimit Alliance on 3 December increased a substantial holder’s deemed interest.",""],
+  "5216/11715501": ["交易限制期外的股份买入","Share purchase outside the closed period","执行主席披露 Skyelimit 于 12 月 3 日在公开市场买入 150 万股。","The executive chairman disclosed Skyelimit’s open-market purchase of 1.5 million shares on 3 December.",""],
+  "5216/11715500": ["Raya Aviation 申报 20.712% 视作权益","Raya Aviation reports 20.712% deemed interest","12 月 3 日，Skyelimit 增持 150 万股，Raya Aviation Holdings 因此申报间接持股变化。","Skyelimit’s purchase of 1.5 million shares on 3 December prompted Raya Aviation Holdings to report a change in deemed ownership.",""],
+  "5216/11714721": ["补充披露子公司购置物业事项","Property purchase details supplemented","本公告补充 12 月 1 日已申报的 4,950 万令吉物业交易，相关资料列于附件。","The attachment expands on the RM49.5m property purchase first disclosed on 1 December.",""],
+  "5216/11714499": ["另一主要股东申报 16.37% 视作权益","Another holder reports 16.37% deemed interest","这份申报也涉及 Skyelimit 于 11 月 30 日购入的 250 万股，汇总时应避免重复计算。","This filing also covers the 2.5 million shares purchased by Skyelimit on 30 November. Count the block only once.",""],
+  "5216/11714500": ["Skyelimit 增持 250 万股","Skyelimit acquires 2.5m shares","11 月 30 日，Skyelimit Alliance 从公开市场买入股份，直接持股比例增至 16.37%。","An open-market purchase on 30 November raised Skyelimit Alliance’s direct stake to 16.37%.",""],
+  "5216/11714501": ["董事申报 23.975% 间接权益","Director reports 23.975% indirect interest","董事通过 Raya Aviation Holdings 持有 Skyelimit Alliance 的权益。此次申报涉及 11 月 30 日同一笔增持。","The director’s interest runs through Raya Aviation Holdings into Skyelimit Alliance. This covers the same purchases on 30 November.",""],
+  "5216/11714503": ["Raya Aviation 申报 20.669% 视作权益","Raya Aviation reports 20.669% deemed interest","11 月 30 日，Skyelimit 增持 250 万股，Raya Aviation Holdings 因此申报间接持股变化。","Skyelimit’s purchase of 2.5 million shares on 30 November prompted Raya Aviation Holdings to report a change in deemed ownership.",""],
+  "5216/11714505": ["交易限制期外的股份买入","Share purchase outside the closed period","执行主席披露 Skyelimit 于 11 月 30 日在公开市场买入 250 万股。","The executive chairman disclosed Skyelimit’s open-market purchase of 2.5 million shares on 30 November.",""],
+  "5216/11714504": ["主要股东视作权益增至 23.975%","Deemed stake rises to 23.975%","11 月 30 日，Skyelimit Alliance 买入 250 万股，相关主要股东的视作权益相应增加。","A 2.5 million-share purchase by Skyelimit Alliance on 30 November increased a substantial holder’s deemed interest.",""],
+  "5216/11714502": ["子公司签订 4,950 万令吉物业买卖协议","Subsidiary signs RM49.5m property agreement","Datasonic Technologies 于 12 月 1 日与 Trioxen 签订协议，拟按约定条件收购物业。","On 1 December Datasonic Technologies agreed to buy a property from Trioxen, subject to the sale agreement’s terms.",""],
+  "5216/11713811": ["更正 170 万股交易的申报期间","Reporting period corrected for 1.7m shares","公司将 11 月 26 日 Skyelimit 的交易更正为发生在交易限制期内。与 11 月 27 日披露的是同一笔交易。","The company corrected the classification of Skyelimit’s 26 November purchase to a closed-period dealing. This is the same purchase disclosed on 27 November.",""],
+  "5216/11712837": ["主要股东视作权益增至 23.903%","Deemed stake rises to 23.903%","11 月 26 日，Skyelimit Alliance 买入 170 万股，相关主要股东的视作权益相应增加。","A 1.7 million-share purchase by Skyelimit Alliance on 26 November increased a substantial holder’s deemed interest.",""],
+  "5216/11712839": ["董事申报 23.903% 间接权益","Director reports 23.903% indirect interest","董事通过 Raya Aviation Holdings 持有 Skyelimit Alliance 的权益。此次申报涉及 11 月 26 日同一笔增持。","The director’s interest runs through Raya Aviation Holdings into Skyelimit Alliance. This covers the same purchases on 26 November.",""],
+  "5216/11712841": ["原申报的 170 万股交易后来更正","Original filing for 1.7m shares later corrected","11 月 30 日的更新更正了交易所属期间，统计时应只计一次。","The 30 November correction changed the reporting period for this transaction. Count it once.",""],
+  "0041/11718523": ["一年内买入约 1,701 万令吉上市证券","RM17.008m in listed securities purchased","过去 12 个月未单独公告的上市证券买入金额合计 1,700.8 万令吉，相当于最近经审计综合净资产的 5.45%。","Purchases over 12 months that had not been individually announced amounted to 5.45% of the group’s latest audited net assets.","https://www.bursamalaysia.com/market_information/announcements/company_announcement/announcement_details?ann_id=3735646"],
+  "0041/11716085": ["修订向 Datasonic 出售 PDSB 的条款","AIMAX revises proposed sale of PDSB","AIMAX Assets 与 Datasonic 于 12 月 7 日签订补充协议，修改 PDSB 的出售条款。另一份 IFSS 出售协议维持不变。","AIMAX Assets and Datasonic amended terms for the proposed PDSB sale on 7 December. The separate IFSS agreement remains unchanged.","https://www.bursamalaysia.com/market_information/announcements/company_announcement/announcement_details?ann_id=3733076"],
+  "0041/11714396": ["薪酬委员会成员职务调整","Remuneration committee role revised","公司调整一名董事在薪酬委员会的职务，调整后担任委员。","A director was redesignated as a member of the remuneration committee.",""],
+  "0041/11714397": ["薪酬委员会主席变动","Remuneration committee chair changes","公司于 12 月 1 日公布薪酬委员会主席人选。同日另有一份委员职务调整公告。","The company named the chair of its remuneration committee on 1 December alongside a separate change to another member’s role.",""],
+  "0041/11713443": ["AIMAX Capital 客户贷款约 7,127 万令吉","AIMAX Capital reports RM71.27m in customer loans","截至 9 月 30 日，子公司在日常业务中提供的客户贷款为 71,267,617 令吉，较 6 月底增加约 101 万令吉。","Ordinary-course customer loans totalled RM71,267,617 at 30 September, up about RM1.01m from the end of June.","https://www.bursamalaysia.com/market_information/announcements/company_announcement/announcement_details?ann_id=3730367"],
+  "0041/11713407": ["9 月季度净亏损 1,746.7 万令吉","RM17.467m net loss for the September quarter","单季营收由 1,055.5 万降至 861.7 万令吉，净亏损由 1,629.9 万扩大至 1,746.7 万令吉。","Revenue fell from RM10.555m to RM8.617m quarter on quarter. The net loss widened from RM16.299m to RM17.467m.","https://www.bursamalaysia.com/market_information/announcements/company_announcement/announcement_details?ann_id=3730368"],
+  "0041/11683949": ["说明资产估值与出售对价调整安排","Valuation and sale price terms clarified","公司称，当时协议未设固定调价公式。若估值存在分歧，双方须协商。12 月 7 日另有 PDSB 补充协议。","The October filing described negotiations over any valuation gap, with no fixed adjustment formula. A PDSB amendment followed on 7 December.","https://www.bursamalaysia.com/market_information/announcements/company_announcement/announcement_details?ann_id=3714538"],
+  "0041/11682361": ["拟向 Datasonic 出售两家公司","Proposed sale of two companies to Datasonic","10 月 9 日协议拟以 100 万令吉出售 IFSS、约 1,412.5 万令吉出售 PDSB。PDSB 部分条款其后修改。","The October agreements proposed RM1m for IFSS and about RM14.125m for PDSB. Some PDSB terms were later revised.","https://www.bursamalaysia.com/market_information/announcements/company_announcement/announcement_details?ann_id=3713714"],
+  "0041/11682367": ["披露 9 月底贷款业务","September lending disclosure","AIMAX Capital 披露截至 9 月 30 日的日常放贷情况。11 月 27 日公告另列同一时点的客户贷款金额。","AIMAX Capital reported lending at 30 September. The 27 November filing gives a customer loan figure for the same date.","https://www.bursamalaysia.com/market_information/announcements/company_announcement/announcement_details?ann_id=3713713"],
+  "0041/11674481": ["出售约 4.14 亿股后不再是主要股东","Sale of 413.85m shares ends substantial holding","公告记录一名股东于 9 月 25 日通过公开市场售出 413,847,100 股，并不再属于主要股东。","A holder sold 413,847,100 shares on the open market on 25 September and ceased to qualify as a substantial shareholder.","https://www.bursamalaysia.com/market_information/announcements/company_announcement/announcement_details?ann_id=3709476"],
+  "0041/11674489": ["主要股东申报买入 293.37 万股","Substantial holder reports 2.93m shares bought","9 月 25 日的一笔买入涉及 2,933,700 股。同日另有该股东出售股份并不再属于主要股东的申报。","The purchase covered 2,933,700 shares on 25 September. A separate notice records a sale and loss of substantial-holder status on the same day.","https://www.bursamalaysia.com/market_information/announcements/company_announcement/announcement_details?ann_id=3709473"],
+  "0041/11660027": ["6 月底客户贷款约 7,025 万令吉","June customer loans total RM70.25m","截至 6 月 30 日，AIMAX Capital 披露日常业务客户贷款 70,254,873 令吉。","AIMAX Capital reported ordinary-course lending to customers totalling RM70,254,873 at 30 June.","https://www.bursamalaysia.com/market_information/announcements/company_announcement/announcement_details?ann_id=3701708"],
+  "0041/11656291": ["季度财务资助披露","Quarterly financial assistance disclosure","公司披露子公司日常放贷情况。9 月 2 日公告也涉及 6 月底的客户贷款，两次数据应按报告日核对。","The group reported subsidiary lending. The 2 September filing also covers June customer loans. Compare reporting dates before aggregating.",""],
+  "0041/11656299": ["6 月季度营收达 1,055.5 万令吉","June-quarter revenue reaches RM10.555m","单季净亏损 1,629.9 万令吉，上一季度净亏损 1,236.8 万令吉。","The quarterly net loss widened to RM16.299m from RM12.368m in the previous quarter.","https://www.bursamalaysia.com/market_information/announcements/company_announcement/announcement_details?ann_id=3699453"],
+  "0041/11641179": ["诉讼双方和解，高院撤销案件","High Court strikes out settled case","当事方达成和解。吉隆坡高等法院于 7 月 31 日撤销诉讼，不准重新起诉，未就讼费作出命令。","After the parties settled, the Kuala Lumpur High Court struck out the action on 31 July without leave to refile and made no costs order.","https://www.bursamalaysia.com/market_information/announcements/company_announcement/announcement_details?ann_id=3690965"],
+  "0041/11628529": ["6 月季度财务资助公告","June-quarter financial assistance","全资子公司 AIMAX Capital 披露截至 6 月 30 日的放贷情况，明细载于季度附件。","The quarterly attachment sets out ordinary lending by wholly owned AIMAX Capital at 30 June.","https://www.bursamalaysia.com/market_information/announcements/company_announcement/announcement_details?ann_id=3684156"],
+  "0041/11618557": ["股票更名为 AIMAX","Shares begin trading under the AIMAX name","公司证券自 6 月 26 日起按 AIMAX Berhad 名称挂牌。历史公告仍可见 HONGSENG 旧称。","The listed securities adopted the AIMAX Berhad name on 26 June. Earlier filings may appear under HONGSENG.","https://www.bursamalaysia.com/market_information/announcements/company_announcement/announcement_details?ann_id=3678839"],
+  "0041/11615813": ["公司注册名称改为 AIMAX Berhad","AIMAX Berhad becomes registered name","Hong Seng Consolidated Berhad 于 6 月 16 日正式更名，交易所挂牌名称随后于 6 月 26 日变更。","The corporate name changed from Hong Seng Consolidated Berhad on 16 June. The exchange adopted it on 26 June.","https://www.bursamalaysia.com/market_information/announcements/company_announcement/announcement_details?ann_id=3677387"],
+  "0041/11612935": ["股东大会通过更名决议","Shareholders approve the name change","6 月 12 日股东特别大会表决通过更名为 AIMAX Berhad 的特别决议。","The extraordinary meeting on 12 June approved the special resolution to adopt the AIMAX Berhad name.","https://www.bursamalaysia.com/market_information/announcements/company_announcement/announcement_details?ann_id=3675875"],
+  "0041/11602231": ["3 月季度更新财报","Updated March-quarter results","5 月 26 日版本列明单季营收 439.5 万令吉、净亏损 1,236.8 万令吉。比较财报时采用该版本。","The 26 May filing reports RM4.395m in quarterly revenue and a RM12.368m net loss. The comparison uses this version.","https://www.bursamalaysia.com/market_information/announcements/company_announcement/announcement_details?ann_id=3670353"],
+  "0041/11599459": ["3 月底客户贷款约 1.33 亿令吉","March customer loans total RM133.02m","截至 3 月 31 日，AIMAX Capital 披露日常业务客户贷款合计 133,020,814 令吉。","The subsidiary reported ordinary-course customer loans totalling RM133,020,814 as at 31 March.","https://www.bursamalaysia.com/market_information/announcements/company_announcement/announcement_details?ann_id=3668857"],
+  "0041/11599433": ["3 月季度财报初版","Earlier March-quarter results","该报告与 5 月 26 日公告同属 3 月季度，比较时只计一次。","This filing and the 26 May update cover the same quarter ended 31 March. Count that quarter once.",""],
+  "0041/11598193": ["向股东说明拟更名事宜","Shareholders receive name-change circular","通函说明将 Hong Seng Consolidated Berhad 更名为 AIMAX Berhad 的建议。","The circular explains the proposal to rename Hong Seng Consolidated Berhad as AIMAX Berhad.",""],
+  "0041/11598197": ["主要股东披露权益变动","Substantial holder updates equity interest","本次为 5 月的权益变动申报。同一名股东还在 9 月分别提交权益变动及失去主要股东身份的通知。","This May notice precedes September filings by the same holder covering a change in interest and subsequent cessation.",""],
+  "0041/11596885": ["召开股东特别大会审议更名","Extraordinary meeting called on name change","本次会议安排与更名提案有关，股东于 6 月 12 日表决通过议案。","The meeting concerned the proposed change of corporate name. Shareholders approved the resolution on 12 June.",""],
+  "0041/11567565": ["提出更名为 AIMAX 的建议","AIMAX name proposed","公司当时仍使用 Hong Seng Consolidated Berhad 名称。股东批准及注册登记在 6 月完成。","The company still used the Hong Seng Consolidated Berhad name at this stage. Approval and registration followed in June.",""],
+  "0041/11551327": ["披露吉隆坡高院诉讼进度","Kuala Lumpur High Court case update","公告涉及公司与 HKL Dynamics 收到的修订诉状。双方随后和解，法院于 7 月 31 日撤销案件。","The update concerns an amended claim against the company and HKL Dynamics. The parties later settled and the court struck out the case on 31 July.",""],
+  "0041/11475463": ["AIMAX Capital 与借款人签订债务清偿协议","AIMAX Capital signs debt settlement agreements","4 月 9 日，全资子公司与四方借款人签订协议，处理欠付给该公司的款项。实际收款须另行核实。","On 9 April the subsidiary signed agreements with four borrowers covering amounts owed to it. Actual collections require separate confirmation.","https://www.bursamalaysia.com/market_information/announcements/company_announcement/announcement_details?ann_id=3653791"],
+  "0041/11475421": ["3 月季度财务资助公告","March-quarter financial assistance","公告披露全资子公司 AIMAX Capital 截至 3 月 31 日的日常放贷业务。","The group disclosed ordinary lending by wholly owned AIMAX Capital at 31 March.","https://www.bursamalaysia.com/market_information/announcements/company_announcement/announcement_details?ann_id=3653789"],
+  "0041/11318677": ["公布第 24 届股东周年大会结果","Results of the 24th annual meeting","公司于 3 月 18 日公布大会表决结果，分项议案和票数见会议公告。","The company published the meeting outcome on 18 March. The filing gives a breakdown by resolution.",""],
+  "0034/11719638": ["再调拨约 271 万令吉配股资金","RM2.71m in rights proceeds reallocated","公司将 2024 年配股所得款中原拟用于仓储、设备和车队的约 271 万令吉，改用于采购移动及履约业务的 ICT 产品。","MMAG redirected about RM2.71m from the 2024 rights issue earmarked for logistics assets to ICT purchases for its mobile and fulfilment business.","https://www.bursamalaysia.com/market_information/announcements/company_announcement/announcement_details?ann_id=3736812"],
+  "0034/11719516": ["已向注册官提交减资文件","Capital reduction documents lodged","12 月 18 日，公司向注册官提交减资决议及通知，涉及最多 1.3 亿令吉已发行股本。公告未列明实际生效日期。","On 18 December, MMAG filed the resolution and notice for a reduction of up to RM130m in issued capital. The filing does not give an effective date.","https://www.bursamalaysia.com/market_information/announcements/company_announcement/announcement_details?ann_id=3736689"],
+  "0034/11713061": ["MOV Capital 披露 9 月底放贷情况","MOV Capital reports lending at September end","公司称，该子公司的日常放贷对截至 9 月的财期净资产及每股盈利没有重大影响。","MMAG reported no material effect on net assets or earnings per share from the subsidiary’s ordinary lending for the period to September.","https://www.bursamalaysia.com/market_information/announcements/company_announcement/announcement_details?ann_id=3730177"],
+  "0034/11713027": ["9 月季度净亏损收窄至 1,864.9 万令吉","Quarterly net loss narrows to RM18.649m","截至 9 月的单季营收由上季 16,609.2 万增至 18,779.2 万令吉，净亏损从 2,486.3 万降至 1,864.9 万令吉。","Quarterly revenue rose from RM166.092m to RM187.792m. The net loss narrowed from RM24.863m to RM18.649m.","https://www.bursamalaysia.com/market_information/announcements/company_announcement/announcement_details?ann_id=3730170"],
+  "0034/11700619": ["集团部分银行账户已解除冻结","Restrictions lifted on affected accounts","公司披露，先前受冻结限制的集团银行账户已解冻。3 月关于账户冻结及其影响的公告为历史记录。","MMAG said the restrictions on previously frozen group accounts had been lifted. The March notices describe the earlier freeze.","https://www.bursamalaysia.com/market_information/announcements/company_announcement/announcement_details?ann_id=3723653"],
+  "0034/11698193": ["股东批准减资议案","Shareholders approve capital reduction","11 月 5 日股东特别大会通过减资议案。公司于 12 月 18 日另行披露决议及通知已提交注册官。","Shareholders approved the reduction on 5 November. On 18 December the company reported lodging the resolution and notice with the registrar.","https://www.bursamalaysia.com/market_information/announcements/company_announcement/announcement_details?ann_id=3722414"],
+  "0034/11688995": ["补充披露拟出售货机事项","Further details on proposed aircraft sale","这份公告补充 10 月 19 日披露的货机出售协议，具体资料载于附件。交付情况仍须另行核实。","The attachment supplements the aircraft sale agreement disclosed on 19 October. Delivery requires separate confirmation.","https://www.bursamalaysia.com/market_information/announcements/company_announcement/announcement_details?ann_id=3717288"],
+  "0034/11686987": ["MJets Air 拟以 280 万美元出售货机","MJets Air agrees to US$2.8m aircraft sale","间接子公司 MJets Air 与 Mont Gabanon Airlines 签订协议，拟以现金出售一架波音 B737-400SF 货机。","The indirect subsidiary agreed to sell a Boeing B737-400SF freighter to Mont Gabanon Airlines for cash.","https://www.bursamalaysia.com/market_information/announcements/company_announcement/announcement_details?ann_id=3716246"],
+  "0034/11683339": ["减资上限 1.3 亿令吉的股东通函","Circular on proposed RM130m capital reduction","通函向股东说明削减已发行股本的建议，金额上限为 1.3 亿令吉。股东随后于 11 月 5 日表决通过。","The circular explained the proposed reduction of up to RM130m in issued capital. Shareholders approved it on 5 November.",""],
+  "0034/11682813": ["召集股东特别大会审议减资","Extraordinary meeting called on capital reduction","公司安排股东审议减资议案。其后公布的表决结果及注册官文件可分别查阅。","The notice convened a meeting to consider the capital reduction. Separate filings report the vote and subsequent lodgement.",""],
+  "0034/11682389": ["披露 9 月季度财务资助","September-quarter lending disclosed","公告涵盖 MOV Capital 截至 9 月 30 日的日常放贷业务。11 月 27 日另有同一报告期的披露。","This covers MOV Capital’s ordinary lending for the quarter ended 30 September. A 27 November filing covers the same reporting date.","https://www.bursamalaysia.com/market_information/announcements/company_announcement/announcement_details?ann_id=3713729"],
+  "0034/11673607": ["第 22 届股东周年大会通过全部议案","All annual meeting resolutions approved","9 月 25 日，股东周年大会按投票表决方式通过通知列明的全部议案。","Shareholders approved every resolution in the notice by poll at the 22nd annual meeting on 25 September.",""],
+  "0034/11670799": ["提出最多减资 1.3 亿令吉","Capital reduction of up to RM130m proposed","公司提出削减已发行股本的计划。后续节点包括 11 月 5 日股东批准及 12 月 18 日提交文件。","MMAG proposed reducing issued capital. Shareholder approval followed on 5 November and documents were lodged on 18 December.",""],
+  "0034/11655725": ["MOV Capital 6 月底放贷汇总","MOV Capital reports June lending","公司披露旗下放贷机构截至 6 月 30 日的财务资助总额，明细见公告附件。","The group disclosed ordinary lending by MOV Capital at 30 June. The attachment gives details.","https://www.bursamalaysia.com/market_information/announcements/company_announcement/announcement_details?ann_id=3699135"],
+  "0034/11655675": ["6 月季度净亏损 2,486.3 万令吉","June-quarter net loss of RM24.863m","单季营收 16,609.2 万令吉，净亏损较 3 月季度的 12,164.5 万令吉收窄。","Quarterly revenue reached RM166.092m. The net loss narrowed from RM121.645m in the March quarter.","https://www.bursamalaysia.com/market_information/announcements/company_announcement/announcement_details?ann_id=3699123"],
+  "0034/11640329": ["经常性关联交易授权通函","Circular on recurring related-party dealings","通函列明拟向股东申请的经常性关联交易授权，涉及日常收入或交易性质的业务。","The circular explains the proposed shareholder mandate for recurring related-party transactions in ordinary revenue and trading activities.",""],
+  "0034/11640331": ["公布 2026 年报与企业治理报告","Annual and governance reports released","公司提交 2026 年度报告与企业治理报告。审阅该期表现时应留意财务报告涵盖的月份。","MMAG filed its 2026 annual and corporate governance reports. Check the length of the reporting period when comparing results.",""],
+  "0034/11639055": ["公布股东周年大会安排","Annual meeting scheduled","会议通知列明第 22 届股东周年大会拟于 9 月 25 日举行。表决结果已另行公告。","The notice scheduled the 22nd annual meeting for 25 September. A separate announcement reports voting results.",""],
+  "0034/11638343": ["寻求经常性关联交易授权","Mandate sought for related-party transactions","公司拟取得股东授权，以处理经常发生的收入或交易性质关联交易。7 月 30 日另发布通函。","MMAG proposed a shareholder mandate for recurring revenue or trading transactions with related parties. A circular followed on 30 July.",""],
+  "0034/11636361": ["董事披露交易限制期内买卖意向","Director discloses intention to deal","该公告披露交易限制期内的证券买卖意向。实际成交数量和日期须查阅后续申报。","The notice records an intention to deal during the closed period. Any completed transaction requires a separate disclosure.",""],
+  "0034/11628853": ["7 月财务资助公告","July financial assistance notice","公司于 7 月 9 日发布财务资助公告。金额和涉及期间以原公告及其附件为准。","The 9 July filing concerns financial assistance. Refer to the filing and attachment for the amount and period.",""],
+  "0034/11621941": ["一名执行董事辞任","Executive director resigns","辞任于 6 月 29 日生效。公司披露该董事与董事会没有意见分歧。","The resignation took effect on 29 June. The filing records no disagreement with the board.","https://www.bursamalaysia.com/market_information/announcements/company_announcement/announcement_details?ann_id=3680708"],
+  "0034/11604087": ["更新 3 月底财务资助披露","March lending disclosure updated","公告再次披露 MOV Capital 截至 3 月 31 日的贷款业务，与 5 月 26 日公告涉及同一报告日。","The update covers MOV Capital’s lending at 31 March, the same reporting date as the 26 May disclosure.","https://www.bursamalaysia.com/market_information/announcements/company_announcement/announcement_details?ann_id=3671316"],
+  "0034/11602759": ["MOV Capital 3 月底放贷披露","MOV Capital reports March lending","公司披露截至 3 月 31 日的日常放贷情况。5 月 28 日另有同一报告期的更新。","MMAG reported lending activity as of 31 March. A further notice on 28 May covers the same period.","https://www.bursamalaysia.com/market_information/announcements/company_announcement/announcement_details?ann_id=3670606"],
+  "0034/11602747": ["3 月季度净亏损 12,164.5 万令吉","March-quarter net loss of RM121.645m","截至 3 月的三个月营收 16,600.8 万令吉。该数字按单季口径列示，全年累计数字见原表。","Revenue was RM166.008m for the three months to March. The filing presents cumulative figures separately.","https://www.bursamalaysia.com/market_information/announcements/company_announcement/announcement_details?ann_id=3670603"],
+  "0034/11559177": ["终止原定 2,590 万美元的购机协议","US$25.9m aircraft purchase agreement terminated","集团与卖方于 4 月 23 日同意终止 2025 年签订的购机协议。10 月披露的货机出售另属一项交易。","The group and seller agreed on 23 April to end a 2025 aircraft purchase agreement. The October disposal was a separate transaction.",""],
+  "0034/11555151": ["限制期内的证券交易意向","Notice of intent to trade during closed period","公告披露交易意向，实际是否成交及涉及权益变动仍需另查。","The notice concerns a proposed dealing. Completion and any resulting ownership change require separate confirmation.",""],
+  "0034/11475015": ["4 月财务资助披露","April financial assistance filing","公司于 4 月 9 日发布财务资助公告，具体项目及金额以原文为准。","The 9 April notice concerns financial assistance. The filing contains the underlying terms.",""],
+  "0034/11315885": ["补充说明部分账户冻结的经营影响","Operating impact of account restrictions clarified","公司当时称仍可利用其他账户维持经营，完整财务影响尚难确定。11 月 11 日公告披露相关限制已解除。","MMAG said it could use other accounts and was still assessing the financial impact. It later reported the restrictions lifted on 11 November.","https://www.bursamalaysia.com/market_information/announcements/company_announcement/announcement_details?ann_id=3646663"],
+  "0034/11266057": ["披露部分银行账户曾被冻结","Group reports a freeze on certain bank accounts","据公司披露，部分账户自 2025 年 10 至 11 月间陆续被冻结。公司于 2026 年 11 月 11 日另行公布解除限制。","The company reported freezes on certain accounts beginning in October and November 2025. It reported the restrictions lifted on 11 November 2026.","https://www.bursamalaysia.com/market_information/announcements/company_announcement/announcement_details?ann_id=3644507"],
+}
+
+// Readable disclosure copies from the issuer IR pages, matched by issuer, date and subject.
+
+const filingSources = {
+ "10719119": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202511266600019&Symbol=0200",
+  "https://klse.i3investor.com/web/announcement/detail/2014376"
+ ],
+ "10724905": [
+  "https://klse.i3investor.com/web/announcement/detail/2015226"
+ ],
+ "10726487": [
+  "https://klse.i3investor.com/web/announcement/detail/2015860"
+ ],
+ "10726517": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202511286600015&Symbol=5216"
+ ],
+ "11140101": [
+  "https://klse.i3investor.com/web/announcement/detail/2034969"
+ ],
+ "11173985": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202602246600011&Symbol=0200"
+ ],
+ "11176351": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202602256600018&Symbol=5216"
+ ],
+ "11182713": [
+  "https://klse.i3investor.com/web/announcement/detail/2039036"
+ ],
+ "11598501": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202605216600021&Symbol=5216"
+ ],
+ "11599849": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202605226600014&Symbol=0200",
+  "https://klse.i3investor.com/web/announcement/detail/2063610"
+ ],
+ "11602231": [
+  "https://klse.i3investor.com/web/announcement/detail/2064714"
+ ],
+ "11655491": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202608276600008&Symbol=5216"
+ ],
+ "11655675": [
+  "https://klse.i3investor.com/web/announcement/detail/2103052"
+ ],
+ "11655785": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202608276600013&Symbol=0200",
+  "https://klse.i3investor.com/web/announcement/detail/2103104"
+ ],
+ "11656299": [
+  "https://klse.i3investor.com/web/announcement/detail/2103306"
+ ],
+ "11672977": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202609245000006&Symbol=0200"
+ ],
+ "11681053": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202610086500001&Symbol=0200"
+ ],
+ "11682379": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202610096900002&Symbol=0200"
+ ],
+ "11682381": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202610095000007&Symbol=0200"
+ ],
+ "11684127": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202610145200001&Symbol=0200"
+ ],
+ "11688951": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202610215000007&Symbol=0200"
+ ],
+ "11690783": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202610235000006&Symbol=0200"
+ ],
+ "11696151": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202611025100012&Symbol=0200"
+ ],
+ "11698449": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202611055000007&Symbol=0200"
+ ],
+ "11700619": [
+  "https://klse.i3investor.com/web/announcement/detail/2106807"
+ ],
+ "11709775": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202611255000009&Symbol=0200"
+ ],
+ "11709781": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202611256900002&Symbol=0200"
+ ],
+ "11709783": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202611256900003&Symbol=0200"
+ ],
+ "11709787": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202611256900004&Symbol=0200"
+ ],
+ "11709789": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202611256900005&Symbol=0200"
+ ],
+ "11711421": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202611266600025&Symbol=5216",
+  "https://klse.i3investor.com/web/announcement/detail/2121364"
+ ],
+ "11711441": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202611266600019&Symbol=0200",
+  "https://klse.i3investor.com/web/announcement/detail/2121380"
+ ],
+ "11712837": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202611275100021&Symbol=5216"
+ ],
+ "11712839": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202611275100022&Symbol=5216"
+ ],
+ "11712841": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202611277400005&Symbol=5216"
+ ],
+ "11713027": [
+  "https://klse.i3investor.com/web/announcement/detail/2122188"
+ ],
+ "11713061": [
+  "https://klse.i3investor.com/web/announcement/detail/2122170"
+ ],
+ "11713357": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202611275000023&Symbol=0200"
+ ],
+ "11713407": [
+  "https://klse.i3investor.com/web/announcement/detail/2122069"
+ ],
+ "11713443": [
+  "https://klse.i3investor.com/web/announcement/detail/2122073"
+ ],
+ "11713811": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202611307400004&Symbol=5216"
+ ],
+ "11714499": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202612015100043&Symbol=5216"
+ ],
+ "11714500": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202612015100035&Symbol=5216"
+ ],
+ "11714501": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202612015100036&Symbol=5216"
+ ],
+ "11714502": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202612015000007&Symbol=5216"
+ ],
+ "11714503": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202612015100037&Symbol=5216"
+ ],
+ "11714504": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202612015100038&Symbol=5216"
+ ],
+ "11714505": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202612017400005&Symbol=5216"
+ ],
+ "11714721": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202612025000006&Symbol=5216"
+ ],
+ "11715496": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202612045100011&Symbol=5216"
+ ],
+ "11715497": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202612045100012&Symbol=5216"
+ ],
+ "11715498": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202612045100013&Symbol=5216"
+ ],
+ "11715499": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202612045100014&Symbol=5216"
+ ],
+ "11715500": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202612045100015&Symbol=5216"
+ ],
+ "11715501": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202612047400002&Symbol=5216"
+ ],
+ "11716018": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202612075000011&Symbol=0200"
+ ],
+ "11716050": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202612076800002&Symbol=0200"
+ ],
+ "11716051": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202612075000013&Symbol=5216"
+ ],
+ "11716079": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202612076800001&Symbol=0200"
+ ],
+ "11716085": [
+  "https://klse.i3investor.com/web/announcement/detail/2125054"
+ ],
+ "11716188": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202612085200004&Symbol=0200"
+ ],
+ "11716189": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202612085200003&Symbol=0200"
+ ],
+ "11716234": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202612085000007&Symbol=5216"
+ ],
+ "11716459": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202612085100033&Symbol=5216"
+ ],
+ "11716460": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202612085100034&Symbol=5216",
+  "https://klse.i3investor.com/web/announcement/detail/2125402"
+ ],
+ "11716461": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202612085100035&Symbol=5216"
+ ],
+ "11716462": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202612085100036&Symbol=5216"
+ ],
+ "11716463": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202612085100037&Symbol=5216"
+ ],
+ "11716464": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202612085100038&Symbol=5216"
+ ],
+ "11716465": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202612085100039&Symbol=5216"
+ ],
+ "11716466": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202612087400006&Symbol=5216"
+ ],
+ "11716571": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202612095200001&Symbol=0200"
+ ],
+ "11716925": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202612105000003&Symbol=5216",
+  "https://klse.i3investor.com/web/announcement/detail/2125920"
+ ],
+ "11716941": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202612105000004&Symbol=0200"
+ ],
+ "11717228": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202612105000011&Symbol=5216",
+  "https://klse.i3investor.com/web/announcement/detail/2126297"
+ ],
+ "11718523": [
+  "https://klse.i3investor.com/web/announcement/detail/2127457"
+ ],
+ "11718644": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202612165100002&Symbol=0200",
+  "https://klse.i3investor.com/web/announcement/detail/2127639"
+ ],
+ "11718645": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202612165100001&Symbol=0200"
+ ],
+ "11719010": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202612175000004&Symbol=0200",
+  "https://klse.i3investor.com/web/announcement/detail/2128004"
+ ],
+ "11719011": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202612175200003&Symbol=0200",
+  "https://klse.i3investor.com/web/announcement/detail/2128005"
+ ],
+ "11719239": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202612175100018&Symbol=0200",
+  "https://klse.i3investor.com/web/announcement/detail/2128065"
+ ],
+ "11719251": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202612175200005&Symbol=0200",
+  "https://klse.i3investor.com/web/announcement/detail/2128095"
+ ],
+ "11719275": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202612175200004&Symbol=0200",
+  "https://klse.i3investor.com/web/announcement/detail/2128117"
+ ],
+ "11719638": [
+  "https://klse.i3investor.com/web/announcement/detail/2128729"
+ ],
+ "11719642": [
+  "https://www.insage.com.my/ir/cmn/Announcement.aspx?NewsID=202612185000011&Symbol=5216",
+  "https://klse.i3investor.com/web/announcement/detail/2128743"
+ ]
+}
+
+// Public disclosure references for the offline view. No prices, personal data or article content.
+const archive={"5216":[["11719642","2026-12-18T09:28:00.000Z","其他公告"],["11717228","2026-12-10T10:06:00.000Z","股权交易"],["11716925","2026-12-10T04:33:00.000Z","股权交易"],["11716459","2026-12-08T10:39:00.000Z","股东变动"],["11716460","2026-12-08T10:39:00.000Z","股东变动"],["11716461","2026-12-08T10:39:00.000Z","股东变动"],["11716462","2026-12-08T10:39:00.000Z","股东变动"],["11716464","2026-12-08T10:39:00.000Z","股东变动"],["11716463","2026-12-08T10:39:00.000Z","股东变动"],["11716465","2026-12-08T10:39:00.000Z","股东变动"],["11716466","2026-12-08T10:39:00.000Z","股权交易"],["11716234","2026-12-08T09:13:00.000Z","股权交易"],["11716051","2026-12-07T10:15:00.000Z","股权交易"],["11715496","2026-12-04T09:17:00.000Z","股东变动"],["11715498","2026-12-04T09:17:00.000Z","股东变动"],["11715497","2026-12-04T09:17:00.000Z","股东变动"],["11715499","2026-12-04T09:17:00.000Z","股东变动"],["11715501","2026-12-04T09:17:00.000Z","股权交易"],["11715500","2026-12-04T09:17:00.000Z","股东变动"],["11714721","2026-12-02T09:37:00.000Z","股权交易"],["11714499","2026-12-01T10:39:00.000Z","股东变动"],["11714500","2026-12-01T10:39:00.000Z","股东变动"],["11714501","2026-12-01T10:39:00.000Z","股东变动"],["11714503","2026-12-01T10:39:00.000Z","股东变动"],["11714505","2026-12-01T10:39:00.000Z","股权交易"],["11714504","2026-12-01T10:39:00.000Z","股东变动"],["11714502","2026-12-01T10:39:00.000Z","股权交易"],["11713811","2026-11-30T09:36:00.000Z","股权交易"],["11712837","2026-11-27T09:42:00.000Z","股东变动"],["11712839","2026-11-27T09:42:00.000Z","股东变动"]],"0200":[["11719275","2026-12-17T09:50:00.000Z","增资配股"],["11719251","2026-12-17T09:44:00.000Z","增资配股"],["11719239","2026-12-17T09:34:00.000Z","股东变动"],["11719011","2026-12-17T08:02:00.000Z","停复牌"],["11719010","2026-12-17T07:56:00.000Z","承销退出"],["11718644","2026-12-16T05:27:00.000Z","股东变动"],["11718645","2026-12-16T05:27:00.000Z","股东变动"],["11716941","2026-12-10T05:03:00.000Z","股权交易"],["11716571","2026-12-09T05:05:00.000Z","增资配股"],["11716189","2026-12-08T06:27:00.000Z","增资配股"],["11716188","2026-12-08T06:23:00.000Z","增资配股"],["11716079","2026-12-07T10:30:00.000Z","增资配股"],["11716050","2026-12-07T10:16:00.000Z","增资配股"],["11716018","2026-12-07T09:59:00.000Z","增资配股"],["11713357","2026-11-27T10:39:00.000Z","融资动态"],["11711441","2026-11-26T09:59:00.000Z","其他公告"],["11709775","2026-11-25T09:55:00.000Z","其他公告"],["11709781","2026-11-25T09:55:00.000Z","其他公告"],["11709783","2026-11-25T09:55:00.000Z","其他公告"],["11709787","2026-11-25T09:55:00.000Z","其他公告"],["11709789","2026-11-25T09:54:00.000Z","其他公告"],["11698449","2026-11-05T10:03:00.000Z","其他公告"],["11696151","2026-11-02T09:30:00.000Z","股东变动"],["11690783","2026-10-23T10:30:00.000Z","其他公告"],["11688951","2026-10-21T10:08:00.000Z","其他公告"],["11684127","2026-10-14T04:32:00.000Z","其他公告"],["11682379","2026-10-09T09:48:00.000Z","其他公告"],["11682381","2026-10-09T09:48:00.000Z","融资动态"],["11681053","2026-10-08T04:47:00.000Z","其他公告"],["11672977","2026-09-24T09:49:00.000Z","其他公告"]],"0041":[["11718523","2026-12-15T10:14:00.000Z","股权交易"],["11716085","2026-12-07T10:38:00.000Z","股权交易"],["11714396","2026-12-01T09:43:00.000Z","其他公告"],["11714397","2026-12-01T09:42:00.000Z","其他公告"],["11713443","2026-11-27T11:01:00.000Z","融资动态"],["11713407","2026-11-27T10:55:00.000Z","其他公告"],["11683949","2026-10-13T10:14:00.000Z","股权交易"],["11682361","2026-10-09T09:44:00.000Z","股权交易"],["11682367","2026-10-09T09:44:00.000Z","融资动态"],["11674481","2026-09-28T09:27:00.000Z","股东变动"],["11674489","2026-09-28T09:26:00.000Z","股东变动"],["11660027","2026-09-02T09:35:00.000Z","融资动态"],["11656291","2026-08-27T10:07:00.000Z","融资动态"],["11656299","2026-08-27T10:06:00.000Z","其他公告"],["11641179","2026-07-31T09:34:00.000Z","其他公告"],["11628529","2026-07-09T09:20:00.000Z","融资动态"],["11618557","2026-06-24T07:38:00.000Z","其他公告"],["11615813","2026-06-18T09:46:00.000Z","其他公告"],["11612935","2026-06-12T09:40:00.000Z","其他公告"],["11602231","2026-05-26T09:26:00.000Z","其他公告"],["11599459","2026-05-22T09:24:00.000Z","融资动态"],["11599433","2026-05-22T09:21:00.000Z","其他公告"],["11598193","2026-05-21T09:35:00.000Z","股东变动"],["11598197","2026-05-21T09:34:00.000Z","股东变动"],["11596885","2026-05-20T09:16:00.000Z","其他公告"],["11567565","2026-04-29T09:26:00.000Z","其他公告"],["11551327","2026-04-21T09:13:00.000Z","其他公告"],["11475463","2026-04-09T10:08:00.000Z","融资动态"],["11475421","2026-04-09T10:07:00.000Z","融资动态"],["11318677","2026-03-18T09:17:00.000Z","其他公告"]],"0034":[["11719638","2026-12-18T09:29:00.000Z","增资配股"],["11719516","2026-12-18T09:05:00.000Z","增资配股"],["11713061","2026-11-27T10:00:00.000Z","融资动态"],["11713027","2026-11-27T09:56:00.000Z","其他公告"],["11700619","2026-11-11T10:14:00.000Z","交易限制"],["11698193","2026-11-05T09:19:00.000Z","增资配股"],["11688995","2026-10-21T10:30:00.000Z","其他公告"],["11686987","2026-10-19T09:52:00.000Z","其他公告"],["11683339","2026-10-13T01:42:00.000Z","其他公告"],["11682813","2026-10-12T09:19:00.000Z","其他公告"],["11682389","2026-10-09T09:52:00.000Z","融资动态"],["11673607","2026-09-25T09:18:00.000Z","其他公告"],["11670799","2026-09-22T09:06:00.000Z","增资配股"],["11655725","2026-08-27T09:23:00.000Z","融资动态"],["11655675","2026-08-27T09:19:00.000Z","其他公告"],["11640329","2026-07-30T10:43:00.000Z","股东变动"],["11640331","2026-07-30T10:43:00.000Z","其他公告"],["11639055","2026-07-29T09:32:00.000Z","其他公告"],["11638343","2026-07-28T09:42:00.000Z","股东变动"],["11636361","2026-07-24T09:23:00.000Z","股权交易"],["11628853","2026-07-09T10:25:00.000Z","融资动态"],["11621941","2026-06-29T10:02:00.000Z","其他公告"],["11604087","2026-05-28T10:24:00.000Z","融资动态"],["11602759","2026-05-26T10:14:00.000Z","融资动态"],["11602747","2026-05-26T10:13:00.000Z","其他公告"],["11559177","2026-04-24T09:53:00.000Z","股权交易"],["11555151","2026-04-23T09:30:00.000Z","股权交易"],["11475015","2026-04-09T09:24:00.000Z","融资动态"],["11315885","2026-03-17T09:22:00.000Z","交易限制"],["11266057","2026-03-10T10:12:00.000Z","交易限制"]]}
+
+// Local publication times. For syndicated entries, the index time can differ from the publisher's edition date.
+const pressNotes = [
+  ['5216','1844122','2026-12-18T22:52:06+08:00','Berita Harian',
+    'i-Kad 合同续至 2029 年，金额上限不变','i-Kad contract extended to 2029 with no increase in its cap',
+    '据报道，Datasonic 子公司获准继续供卡 24 个月，至 2029 年 4 月 30 日。供货数量和合同金额上限维持不变，1.4 亿令吉为原合同金额。',
+    'Datasonic’s subsidiary will supply the cards for another 24 months through 30 April 2029. Quantities and the contract ceiling stay unchanged. The RM140m figure refers to the original contract.',
+    'https://www.bharian.com.my/bisnes/korporat/2026/12/1766506/datasonic-dapat-lanjutan-kontrak-selama-dua-tahun-bekal-kad-pekerja'],
+  ['5216','1844119','2026-12-18T22:25:27+08:00','The Edge Malaysia',
+    '公司新闻汇编｜i-Kad 续约须延长履约保函','Roundup · Datasonic must extend its i-Kad performance bond',
+    '该报在多家公司新闻汇编中指出，Datasonic Technologies 须就这次续约延长约 233 万令吉履约保函的有效期。',
+    'The corporate roundup notes that Datasonic Technologies must extend the validity of its RM2.33m performance bond for the same i-Kad renewal.',
+    'https://theedgemalaysia.com/node/830389'],
+  ['5216','1844100','2026-12-18T21:05:43+08:00','Sin Chew Daily · KLSE Screener',
+    '德达飞讯确认收到内政部续期函','Datasonic accepts the ministry’s extension letter',
+    '《星洲日报》报道，集团于 12 月 18 日接获并接受续期函。新的两年供应期从现有合同届满翌日，即 2027 年 5 月 1 日开始。',
+    'Sin Chew reports that Datasonic accepted the extension letter on 18 December. The next two years of supply start on 1 May 2027, immediately after the existing term.',
+    'https://www.klsescreener.com/v2/news/view/1844100'],
+  ['0200','1844090','2026-12-18T20:57:16+08:00','Sin Chew Daily · KLSE Screener',
+    '银丰 IF 就配股安排寻求交易所书面澄清','Revenue IF seeks written clarification from Bursa',
+    '《星洲日报》报道，公司否认已放弃附送凭单的配股计划，并表示拟申请暂停交易。是否停牌和何时复牌须查阅交易所正式通告。',
+    'Sin Chew reports that Revenue IF disputed the cancellation and said it intended to request a suspension. Exchange notices determine the actual trading schedule.',
+    'https://www.klsescreener.com/v2/news/view/1844090'],
+  ['5216','1844062','2026-12-18T19:42:01+08:00','New Straits Times · KLSE Screener',
+    '公司预计 i-Kad 续约自 2028 财年起贡献盈利','Datasonic expects an earnings contribution from FY2028',
+    '据报道，公司预计这次续约有助于截至 2028 年 3 月底的财年及后续合同期内的盈利和每股净资产。实际贡献金额尚待财报确认。',
+    'Datasonic expects the renewal to support earnings and net assets per share from the year ending March 2028 through the end of the contract. Actual results will depend on delivery.',
+    'https://www.klsescreener.com/v2/news/view/1844062'],
+  ['5216','1844052','2026-12-18T19:27:48+08:00','China Press · KLSE Screener',
+    'i-Kad 履约保函须覆盖合同期满后一年','i-Kad bond must cover a year beyond expiry',
+    '《中国报》报道，此次续约维持原有单价和供货量，并要求子公司延长履约保函，有效期须覆盖合同届满后的 12 个月。',
+    'China Press reports that unit prices and volumes stay unchanged. The subsidiary must keep the performance bond valid for 12 months after the contract expires.',
+    'https://www.klsescreener.com/v2/news/view/1844052'],
+  ['0200','1844045','2026-12-18T18:57:34+08:00','New Straits Times · KLSE Screener',
+    '配股争议影响放贷业务的扩张资金','Funding for Revenue IF’s lending expansion in question',
+    '据《新海峡时报》报道，原配股方案拟筹集约 1.94 亿令吉，其中 1.475 亿令吉拟用于放贷业务。顾问兼承销商辞任后，这笔资金的落实仍有变数。',
+    'Revenue IF had earmarked RM147.5m of the proposed RM193.63m fundraising for its lending business. The adviser and underwriter’s departure puts that funding in doubt.',
+    'https://www.klsescreener.com/v2/news/view/1844045'],
+  ['5216','star-ikad-20261218','2026-12-18T17:53:00+08:00','The Star',
+    '外劳 i-Kad 供货合同再延长两年','Two more years for i-Kad supply',
+    '马来西亚内政部第二次延长供货期。Datasonic 将从 2027 年 5 月 1 日起继续向移民局供应外劳证件，至 2029 年 4 月 30 日。',
+    'The Home Ministry extended the contract a second time. Datasonic will continue supplying foreign worker cards to the Immigration Department from 1 May 2027 to 30 April 2029.',
+    'https://www.thestar.com.my/business/business-news/2026/12/18/datasonic-secures-extension-for-supply-of-ikad-to-immigration-dept'],
+  ['0200','1843788','2026-12-18T07:01:49+08:00','The Star',
+    '《星报》引述承销商退出配股的理由','The Star covers the underwriter’s reasons for leaving',
+    '《星报》根据 17 日公告报道，TA Securities 辞任时提及市场转弱。公司另行否认董事会已批准取消配股，须一并参阅其回应。时间采用报道收录时间。',
+    'Citing the 17 December filing, The Star reports that TA Securities pointed to weakening markets. Revenue IF separately disputed board approval for cancellation. Time shown is the news index timestamp.',
+    'https://www.thestar.com.my/business/business-news/2026/12/18/revenue-if-calls-off-to-proposed-rights-issue'],
+  ['0200','1843780','2026-12-17T23:29:48+08:00','The Edge Malaysia',
+    '公司新闻汇编｜配股争议牵涉近 1.94 亿令吉融资','Roundup · Revenue IF disputes the fate of its fundraising plan',
+    '该报回顾了 TA Securities 辞任及 Revenue IF 当晚的回应。原计划拟筹集最多约 1.94 亿令吉，报道中的数字为融资目标。',
+    'The roundup covers TA Securities’ resignation and the company’s response that evening. The proposed rights issue targeted up to RM193.63m in proceeds.',
+    'https://theedgemalaysia.com/node/830239'],
+  ['0200','1843776','2026-12-17T22:40:04+08:00','The Edge Malaysia',
+    'Revenue IF 对取消配股的公告提出异议','Revenue IF contests the cancellation notice',
+    '公司称董事会未授权顾问发布取消配股的公告，并表示将向交易所要求书面澄清。公司当晚提出的停牌意向仍须与交易所决定分开看。',
+    'Revenue IF said its board had not authorised the notice and would seek written clarification from Bursa. The company also said it would request a trading suspension, which requires a separate exchange decision.',
+    'https://theedgemalaysia.com/node/830235'],
+  ['0200','edge-830157','2026-12-17T16:38:33+08:00','The Edge Malaysia',
+    'TA Securities 退出配股承销','TA Securities withdraws from underwriting',
+    'TA Securities 辞去首席顾问及承销商职务，理由包括市况疲弱。报道依据当日下午的公告，公司当晚对取消配股的说法提出异议。',
+    'TA Securities cited weak markets among its reasons for resigning as adviser and underwriter. Revenue IF disputed the cancellation later that evening.',
+    'https://theedgemalaysia.com/node/830157'],
+  ['0041','1842389','2026-12-14T11:08:58+08:00','The Edge Malaysia',
+    '评论关注 AIMAX Healthcare 债务和解进度','Commentary examines AIMAX Healthcare debt talks',
+    '据该刊评论，MMR Capital 正与 AIMAX Healthcare 推进债务和解，预计可收回约 5,360 万令吉。实际回款仍取决于和解执行情况。',
+    'The column reports that MMR Capital is pursuing a settlement with AIMAX Healthcare. The estimated RM53.6m recovery depends on completion of that arrangement.',
+    'https://theedgemalaysia.com/node/829542'],
+  ['5216','1840973','2026-12-08T19:59:57+08:00','The Edge Malaysia',
+    'Datasonic 拟出售放贷业务','Datasonic plans to sell its lending business',
+    '集团拟以 19 万令吉出售放贷业务，以减少坏账风险。预计约 4,551 万令吉的账面收益主要来自移除相关净负债，与现金对价有别。',
+    'Datasonic proposed a RM190,000 sale to reduce bad loan exposure. The expected RM45.51m accounting gain mainly reflects the removal of net liabilities from its books.',
+    'https://theedgemalaysia.com/node/828964'],
+  ['0034','1838690','2026-12-02T18:42:21+08:00','The Edge Malaysia',
+    '前执行董事就 MMAG 决策程序作证','Former director describes how MMAG made decisions',
+    '在 M Jets 诉讼中，前执行董事 Chong Koon Meng 作证称，公司决策由董事会作出。报道记录的是证人陈述，案件结果须以法院裁决为准。',
+    'In the M Jets dispute, former executive director Chong Koon Meng testified that the board made corporate decisions. His testimony represents one account in the proceedings.',
+    'https://theedgemalaysia.com/node/828252'],
+  ['0034','edge-826557','2026-11-19T21:25:04+08:00','The Edge Malaysia',
+    'M Jets 合资纠纷进入庭审','M Jets joint venture dispute heard in court',
+    '两名前董事的律师在庭审中质疑 2023 年的人事安排。争议源于 MMAG 参与的航空货运合资项目，相关说法仍属诉讼当事方主张。',
+    'Lawyers for two former directors questioned their removal in 2023. The allegations arose from a dispute over the air cargo venture involving MMAG and remain claims by parties in the case.',
+    'https://theedgemalaysia.com/node/826557'],
+  ['0041','1807417','2026-10-12T08:32:00+08:00','The Star',
+    '公司新闻汇编｜AIMAX 出售两家公司的原始安排','Roundup · AIMAX outlined two proposed disposals',
+    '《星报》回顾 10 月公布的交易。AIMAX 拟将 IF Security Solution 和 Premiumway Development 售予 Datasonic，用于偿还部分债务。后续进展见公司公告。',
+    'The Star recaps the October plan to sell IF Security Solution and Premiumway Development to Datasonic to repay part of a debt. See subsequent filings for revisions.',
+    'https://www.thestar.com.my/business/business-news/2026/10/12/trading-ideas-genting-unisem-pmb-astral-epmb-azrb-hektar-reit-aimax-citaglobal-nuenergy-avangaad'],
+  ['0041','edge-821286','2026-10-09T21:26:43+08:00','The Edge Malaysia',
+    'AIMAX 拟出售两家公司以抵偿部分债务','AIMAX proposes asset sales to settle part of a debt',
+    '按 10 月公布的协议，Datasonic 拟收购 IF Security Solution 和 Premiumway Development，原定总对价为 1,512 万令吉。后续条款以补充公告为准。',
+    'The October agreements put the combined price for IF Security Solution and Premiumway Development at RM15.12m. Later filings govern any changes to the sale terms.',
+    'https://theedgemalaysia.com/node/821286']
+]
+
+
+
+
+
 
 
 
@@ -234,6 +856,7 @@ const maxSourceAge = 75 * 60 * 1000
 const cacheName = 'marketing-stock.public-filings.v1'
 const tickerColours = ['#2ad8b4','#82adff','#b8a0ff','#ffbd66']
 const categories = {
+  '重大合同':['Contract','#65dec0'],'减资':['Capital reduction','#efa1aa'],'资金用途':['Proceeds','#8ecbff'],'媒体报道':['News','#edb56b'],
   '股东变动':['Shareholding','#88b8ff'], '停复牌':['Trading halt / restart','#ff8899'],
   '承销退出':['Underwriter exit','#ff9677'], '增资配股':['Share capital','#bea0ff'],
   '股权交易':['Equity transactions','#55daca'], '融资动态':['Financing','#f6ba71'],
@@ -243,7 +866,7 @@ const categories = {
 const $ = selector => document.querySelector(selector)
 const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')
 const ico = name => `<svg class="ico" aria-hidden="true"><use href="#${name}"/></svg>`
-const external = (url,txt,cls='source') => `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(txt)} ${ico('ArrowUpRight')}</a>`
+const external = (url,txt,cls='source') => `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(txt)}</a>`
 const calendar = new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Kuala_Lumpur', year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'})
 const stamp = time => calendar.format(new Date(time)).slice(0,16)
 const money = n => (n/1000).toFixed(2).replace('-','−')
@@ -256,14 +879,8 @@ const latest = new Map()
 let busy=false, lastRead=0, failed=new Set(), feedback='', retries=0, timer, due=0, active
 let refreshing=false, backoff=false, waiting=false
 const tr = (zh,en) => lang === 'en' ? en : zh
-const category = k => tr(k,categories[k][0])
-const links = item => `<div class="links">${external(item.url,item.mirror ? tr('交易所原文','Bursa filing') : tr('公告全文','Read filing'))}${item.mirror ? external(item.mirror,tr('公告副本','Filing copy')) : ''}</div>`
-const selected = () => latest.get(current.code)
-function list(){
-  const all = new Map((selected()?.events || []).map(e=>[e.id,e]))
-  for(const item of reviewed[current.code]) all.set(item.id,item)
-  return [...all.values()].sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt))
-}
+const category = k => tr(k,categories[k]?.[0]||k)
+const links = item => `<div class="links"><button class="source" data-report>${tr('财报详情与来源','Report & sources')}</button>${external((filingSources[filingCode(item)]||[])[0]||item.mirror,tr('查阅报告','Read report'))}</div>`
 function briefTime(time){
   const local=calendar.format(new Date(time))
   return local.slice(0,10)===stamp(Date.now()).slice(0,10)?local.slice(11):local.slice(5,16)
@@ -325,18 +942,258 @@ function cards(){
     const color=change>=0?'#2ad8b4':'#ff788d'
     return `<button class="stock" data-code="${c.code}" aria-pressed="${c.code===current.code}" style="--tone:${tickerColours[index]}">
       <span class="stockhead"><span class="badge">${c.symbol[0]}</span><strong>${c.symbol}</strong><span class="code">${c.code}</span></span>
-      <span class="numbers"><span class="value">${money(r.revenue)}</span>${sparkline(rows,color)}</span>
+      <span class="numbers"><span class="value">${money(r.revenue)} <span class="money-label">RM m</span></span>${sparkline(rows,color)}</span>
       <span class="tiny"><strong style="color:${color}">${percent(change)}</strong>${tr('环比','QoQ')}</span>
-      <small>${tr('2026.09 季营收 · 百万令吉','Sep ’26 qtr revenue · RM m')}</small>
+      <small>${tr('2026.09 季营收 · 百万令吉','Sep ’26 qtr revenue')}</small>
       <span class="checked" data-check="${c.code}"></span></button>`
   }).join('')
 }
 
+const marketURL=c=>'https://klse.i3investor.com/mqtrader/app/chart/em-stock/'+c.code+'?theme=dark'
+const directory=(code,kind='announcement')=>'https://klse.i3investor.com/web/stock/'+kind+'/'+code
+const klse=id=>'https://www.klsescreener.com/v2/announcements/view/'+id
+const filingCode=item=>(item.mirror||item.url||'').match(/\/view\/(\d+)$/)?.[1]||item.id?.slice(9)
+const codes=new Map(companies.map(c=>[c.code,c]))
+const priorities=['停复牌','承销退出','股东变动','交易限制','增资配股','融资动态','股权交易','重大合同','减资','资金用途']
+const formatId=e=>e.code+'/'+e.id
+const filingKinds={...Object.fromEntries(Object.values(reviewed).flat().map(e=>[e.id.slice(9),e.category])),
+ '11719642':'重大合同','11719516':'减资','11698193':'减资','11719638':'资金用途'}
+const mediaTypes={contract:['合约与业务进展','Contract coverage'],rights:['配股与融资报道','Rights issue coverage'],trading:['交易状态报道','Trading status coverage'],equity:['股权交易报道','Equity coverage'],results:['业绩相关报道','Earnings coverage'],company:['公司相关报道','Company coverage']}
+let subset=query.get('stock')&&codes.has(query.get('stock'))?current.code:'',kind='all',windowDays=30
+let media=[],mediaState='',contrast=true,mediaPending=false
+let archiveState=null
+const focusId=code=>({'0200':'11719010','5216':'11719642','0041':'11718523','0034':'11719638'})[code]
+const byTime=(a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt)
+function disclosures(c){
+ const grouped=new Map()
+ for(const [id,publishedAt,category] of archive[c.code])grouped.set('klse-ann-'+id,{id:'klse-ann-'+id,publishedAt,category,url:klse(id)})
+ for(const item of latest.get(c.code)?.events||[])grouped.set(item.id,item)
+ for(const item of reviewed[c.code])grouped.set(item.id,item)
+ return [...grouped.values()].map(e=>{
+   const code=c.code,id=e.id.slice(9),l=ledger[code+'/'+id]
+   const tag=filingKinds[id]||e.category
+   const ref=l?.[4]||e.mirror&&e.url||''
+   const short=lang==='en'?1:0
+   const title=l?.[short]||e[lang]||category(tag)
+   const description=l?.[short+2]||e[lang]||tr('请按公告编号核对详细内容。','Check the reference for full terms.')
+   return {...e,code,category:tag,bursa:ref.match(/ann_id=(\d+)$/)?.[1],type:'filing',title,description,
+    precise:!!(l||e.mirror),url:klse(id),record:id}
+ }).sort(byTime)
+}
+function holdings(){
+ const notes=new Map()
+ for(const [code,id,publishedAt,source,zh,en,a,b,url] of pressNotes){
+   notes.set(code+'/'+id,{code,id:'report-'+id,type:'news',source,title:tr(zh,en),description:tr(a,b),publishedAt,url,category:'媒体报道',precise:true})
+ }
+ for(const v of media)for(const item of v.items){
+  const label=tr(...mediaTypes[item.topic])
+  if(!notes.has(v.code+'/'+item.id))notes.set(v.code+'/'+item.id,{code:v.code,id:'report-'+item.id,type:'news',source:'KLSE Screener',title:codes.get(v.code).symbol+' · '+label,
+    description:tr('根据媒体标题归类。涉及金额、交易状态或生效条件时，请核对公司披露。','Classified by headline. Verify terms, dates and trading status against filings.'),category:'媒体报道',publishedAt:item.publishedAt,url:'https://www.klsescreener.com/v2/news/view/'+item.id})
+ }
+ return [...companies.flatMap(disclosures),...notes.values()].sort(byTime)
+}
+// Only reviewed clusters share a row. A new article or separate filing is
+// always visible, even on a date with several stories about one issuer.
+const threads=[
+ ['5216','11719642','1844122','1844119','1844100','1844062','1844052','star-ikad-20261218'],
+ ['0200','11719010','1844090','1844045','1843788','1843780','1843776','edge-830157']
+]
+function threadOf(e){
+ return threads.find(([code,ref,...ids])=>e.code===code&&(e.record===ref||ids.some(id=>e.id==='report-'+id)))
+}
+function collapseNews(rows){
+ const seen=new Map(),out=[]
+ for(const e of rows){
+   const key=e.type==='news'&&threadOf(e)
+   if(!key){out.push(e);continue}
+   if(seen.has(key)){seen.get(key).relatedCount++;continue}
+   const entry={...e,relatedCount:1}
+   seen.set(key,entry);out.push(entry)
+ }
+ return out
+}
+function safeMedia(data){
+ if(!Array.isArray(data?.publications))throw Error()
+ return data.publications.filter(v=>codes.has(v?.code)&&validTime(v.checkedAt)&&Array.isArray(v.items)).map(v=>({
+   code:v.code,checkedAt:v.checkedAt,items:v.items.filter(n=>typeof n?.id==='string'&&/^\d{4,12}$/.test(n.id)&&validTime(n.publishedAt)&&Object.hasOwn(mediaTypes,n.topic)).slice(0,30)
+   .map(({id,topic,publishedAt})=>({id,topic,publishedAt}))
+ }))
+}
+const mediaCache='marketing-stock.press.v1'
+try{media=safeMedia(JSON.parse(localStorage.getItem(mediaCache)))}catch{}
+async function updateMedia(){
+ if(mediaPending)return
+ mediaPending=true
+ try{
+   const r=await fetch(feedURL.replace('/briefs','/news')+'?t='+Date.now(),{cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(12000)})
+   if(!r.ok)throw Error()
+   const rows=safeMedia(await r.json())
+   if(!rows.length)throw Error()
+   for(const v of rows){
+    const old=media.find(m=>m.code===v.code)
+    if(!old)media.push(v)
+    else if(Date.parse(v.checkedAt)>=Date.parse(old.checkedAt))Object.assign(old,v)
+   }
+   mediaState=rows.length<4||media.some(v=>Date.now()-Date.parse(v.checkedAt)>maxSourceAge)?'delayed':'ok'
+   try{localStorage.setItem(mediaCache,JSON.stringify({publications:media}))}catch{}
+ }catch{mediaState='stored'}
+ finally{mediaPending=false;displayData()}
+}
+function nav(){
+ $('#navigation').innerHTML=`<a href="#heading" class="nav-active">${ico('Activity')}${tr('监控总览','Overview')}</a><button data-library>${ico('BookOpen')}${tr('情报中心','Intelligence')}</button><a href="#comparison">${ico('ChartColumnIncreasing')}${tr('财务对比','Financials')}</a><a href="#resources">${ico('Globe2')}${tr('来源中心','Sources')}</a>`
+}
+function eventButton(e,txt){
+ return `<button class="source read" data-open="${esc(formatId(e))}">${esc(txt)}</button>`
+}
 function focusNote(){
-  const focus = reviewed[current.code].find(e=>e.id===current.focus)
-  const first = list()[0]
-  const e = Date.parse(first.publishedAt) > Date.parse(reviewedAt) ? first : focus
-  $('#focus').innerHTML=`<div class="key"><span class="eyebrow">${ico('FileText')}${current.symbol} · ${stamp(e.publishedAt).slice(0,10)}</span><p>${esc(e[lang])}</p>${external(e.url,tr('查看公告','Open filing'))}</div>`
+ const entries=disclosures(current)
+ const top=entries[0],spot=entries.find(e=>e.record===focusId(current.code))||top
+ const e=Date.parse(top.publishedAt)>Date.parse('2026-12-18T17:29:00+08:00')?top:spot
+ $('#focus').innerHTML=`<div class="key"><span class="eyebrow">${ico('TriangleAlert')}${tr('重点跟进','In focus')}</span><p><strong>${current.symbol}</strong>${esc(e.description)}</p>${eventButton(e,tr('事件详情','Details'))}</div>`
+}
+function market(){
+ const c=current
+ $('#market').innerHTML=`<div class="row"><h2 class="title">${ico('ChartCandlestick')}${tr('股价走势','Price chart')} <small>${c.symbol} · MYR</small></h2>
+ <div class="tools"><button id="theme">${tr('原色','Original')}</button><button id="reloadChart">${ico('RefreshCw')}${tr('重载','Reload')}</button></div></div>
+ <p class="chartnote">${tr('点图内周期菜单，选择 Hour 小时线、Day 日线或 Week 周线。Zoom 调整查看范围。','Use the chart menu for Hour, Day or Week candles. Zoom changes the date range.')}</p>
+ <div class="embed"><p class="loading-frame">${tr('正在连接行情图，无法显示时可用下方备用行情。','Loading chart. Alternate sources are available below.')}</p><iframe title="${c.symbol} · MQTrader" src="${marketURL(c)}" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer" width="560" height="480"></iframe></div>
+ <div class="marketinfo"><span>MQTrader · ${tr('行情可能延迟','Quotes may be delayed')}</span><span class="links">${external('https://www.tradingview.com/symbols/MYX-'+c.symbol+'/',tr('备用行情','Quote'))}${external('https://stockanalysis.com/chart/KLSE:'+c.symbol+'/',tr('技术图','Charts'))}${external('https://stockanalysis.com/quote/klse/'+c.symbol+'/history/',tr('历史价格','History'))}</span></div>`
+ const frame=$('#market iframe')
+ frame.addEventListener('load',()=>frame.classList.add('ready'),{once:true})
+ setTimeout(()=>frame.classList.add('ready'),14000)
+ chartStyle()
+}
+function chartStyle(){
+ $('#market iframe').classList.toggle('night',contrast)
+ $('#theme').textContent=contrast?tr('原色','Original'):tr('深色','Dark')
+}
+function eventRow(e){
+ const tag=category(e.category), tone=categories[e.category][1]
+ return `<li class="event" style="--tone:${tone}"><button data-open="${esc(formatId(e))}">
+   <span class="row"><span class="kind"><span class="tag">${tag}</span> <b>${codes.get(e.code).symbol}</b></span><time datetime="${esc(e.publishedAt)}" title="${stamp(e.publishedAt)} MYT">${stamp(e.publishedAt).slice(5)}</time></span>
+   <span class="etitle">${esc(e.title)}</span>
+   <span class="byline">${e.type==='news'?esc(e.source)+(e.relatedCount>1?' · '+e.relatedCount+tr(' 篇报道',' reports'):''):tr('公司公告','Filing')+' · '+e.record} <em>${tr('详情与来源','Details & sources')}</em></span>
+ </button></li>`
+}
+function selectBox(id,label,items,choice){
+ return `<label class="picker"><select id="${id}" aria-label="${label}">${items.map(([v,t])=>`<option value="${esc(v)}" ${String(choice)===String(v)?'selected':''}>${esc(t)}</option>`).join('')}</select>${ico('ChevronDown')}</label>`
+}
+function contentFilter(events,code,tab,where,word='',days=0){
+ const q=word.toLowerCase().trim().replace(/^#/,'')
+ return events.filter(e=>(!code||code===e.code)&&(!days||Date.parse(e.publishedAt)>=Date.now()-days*86400000)&&(!where||where===e.category)
+  &&(tab==='all'||tab===e.type||tab==='priority'&&priorities.includes(e.category))
+  &&(!q||[e.title,e.description,e.code,e.source,codes.get(e.code).symbol,e.category,category(e.category),e.record,e.bursa,e.id,...(ledger[e.code+'/'+e.record]?.slice(0,4)||[])].filter(Boolean).join(' ').toLowerCase().includes(q)))
+}
+const tabsList=()=>[['all',tr('全部','All')],['priority',tr('重点','Priority')],['filing',tr('公告','Filings')],['news',tr('新闻','News')]]
+const firms=()=>[['',tr('全部公司','All stocks')],...companies.map(c=>[c.code,c.symbol])]
+function timeline(){
+ const entries=holdings(),visible=collapseNews(contentFilter(entries,subset,kind,filter))
+ const tags=[...new Set(entries.filter(v=>!subset||subset===v.code).filter(v=>kind==='news'?v.type==='news':kind==='priority'?priorities.includes(v.category):kind==='filing'?v.type==='filing':true).map(e=>e.category))]
+ $('#timeline').innerHTML=`<div class="filters"><h2 class="title">${ico('Radio')}${tr('情报快讯','News & filings')}</h2>
+  ${selectBox('company',tr('筛选公司','Company'),firms(),subset)}</div>
+  <div class="quicktabs">${tabsList().map(([v,t])=>`<button data-kind="${v}" aria-pressed="${v===kind}">${t}</button>`).join('')}</div>
+  <div class="filterline">${selectBox('category',tr('按公告类型筛选','Filter by filing type'),[['',tr('全部类型','All categories')],...tags.map(v=>[v,category(v)])],filter)}
+  <span>${visible.length} ${tr('条记录','records')}</span></div>
+  <ul class="timeline-list">${visible.slice(0,count).map(eventRow).join('')||`<li class="blank">${tr('该筛选下暂无记录','No records match')} <button data-reset>${tr('清除筛选','Reset filters')}</button></li>`}</ul>
+  <div class="railbottom">${visible.length>count?`<button id="more">${tr('更多记录','Load more')}${ico('ChevronDown')}</button>`:''}
+  <button data-library>${tr('搜索全部情报','Search intelligence')} · ${entries.length}</button></div>`
+}
+function heat(){
+ const topics=['股东变动','承销退出','停复牌','交易限制','股权交易','增资配股','减资','融资动态','资金用途','重大合同']
+ const labels=tr(['股东','承销','停复牌','限制','股权','配股','减资','融资','用途','合约'],['Stake','Exit','Halt','Limits','Equity','Issue','Cuts','Loans','Use','Deals'])
+ const data=contentFilter(holdings(),'','filing','','',windowDays)
+ const matrix=companies.map(c=>topics.map(t=>data.filter(e=>e.code===c.code&&t===e.category).length))
+ const high=Math.max(1,...matrix.flat())
+ $('#heat').innerHTML=`<div class="row"><h2 class="title">${ico('ChartNoAxesColumn')}${tr('事件分布','Disclosure activity')}</h2>${selectBox('windowDays',tr('时间范围','Time window'),[7,30,90].map(v=>[v,tr('近 '+v+' 天',v+' days')]),windowDays)}</div>
+ <div class="scroll"><div class="matrix"><span>${tr('公司','Company')}</span>${labels.map(l=>`<span>${l}</span>`).join('')}
+ ${companies.map((c,i)=>`<button class="firm" data-pick="${c.code}">${c.symbol}</button>${matrix[i].map((n,k)=>n?`<button data-cell="${c.code}" data-type="${topics[k]}" aria-label="${c.symbol} ${category(topics[k])} ${n}" style="background:rgba(24,197,161,${(.15+.49*Math.sqrt(n/high)).toFixed(2)})">${n}</button>`:'<span class="zero-cell">–</span>').join('')}`).join('')}</div></div>
+ <p class="sub">${tr('按已收录公告的主类别计数。选择数字核对记录。','Primary topics in tracked filings. Select a number for the underlying records.')}</p>`
+}
+
+
+function peers(){
+ const units=tr('百万令吉','RM m')
+ const snapshot=companies.map(c=>({c,x:financials[c.code][quarter],y:financials[c.code][quarter-1]}))
+ const biggest=Math.max(...snapshot.map(v=>v.x.revenue))
+ $('#peers').innerHTML=`<div class="row"><h2 class="title">${ico('ChartLine')}${tr('四股财务对比','Financial comparison')}</h2><small>${snapshot[0].x.period}</small></div>
+ <div class="peer names"><span>${tr('公司','Stock')}</span><span>${tr('营收','Sales')}</span><span>${tr('环比','QoQ')}</span><span>${tr('净损益','Net')}</span></div>
+ ${snapshot.map(({c,x,y})=>`<button class="peer" data-pick="${c.code}" aria-pressed="${c.code===current.code}"><b>${c.symbol}</b><span>${money(x.revenue)}</span><span class="${y?x.revenue>=y.revenue?'pos':'neg':''}">${y?percent((x.revenue/y.revenue-1)*100):'—'}</span><span class="${x.net<0?'neg':'pos'}">${money(x.net)}</span><i style="width:${(x.revenue/biggest*100).toFixed(2)}%"></i></button>`).join('')}
+ <p class="sub">${units} · ${tr('选择季度柱形联动对比。横条表示当季营收。','Select a quarter in the chart. Bars compare revenue.')}</p>`
+}
+function linkSet(id,code,finance=false){
+ const opts=(filingSources[id]||[]).map(u=>external(u,u.includes('insage.com')?tr('公司披露 · InSage','Issuer · InSage'):tr('I3investor 详情','I3investor filing')))
+ opts.push(external(klse(id),tr('KLSE 公告副本','KLSE filing')))
+ if(!filingSources[id]?.length)opts.push(external('https://cdn.klsescreener.com/v2/announcements/view/'+id,tr('KLSE 备用线路','KLSE alternate')))
+ opts.push(external(directory(code,finance?'financial-quarter':'announcement'),finance?tr('季报目录','Quarterly index'):tr('公告目录','Issuer index')))
+ return `<div class="route-links">${opts.join('')}</div>`
+}
+function resources(){
+ const c=current
+ const links=[
+ [tr('公告','Filings'),directory(c.code),'I3investor','https://www.klsescreener.com/v2/announcements/stock/'+c.code,'KLSE Screener'],
+ [tr('季报','Reports'),directory(c.code,'financial-quarter'),'I3investor',financials[c.code][4].mirror,tr('最近一期','Latest report')],
+ [tr('新闻','News'),directory(c.code,'news-blogs'),tr('媒体与评论','Media & blogs'),'https://www.klsescreener.com/v2/stocks/view/'+c.code,tr('公司资料','Issuer profile')],
+ [tr('行情','Prices'),'https://www.tradingview.com/symbols/MYX-'+c.symbol+'/','TradingView','https://www.thestar.com.my/business/marketwatch/stocks?qcounter='+c.symbol,'The Star']]
+ const checks=media.find(v=>v.code===c.code)?.checkedAt
+ $('#resources').innerHTML=`<div class="row"><h2 class="title">${ico('Globe2')}${tr('来源中心','Sources')} <small>${c.symbol} · ${c.code}</small></h2>${selectBox('sourceCompany',tr('来源公司','Source company'),firms().slice(1),current.code)}</div>
+ <div class="resource-grid">${links.map(([t,u,n,v,b])=>`<div><b>${t}</b>${external(u,n)}${external(v,b)}</div>`).join('')}</div>
+ <div class="source-info">${tr('公告核查','Filings checked')} ${latest.get(c.code)?.checkedAt?stamp(latest.get(c.code).checkedAt):tr('存档','Archive')} · ${tr('新闻索引','Media index')} ${checks?stamp(checks):tr('精选报道','Selected articles')}${mediaState==='stored'?tr(' · 索引未连接',' · Index offline'):mediaState==='delayed'?tr(' · 部分延迟',' · Partial delay'):''} · MYT</div>
+ <p class="sub">${tr('外站可能要求验证。打开站内详情可查看披露时间、编号、双语摘要与备用链接。媒体报道单独标注。','External sites may request verification. Details include dates, references, bilingual summaries and alternate links. News is labelled separately.')}</p>`
+}
+const sheet=$('#sheet')
+function modal(title,html,back=false){
+ sheet.innerHTML=`<div class="dialog-head">${back?`<button data-back>${tr('返回','Back')}</button>`:''}<h2 id="sheetTitle">${esc(title)}</h2><button data-close aria-label="${tr('关闭','Close')}">×</button></div><div class="dialog-body">${html}</div>`
+ if(!sheet.open)sheet.showModal()
+ sheet.scrollTop=0
+}
+function openRecord(key){
+ const e=holdings().find(r=>formatId(r)===key)
+ if(!e)return
+ const back=sheet.open&&!!$('#lookup')
+ if(back)archiveState.scroll=$('#results').scrollTop
+ const c=codes.get(e.code),ann=e.type==='filing'
+ const q=financials[e.code].findIndex(r=>filingCode(r)===e.record)
+ const cluster=threadOf(e)
+ const related=holdings().filter(v=>v.code===e.code&&v.id!==e.id&&(cluster?threadOf(v)===cluster:v.category===e.category&&v.precise))
+  .sort((a,b)=>Number(b.type==='filing')-Number(a.type==='filing')||byTime(a,b)).slice(0,cluster?12:3)
+ modal(c.symbol+' · '+c.code,`<span class="tag" style="--tone:${categories[e.category][1]}">${category(e.category)}</span> <span class="sub">${stamp(e.publishedAt)} MYT · ${esc(ann?tr('公司公告','Company filing'):e.source)}</span>
+ <h3>${esc(e.title)}</h3>
+ ${e.description!==e.title?`<p class="description">${esc(e.description)}</p>`:''}
+ <div class="identity"><b>${esc(c.name)}</b>${ann?`<span>KLSE #${e.record} ${e.bursa?' · Bursa #'+e.bursa:''}</span>`:''}</div>
+ ${q>=0?reportSummary(c,q):''}
+ <h4>${tr('来源与核对','Sources')}</h4>
+ ${ann?linkSet(e.record,e.code,q>=0):`<div class="route-links">${external(e.url,e.url.includes('klsescreener.com')?tr('报道副本 · KLSE','KLSE copy'):e.source)}${external(directory(e.code,'news-blogs'),tr('相关报道目录','More coverage'))}${external(directory(e.code),tr('公司公告目录','Filings index'))}</div>`}
+ <p class="sub">${ann?tr('若遇外站验证，请改用另一入口，按公司、日期与编号核对。','If a site requests verification, use another link and match the issuer, date and ID.'):tr('报道仅作线索，交易状态或方案是否生效请核实最新公告。','Check current filings for trading status and effective terms.')}</p>
+ ${related.length?`<h4>${cluster?tr('同一事件的公告与报道','Filings and coverage of this event'):tr('同类进展','Related records')}</h4><ul>${related.map(eventRow).join('')}</ul>`:''}`,back||sheet.open&&sheet.querySelector('[data-back]'))
+}
+function reportSummary(c,i){
+ const r=financials[c.code][i]
+ return `<div class="facts"><span>${tr('截至','Through')} ${r.period}</span><b>${tr('单季营收','Quarter revenue')} · RM ${(r.revenue*1000).toLocaleString('en')}</b><b>${tr('净损益','Net result')} · RM ${(r.net*1000).toLocaleString('en')}</b><span>${tr('净利率','Net margin')} ${percent(r.net/r.revenue*100)}</span></div>`
+}
+function showReport(){
+ const row=financials[current.code][quarter]
+ modal(current.symbol+' · '+tr('季度报告','Quarterly results'),`<p>${current.name}</p>${reportSummary(current,quarter)}<p class="sub">KLSE #${filingCode(row)} · Bursa #${row.url.split('=').at(-1)}</p>
+ <h4>${tr('财报来源','Report sources')}</h4>${linkSet(filingCode(row),current.code,true)}
+ <p class="sub">${tr('选择该季度截至日期，核对单季栏。净损益包含非控股权益。','Check the individual period for the selected quarter. Net result includes non-controlling interests.')}</p>`)
+}
+function library(options={}){
+ const state=archiveState={code:'',tab:'all',where:'',word:'',days:0,scroll:0,...options}
+ modal(tr('情报中心','Intelligence'),`<div class="finder"><input id="lookup" maxlength="120" type="search" autocomplete="off" aria-label="${tr('搜索情报','Search')}" placeholder="${tr('搜索公司、关键词、公告编号','Company, keyword or filing ID')}" value="${esc(state.word)}">
+ ${selectBox('scope',tr('选择公司','Company'),firms(),state.code)}
+ ${selectBox('only',tr('来源类型','Kind'),tabsList(),state.tab)}</div>
+ <div class="findstate"><span id="found"></span><button data-all>${tr('重置筛选','Reset')}</button></div>
+ <ul id="results"></ul>`)
+ search()
+ $('#results').scrollTop=state.scroll
+ if(!state.where)$('#lookup').focus({preventScroll:true})
+}
+function search(){
+ const s=archiveState
+ s.code=$('#scope').value;s.word=$('#lookup').value;s.tab=$('#only').value
+ const rows=contentFilter(holdings(),s.code,s.tab,s.where,s.word,s.days)
+ $('#found').textContent=[s.days?tr('近 '+s.days+' 天',s.days+' days'):'',s.where?category(s.where):'',rows.length+tr(' 条记录',' records')].filter(Boolean).join(' · ')
+ $('#results').innerHTML=rows.map(eventRow).join('')||`<li class="blank">${tr('没有符合条件的记录','No matching records')}</li>`
+ $('#results').scrollTop=0
 }
 
 function quarterly(){
@@ -370,44 +1227,24 @@ function quarterly(){
     <div class="reportfoot"><span>${tr('选择柱形查看当季数据','Select a bar to view that quarter')}</span>${links(pick)}</div>`
 }
 
-function market(){
-  const symbol='MYX:'+current.symbol
-  const chart='https://www.tradingview.com/chart/?symbol='+encodeURIComponent(symbol)+'&interval='
-  $('#market').innerHTML=`<div class="row"><h2 class="title">${ico('ChartCandlestick')}${tr('股价走势','Share price')} · ${current.symbol}</h2>
-    <div class="quotes">${external('https://www.tradingview.com/symbols/MYX-'+current.symbol+'/',tr('行情','Quote'),'')}${external(chart+'1D',tr('日 K','Daily'),'')}${external(chart+'1W',tr('周 K','Weekly'),'')}</div></div>
-    <div class="marketinfo">${tr('马股图表在 TradingView 打开，免费行情约延迟 15 分钟。小时线请在图表中选择。','MYX charts open on TradingView. Free quotes are delayed about 15 minutes. Select the hourly interval there.')}</div>`
-}
-
-function timeline(){
-  const entries = list()
-  const tags = [...new Set(entries.map(e=>e.category))]
-  if(!tags.includes(filter))filter=''
-  const visible = entries.filter(e=>!filter || e.category===filter)
-  const opts=tags.map(k=>`<option value="${esc(k)}" ${k===filter?'selected':''}>${category(k)}</option>`).join('')
-  const items = visible.slice(0,count).map(e=>`<li class="event" style="--tone:${categories[e.category][1]}">
-    <div class="row"><span class="tag">${category(e.category)}</span><time datetime="${esc(e.publishedAt)}">${stamp(e.publishedAt)}</time></div>
-    <p>${esc(e[lang])}</p>${links(e)}</li>`).join('')
-  const more = visible.length>count
-  $('#timeline').innerHTML=`<div class="filters"><h2 class="title">${ico('Radio')}${tr('公告时间线','Filings')} · ${visible.length}</h2>
-    <select id="category" aria-label="${tr('按公告类型筛选','Filter by filing type')}"><option value="">${tr('全部类型','All categories')}</option>${opts}</select></div>
-    <ul class="timeline-list">${items}</ul>
-    ${more ? `<button class="end" id="more">${tr('更多公告','More filings')} ${ico('ChevronDown')}</button>` :
-      `<a class="end" target="_blank" rel="noopener noreferrer" href="https://www.klsescreener.com/v2/announcements/stock/${current.code}">${tr('查看公司全部公告','All company filings')} ${ico('ArrowUpRight')}</a>`}`
-}
 
 function render(){
   document.documentElement.lang=lang==='en'?'en':'zh-CN'
   document.title='Marketing Stock · '+current.symbol
   for(const b of document.querySelectorAll('[data-lang]'))b.setAttribute('aria-pressed',String(lang===b.dataset.lang))
-  $('#heading').textContent=tr('马股公司概览','Bursa Malaysia overview')
+  $('#heading').textContent=tr('市场总览','Market overview')
   $('#foot').innerHTML=`<span>${tr('时间均为马来西亚时间（UTC+8）。公告摘要仅供参考，以交易所原文为准。','All times are MYT (UTC+8). Summaries are for information only. Refer to the exchange filings.')}</span>
     <span>${tr('季报截至 2026-09-30 · 净损益含非控股权益','Results through 30 Sep 2026 · Net result includes non-controlling interests')}</span>`
+  nav()
   cards()
   status()
   focusNote()
   quarterly()
   market()
   timeline()
+  heat()
+  peers()
+  resources()
 }
 function route(){
   const locationURL = new URL(location.href)
@@ -419,12 +1256,25 @@ function route(){
 document.addEventListener('click',e=>{
   const button=e.target.closest('button')
   if(!button)return
+  const d=button.dataset
+  if('close' in d)return sheet.close()
+  if('back' in d)return library(archiveState)
+  if('report' in d)return showReport()
+  if(d.open)return openRecord(d.open)
+  if('library' in d||'all' in d)return library()
+  if(d.cell)return library({code:d.cell,tab:'filing',where:d.type,days:windowDays})
+  if(button.id==='theme'){contrast=!contrast;return chartStyle()}
+  if(button.id==='reloadChart')return market()
+  if('reset' in d||d.kind){kind=d.kind||'all';filter='';count=7;timeline();return}
+  if(d.pick){current=codes.get(d.pick);subset=current.code;kind='all';filter='';count=7;route();if(button.classList.contains('firm'))$('#market').scrollIntoView();return}
   if(button.dataset.lang){
     lang=button.dataset.lang
     route()
   }else if(button.dataset.code){
     current=companies.find(c=>c.code===button.dataset.code)
     quarter=4
+    subset=current.code
+    kind='all'
     filter=''
     count=7
     route()
@@ -432,6 +1282,7 @@ document.addEventListener('click',e=>{
   }else if(button.dataset.quarter){
     quarter=Number(button.dataset.quarter)
     quarterly()
+    peers()
     document.querySelector('[data-quarter="'+quarter+'"]').focus({preventScroll:true})
   }else if(button.id==='refresh'){
     refresh(true)
@@ -440,11 +1291,18 @@ document.addEventListener('click',e=>{
     count+=7
     timeline()
     $('.timeline-list').scrollTop=top
-    $('.timeline-list').children[last]?.querySelector('a')?.focus({preventScroll:true})
+    $('.timeline-list').children[last]?.querySelector('button')?.focus({preventScroll:true})
     if($('.timeline-list').scrollHeight>$('.timeline-list').clientHeight) $('.timeline-list').scrollTop=$('.timeline-list').children[last].offsetTop-$('.timeline-list').children[0].offsetTop
   }
 })
 document.addEventListener('change',e=>{
+  const el=e.target
+  if(el.id==='scope'||el.id==='only')return search()
+  if(el.id==='windowDays'){windowDays=Number(el.value);return heat()}
+  if(el.id==='sourceCompany'){current=codes.get(el.value);subset=el.value;kind='all';filter='';count=7;return route()}
+  if(el.id==='company'){
+    subset=el.value;filter='';count=7;timeline();return
+  }
   if(e.target.id==='category'){
     filter=e.target.value
     count=7
@@ -453,6 +1311,8 @@ document.addEventListener('change',e=>{
   }
 })
 
+sheet.addEventListener('input',e=>{if(e.target.id==='lookup')search()})
+sheet.addEventListener('click',e=>{if(e.target===sheet)sheet.close()})
 function validTime(t){
   return typeof t==='string' && Number.isFinite(Date.parse(t)) && Date.parse(t)<=Date.now()+300000
 }
@@ -491,11 +1351,13 @@ function restore(){
 function displayData(){
   const scroll=$('.timeline-list')?.scrollTop||0
   const focus=document.activeElement
-  const link=focus?.closest('#timeline a')?.href
+  const link=focus?.closest('#timeline [data-open]')?.dataset.open
   focusNote()
   timeline()
+  heat()
+  resources()
   $('.timeline-list').scrollTop=scroll
-  const target=link ? [...document.querySelectorAll('#timeline a')].find(a=>a.href===link)
+  const target=link ? [...document.querySelectorAll('#timeline [data-open]')].find(a=>a.dataset.open===link)
     : ['more','category'].includes(focus?.id)?document.getElementById(focus.id):null
   target?.focus({preventScroll:true})
 }
@@ -510,6 +1372,7 @@ async function refresh(manual=false){
   if(busy)return
   clearTimeout(timer)
   busy=true
+  if(manual||!mediaState||!lastRead||Date.now()-lastRead>600000)void updateMedia()
   feedback=''
   status()
   const initialRead=!latest.size
@@ -562,7 +1425,7 @@ async function refresh(manual=false){
     }else retries=0
     schedule(delay)
     status()
-    if(changed)displayData()
+    if(changed)displayData();else resources()
   }
 }
 function clock(){
