@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0b1018">
   <meta name="color-scheme" content="dark">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; frame-src https://klse.i3investor.com; connect-src 'self' https://marketing-stock-briefs.f1inoyang.chatgpt.site; script-src 'sha256-4fmaUJzUcox3joZBvMjWytL6+lqzAMuwjDUTLfKnvtE='; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; frame-src https://klse.i3investor.com; connect-src 'self' https://marketing-stock-briefs.f1inoyang.chatgpt.site; script-src 'sha256-zlNhq59ks0gyvV0Lt55Bh4Rspvw9P7O8nqfql19sx1Q='; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <title>Marketing Stock · Bursa Malaysia</title>
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSI+CiAgPHBhdGggZD0iTTIgMjRIOUwxNSA4TDIxIDMyTDI3IDE2SDM3IiBzdHJva2U9IiMyOGRiYjkiIHN0cm9rZS13aWR0aD0iNC42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSIzMyIgY3k9IjciIHI9IjMiIGZpbGw9IiMyOGRiYjkiLz4KPC9zdmc+Cg==">
   <style>:root{color-scheme:dark;--page:#0b1018;--panel:#111822;--edge:#243041;--text:#edf4fc;--dim:#9aaac0;--muted:#8597ad;--mint:#2ad8b4;--pink:#ff788d;--gold:#ffba64;--mono:"SF Mono",Menlo,Consolas,monospace;font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;color:var(--text);background:var(--page);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
@@ -1127,6 +1127,17 @@ function linkSet(id,code,finance=false){
  opts.push(external(directory(code,finance?'financial-quarter':'announcement'),finance?tr('季报目录','Quarterly index'):tr('公告目录','Issuer index')))
  return `<div class="route-links">${opts.join('')}</div>`
 }
+// Use a verified syndicated copy when an otherwise valid publisher page
+// rejects certain browsers. Preserve attribution and the original destination.
+function pressLinks(e,cluster){
+ const links=[]
+ if(e.code==='5216'&&e.id==='report-1844122')links.push(external('https://www.klsescreener.com/v2/news/view/1844122',tr('报道副本 · KLSE','KLSE copy')))
+ links.push(external(e.url,e.url.includes('klsescreener.com')?tr('报道副本 · KLSE','KLSE copy'):e.source))
+ const official=cluster&&filingSources[cluster[1]]?.[0]
+ if(official)links.push(external(official,tr('相关公司披露','Related filing')))
+ links.push(external(directory(e.code,'news-blogs'),tr('相关报道目录','More coverage')),external(directory(e.code),tr('公司公告目录','Filings index')))
+ return '<div class="route-links">'+links.join('')+'</div>'
+}
 function resources(){
  const c=current
  const links=[
@@ -1162,7 +1173,7 @@ function openRecord(key){
  <div class="identity"><b>${esc(c.name)}</b>${ann?`<span>KLSE #${e.record} ${e.bursa?' · Bursa #'+e.bursa:''}</span>`:''}</div>
  ${q>=0?reportSummary(c,q):''}
  <h4>${tr('来源与核对','Sources')}</h4>
- ${ann?linkSet(e.record,e.code,q>=0):`<div class="route-links">${external(e.url,e.url.includes('klsescreener.com')?tr('报道副本 · KLSE','KLSE copy'):e.source)}${external(directory(e.code,'news-blogs'),tr('相关报道目录','More coverage'))}${external(directory(e.code),tr('公司公告目录','Filings index'))}</div>`}
+ ${ann?linkSet(e.record,e.code,q>=0):pressLinks(e,cluster)}
  <p class="sub">${ann?tr('若遇外站验证，请改用另一入口，按公司、日期与编号核对。','If a site requests verification, use another link and match the issuer, date and ID.'):tr('报道仅作线索，交易状态或方案是否生效请核实最新公告。','Check current filings for trading status and effective terms.')}</p>
  ${related.length?`<h4>${cluster?tr('同一事件的公告与报道','Filings and coverage of this event'):tr('同类进展','Related records')}</h4><ul>${related.map(eventRow).join('')}</ul>`:''}`,back||sheet.open&&sheet.querySelector('[data-back]'))
 }
