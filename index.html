@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0b1018">
   <meta name="color-scheme" content="dark">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; frame-src https://klse.i3investor.com; connect-src 'self' https://marketing-stock-briefs.f1inoyang.chatgpt.site; script-src 'sha256-zlNhq59ks0gyvV0Lt55Bh4Rspvw9P7O8nqfql19sx1Q='; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; frame-src https://klse.i3investor.com; connect-src 'self' https://marketing-stock-briefs.f1inoyang.chatgpt.site; script-src 'sha256-up44sUVL/jS/U6s69KBw4r9uAzXrq114jB2ZDh3aIMw='; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <title>Marketing Stock · Bursa Malaysia</title>
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSI+CiAgPHBhdGggZD0iTTIgMjRIOUwxNSA4TDIxIDMyTDI3IDE2SDM3IiBzdHJva2U9IiMyOGRiYjkiIHN0cm9rZS13aWR0aD0iNC42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSIzMyIgY3k9IjciIHI9IjMiIGZpbGw9IiMyOGRiYjkiLz4KPC9zdmc+Cg==">
   <style>:root{color-scheme:dark;--page:#0b1018;--panel:#111822;--edge:#243041;--text:#edf4fc;--dim:#9aaac0;--muted:#8597ad;--mint:#2ad8b4;--pink:#ff788d;--gold:#ffba64;--mono:"SF Mono",Menlo,Consolas,monospace;font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;color:var(--text);background:var(--page);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
@@ -877,7 +877,7 @@ let current = companies.find(c => c.code === query.get('stock')) || companies[0]
 let quarter = 4, filter = '', count = 7
 const latest = new Map()
 let busy=false, lastRead=0, failed=new Set(), feedback='', retries=0, timer, due=0, active
-let refreshing=false, backoff=false, waiting=false
+let refreshing=false, backoff=false, waiting=false, reconnect=false
 const tr = (zh,en) => lang === 'en' ? en : zh
 const category = k => tr(k,categories[k]?.[0]||k)
 const links = item => `<div class="links"><button class="source" data-report>${tr('财报详情与来源','Report & sources')}</button>${external((filingSources[filingCode(item)]||[])[0]||item.mirror,tr('查阅报告','Read report'))}</div>`
@@ -902,7 +902,9 @@ function status(){
     label.title=stamp(row?.checkedAt||reviewedAt)+' MYT'
     if(stale)delayed=true
   }
-  const hint=tr('每 15 分钟读取公告 · 季报单独核对','Filings refresh every 15 min · Quarterly results reviewed separately')
+  const hint=mediaState==='stored'?tr('新闻索引未连接，稍后自动重试','News offline · Retrying automatically'):
+    mediaLate()?tr('部分新闻索引延迟，稍后自动重试','News delayed · Retrying automatically'):
+    tr('每 15 分钟读取公告和新闻 · 季报单独核对','Filings & news every 15 min · Quarterly results reviewed separately')
   const success=lastRead?tr('页面读取 ','Page fetched ')+briefTime(lastRead)+' MYT':''
   const trouble=failed.size===companies.length
   const issue=trouble ?
@@ -961,6 +963,7 @@ const filingKinds={...Object.fromEntries(Object.values(reviewed).flat().map(e=>[
 const mediaTypes={contract:['合约与业务进展','Contract coverage'],rights:['配股与融资报道','Rights issue coverage'],trading:['交易状态报道','Trading status coverage'],equity:['股权交易报道','Equity coverage'],results:['业绩相关报道','Earnings coverage'],company:['公司相关报道','Company coverage']}
 let subset=query.get('stock')&&codes.has(query.get('stock'))?current.code:'',kind='all',windowDays=30
 let media=[],mediaState='',contrast=true,mediaPending=false
+let mediaTimer,mediaDue=0,mediaRetries=0,mediaActive
 let archiveState=null
 const focusId=code=>({'0200':'11719010','5216':'11719642','0041':'11718523','0034':'11719638'})[code]
 const byTime=(a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt)
@@ -1012,32 +1015,69 @@ function collapseNews(rows){
  }
  return out
 }
+// A response is authoritative per issuer. Never replace good data with
+// a partial row, duplicate issuer, malformed topic, or older snapshot.
 function safeMedia(data){
  if(!Array.isArray(data?.publications))throw Error()
- return data.publications.filter(v=>codes.has(v?.code)&&validTime(v.checkedAt)&&Array.isArray(v.items)).map(v=>({
-   code:v.code,checkedAt:v.checkedAt,items:v.items.filter(n=>typeof n?.id==='string'&&/^\d{4,12}$/.test(n.id)&&validTime(n.publishedAt)&&Object.hasOwn(mediaTypes,n.topic)).slice(0,30)
-   .map(({id,topic,publishedAt})=>({id,topic,publishedAt}))
- }))
+ const result=[]
+ for(const {code} of companies){
+  const matches=data.publications.filter(v=>v?.code===code)
+  if(matches.length!==1)continue
+  const [{checkedAt,items}]=matches
+  if(!validTime(checkedAt)||!Array.isArray(items)||items.length>30)continue
+  if(!items.every(n=>typeof n?.id==='string'&&/^\d{4,12}$/.test(n.id)&&
+    typeof n.topic==='string'&&Object.hasOwn(mediaTypes,n.topic)&&validTime(n.publishedAt)&&
+    Date.parse(n.publishedAt)<=Date.parse(checkedAt)+60000))continue
+  if(new Set(items.map(n=>n.id)).size!==items.length)continue
+  result.push({code,checkedAt,items:items.map(({id,topic,publishedAt})=>({id,topic,publishedAt})).sort(byTime)})
+ }
+ return result
 }
 const mediaCache='marketing-stock.press.v1'
 try{media=safeMedia(JSON.parse(localStorage.getItem(mediaCache)))}catch{}
+function mediaLate(){
+ return mediaState==='delayed'||media.some(sourceLate)
+}
+// Poll separately. A succession of filing progress updates must never postpone
+// the next media request. A media outage must never hold the refresh button.
 async function updateMedia(){
  if(mediaPending)return
+ clearTimeout(mediaTimer)
  mediaPending=true
+ const controller=new AbortController()
+ mediaActive=controller
+ const timeout=setTimeout(()=>controller.abort(),12000)
+ let changed=false
  try{
-   const r=await fetch(feedURL.replace('/briefs','/news')+'?t='+Date.now(),{cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(12000)})
+   const r=await fetch(feedURL.replace('/briefs','/news')+'?t='+Date.now(),{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:controller.signal})
    if(!r.ok)throw Error()
    const rows=safeMedia(await r.json())
    if(!rows.length)throw Error()
+   let applied=0
    for(const v of rows){
     const old=media.find(m=>m.code===v.code)
+    if(old&&(Date.parse(v.checkedAt)<Date.parse(old.checkedAt)||
+      old.items.length&&(!v.items.length||Date.parse(v.items[0].publishedAt)<Date.parse(old.items[0].publishedAt))))continue
+    applied++
+    if(!old||JSON.stringify(old.items)!==JSON.stringify(v.items))changed=true
     if(!old)media.push(v)
-    else if(Date.parse(v.checkedAt)>=Date.parse(old.checkedAt))Object.assign(old,v)
+    else Object.assign(old,v)
    }
-   mediaState=rows.length<4||media.some(v=>Date.now()-Date.parse(v.checkedAt)>maxSourceAge)?'delayed':'ok'
+   mediaState=applied!==companies.length||media.some(sourceLate)?'delayed':'ok'
    try{localStorage.setItem(mediaCache,JSON.stringify({publications:media}))}catch{}
  }catch{mediaState='stored'}
- finally{mediaPending=false;displayData()}
+ finally{
+   clearTimeout(timeout)
+   mediaActive=null
+   mediaPending=false
+   if(mediaState==='ok')mediaRetries=0
+   const delay=controller.signal.aborted&&navigator.onLine&&mediaDue===-1?0:
+    mediaState==='ok'?refreshInterval:30000*2**Math.min(4,mediaRetries++)
+   mediaDue=Date.now()+delay
+   mediaTimer=setTimeout(()=>{if(!document.hidden)updateMedia()},delay)
+   status()
+   if(changed)displayData();else resources()
+ }
 }
 function nav(){
  $('#navigation').innerHTML=`<a href="#heading" class="nav-active">${ico('Activity')}${tr('监控总览','Overview')}</a><button data-library>${ico('BookOpen')}${tr('情报中心','Intelligence')}</button><a href="#comparison">${ico('ChartColumnIncreasing')}${tr('财务对比','Financials')}</a><a href="#resources">${ico('Globe2')}${tr('来源中心','Sources')}</a>`
@@ -1148,7 +1188,7 @@ function resources(){
  const checks=media.find(v=>v.code===c.code)?.checkedAt
  $('#resources').innerHTML=`<div class="row"><h2 class="title">${ico('Globe2')}${tr('来源中心','Sources')} <small>${c.symbol} · ${c.code}</small></h2>${selectBox('sourceCompany',tr('来源公司','Source company'),firms().slice(1),current.code)}</div>
  <div class="resource-grid">${links.map(([t,u,n,v,b])=>`<div><b>${t}</b>${external(u,n)}${external(v,b)}</div>`).join('')}</div>
- <div class="source-info">${tr('公告核查','Filings checked')} ${latest.get(c.code)?.checkedAt?stamp(latest.get(c.code).checkedAt):tr('存档','Archive')} · ${tr('新闻索引','Media index')} ${checks?stamp(checks):tr('精选报道','Selected articles')}${mediaState==='stored'?tr(' · 索引未连接',' · Index offline'):mediaState==='delayed'?tr(' · 部分延迟',' · Partial delay'):''} · MYT</div>
+ <div class="source-info">${tr('公告核查','Filings checked')} ${latest.get(c.code)?.checkedAt?stamp(latest.get(c.code).checkedAt):tr('存档','Archive')} · ${tr('新闻索引','Media index')} ${checks?stamp(checks):tr('精选报道','Selected articles')}${mediaState==='stored'?tr(' · 索引未连接',' · Index offline'):mediaLate()?tr(' · 部分延迟',' · Partial delay'):''} · MYT</div>
  <p class="sub">${tr('外站可能要求验证。打开站内详情可查看披露时间、编号、双语摘要与备用链接。媒体报道单独标注。','External sites may request verification. Details include dates, references, bilingual summaries and alternate links. News is labelled separately.')}</p>`
 }
 const sheet=$('#sheet')
@@ -1325,7 +1365,7 @@ document.addEventListener('change',e=>{
 sheet.addEventListener('input',e=>{if(e.target.id==='lookup')search()})
 sheet.addEventListener('click',e=>{if(e.target===sheet)sheet.close()})
 function validTime(t){
-  return typeof t==='string' && Number.isFinite(Date.parse(t)) && Date.parse(t)<=Date.now()+300000
+  return typeof t==='string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?(?:Z|[+-]\d{2}:\d{2})$/.test(t) && Number.isFinite(Date.parse(t)) && Date.parse(t)<=Date.now()+300000
 }
 function safeEvent(e){
   if(!e || typeof e.id!=='string'||!/^klse-ann-\d{1,20}$/.test(e.id) || !validTime(e.publishedAt))return false
@@ -1336,8 +1376,9 @@ function safeEvent(e){
 // issuer snapshots independently so a single bad ticker cannot erase the rest.
 function normalize(entry,company,received){
   if(entry?.code!==company.code||entry.symbol!==company.symbol||!validTime(received))return
-  if(!Array.isArray(entry.events)||!entry.events.length||entry.events.length>100||!entry.events.every(safeEvent))return
+  if(!Array.isArray(entry.events)||!entry.events.length||entry.events.length>30||!entry.events.every(safeEvent))return
   if(new Set(entry.events.map(e=>e.id)).size!==entry.events.length)return
+  if(entry.events.some((e,i)=>i>0&&byTime(entry.events[i-1],e)>0))return
   if(entry.checkedAt!=null&&!validTime(entry.checkedAt))return
   return {
     code:company.code,symbol:company.symbol,checkedAt:entry.checkedAt||null,received,
@@ -1383,7 +1424,7 @@ async function refresh(manual=false){
   if(busy)return
   clearTimeout(timer)
   busy=true
-  if(manual||!mediaState||!lastRead||Date.now()-lastRead>600000)void updateMedia()
+  if(manual||!mediaState)void updateMedia()
   feedback=''
   status()
   const initialRead=!latest.size
@@ -1401,10 +1442,11 @@ async function refresh(manual=false){
     const now=new Date().toISOString()
     failed=new Set()
     for(const c of companies){
-      const item=data.companies.find(x=>x?.code===c.code)
+      const matches=data.companies.filter(x=>x?.code===c.code)
+      const item=matches.length===1?matches[0]:null
       const next=normalize(item,c,now)
       const old=latest.get(c.code)
-      if(!next || old?.checkedAt && (!next.checkedAt || Date.parse(next.checkedAt)<Date.parse(old.checkedAt))){
+      if(!next || old&&Date.parse(next.events[0].publishedAt)<Date.parse(old.events[0].publishedAt) || old?.checkedAt && (!next.checkedAt || Date.parse(next.checkedAt)<Date.parse(old.checkedAt))){
         failed.add(c.code)
         continue
       }
@@ -1434,7 +1476,8 @@ async function refresh(manual=false){
       delay=Math.min(delay,30000*2**Math.min(4,retries))
       retries++
     }else retries=0
-    schedule(delay)
+    schedule(reconnect?0:delay)
+    reconnect=false
     status()
     if(changed)displayData();else resources()
   }
@@ -1443,7 +1486,9 @@ function clock(){
   $('#clock').textContent=calendar.format(new Date()).slice(11)
 }
 function resume(){
-  if(!document.hidden && (Date.now()>=due||failed.size||waiting&&Date.now()-lastRead>23000))refresh()
+  if(document.hidden)return
+  if(Date.now()>=mediaDue)void updateMedia()
+  if(Date.now()>=due||failed.size||waiting&&Date.now()-lastRead>23000)refresh()
 }
 restore()
 clock()
@@ -1453,8 +1498,16 @@ setInterval(clock,1000)
 setInterval(()=>{if(!document.hidden)status()},30000)
 document.addEventListener('visibilitychange',resume)
 window.addEventListener('pageshow',resume)
-window.addEventListener('online',()=>refresh())
+window.addEventListener('online',()=>{
+  if(mediaActive?.signal.aborted)mediaDue=-1
+  else void updateMedia()
+  if(active?.signal.aborted)reconnect=true
+  else refresh()
+})
 window.addEventListener('offline',()=>{
+  mediaActive?.abort()
+  mediaState='stored'
+  resources()
   if(active){active.abort();return}
   failed=new Set(companies.map(c=>c.code))
   status()
