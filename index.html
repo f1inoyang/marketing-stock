@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0b1018">
   <meta name="color-scheme" content="dark">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; frame-src https://klse.i3investor.com; connect-src 'self' https://marketing-stock-briefs.f1inoyang.chatgpt.site; script-src 'sha256-up44sUVL/jS/U6s69KBw4r9uAzXrq114jB2ZDh3aIMw='; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; frame-src https://klse.i3investor.com; connect-src 'self' https://marketing-stock-briefs.f1inoyang.chatgpt.site; script-src 'sha256-JAnGXawWOxK4GKBa+OAvotVUr5IyeDDY+R2tRUtu/LA='; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <title>Marketing Stock · Bursa Malaysia</title>
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSI+CiAgPHBhdGggZD0iTTIgMjRIOUwxNSA4TDIxIDMyTDI3IDE2SDM3IiBzdHJva2U9IiMyOGRiYjkiIHN0cm9rZS13aWR0aD0iNC42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSIzMyIgY3k9IjciIHI9IjMiIGZpbGw9IiMyOGRiYjkiLz4KPC9zdmc+Cg==">
   <style>:root{color-scheme:dark;--page:#0b1018;--panel:#111822;--edge:#243041;--text:#edf4fc;--dim:#9aaac0;--muted:#8597ad;--mint:#2ad8b4;--pink:#ff788d;--gold:#ffba64;--mono:"SF Mono",Menlo,Consolas,monospace;font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;color:var(--text);background:var(--page);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
@@ -90,7 +90,7 @@ nav .ico{width:16px;height:16px}
 .embed iframe{width:100%;height:clamp(430px,34vw,500px);display:block;background:white;border:none;color-scheme:light}
 .embed iframe.night{filter:invert(.92) hue-rotate(180deg) saturate(.92) brightness(.96)}
 .marketinfo{justify-content:space-between;gap:5px 12px}
-.marketinfo .links{flex-wrap:wrap}.marketinfo .source{color:var(--mint)}
+.marketinfo .links{flex-wrap:wrap;gap:8px 12px}.marketinfo .links a{font-weight:650;text-decoration:underline;text-underline-offset:3px}.marketinfo .source{color:var(--mint)}
 .picker{position:relative;display:inline-flex;max-width:100%;min-width:0;align-items:center}
 .picker select{padding:5px 28px 5px 11px;width:100%}
 .picker .ico{position:absolute;right:8px;width:13px;height:13px;pointer-events:none;color:var(--dim)}
@@ -904,8 +904,8 @@ function status(){
   }
   const hint=mediaState==='stored'?tr('新闻索引未连接，稍后自动重试','News offline · Retrying automatically'):
     mediaLate()?tr('部分新闻索引延迟，稍后自动重试','News delayed · Retrying automatically'):
-    tr('每 15 分钟读取公告和新闻 · 季报单独核对','Filings & news every 15 min · Quarterly results reviewed separately')
-  const success=lastRead?tr('页面读取 ','Page fetched ')+briefTime(lastRead)+' MYT':''
+    tr('看板每 15 分钟读取公开摘要，不代表采集时间 · 季报单独核对','Dashboard reads public summaries every 15 min; this is not the collection time · Quarterly results reviewed separately')
+  const success=lastRead?tr('看板读取时间 ','Dashboard fetched ')+briefTime(lastRead)+' MYT':''
   const trouble=failed.size===companies.length
   const issue=trouble ?
     (latest.size?tr('读取失败，保留缓存','Unavailable · Showing cache'):tr('读取失败，仅显示精选存档','Unavailable · Selected filings only')) :
@@ -1095,9 +1095,9 @@ function market(){
  const c=current
  $('#market').innerHTML=`<div class="row"><h2 class="title">${ico('ChartCandlestick')}${tr('股价走势','Price chart')} <small>${c.symbol} · MYR</small></h2>
  <div class="tools"><button id="theme">${tr('原色','Original')}</button><button id="reloadChart">${ico('RefreshCw')}${tr('重载','Reload')}</button></div></div>
+ <div class="marketinfo"><span>MQTrader · ${tr('嵌入图可能受限或延迟，可直接打开备用行情。','The embedded chart may be unavailable or delayed. Use the external price links.')}</span><span class="links">${external('https://www.tradingview.com/symbols/MYX-'+c.symbol+'/',tr('在 TradingView 查看股价','Open quote on TradingView'))}${external('https://stockanalysis.com/chart/KLSE:'+c.symbol+'/',tr('在 Stock Analysis 打开图表','Open chart on Stock Analysis'))}${external('https://stockanalysis.com/quote/klse/'+c.symbol+'/history/',tr('历史价格','History'))}</span></div>
  <p class="chartnote">${tr('点图内周期菜单，选择 Hour 小时线、Day 日线或 Week 周线。Zoom 调整查看范围。','Use the chart menu for Hour, Day or Week candles. Zoom changes the date range.')}</p>
- <div class="embed"><p class="loading-frame">${tr('正在连接行情图，无法显示时可用下方备用行情。','Loading chart. Alternate sources are available below.')}</p><iframe title="${c.symbol} · MQTrader" src="${marketURL(c)}" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer" width="560" height="480"></iframe></div>
- <div class="marketinfo"><span>MQTrader · ${tr('行情可能延迟','Quotes may be delayed')}</span><span class="links">${external('https://www.tradingview.com/symbols/MYX-'+c.symbol+'/',tr('备用行情','Quote'))}${external('https://stockanalysis.com/chart/KLSE:'+c.symbol+'/',tr('技术图','Charts'))}${external('https://stockanalysis.com/quote/klse/'+c.symbol+'/history/',tr('历史价格','History'))}</span></div>`
+ <div class="embed"><p class="loading-frame">${tr('正在连接行情图，无法显示时可用上方备用行情。','Loading chart. Alternate sources are available above.')}</p><iframe title="${c.symbol} · MQTrader" src="${marketURL(c)}" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer" width="560" height="480"></iframe></div>`
  const frame=$('#market iframe')
  frame.addEventListener('load',()=>frame.classList.add('ready'),{once:true})
  setTimeout(()=>frame.classList.add('ready'),14000)
