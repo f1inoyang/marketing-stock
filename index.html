@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1018">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://marketing-stock-briefs.f1inoyang.chatgpt.site; script-src 'sha256-hULyCC5Kb6OpivH2YaBXgELETLMS2ZTXCaC5UDsZ5Hg='; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Marketing Stock · Bursa Malaysia</title>
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSI+CiAgPHBhdGggZD0iTTIgMjRIOUwxNSA4TDIxIDMyTDI3IDE2SDM3IiBzdHJva2U9IiMyOGRiYjkiIHN0cm9rZS13aWR0aD0iNC42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSIzMyIgY3k9IjciIHI9IjMiIGZpbGw9IiMyOGRiYjkiLz4KPC9zdmc+Cg==">
+  <style>:root{color-scheme:dark;--page:#0b1018;--panel:#111822;--edge:#243041;--text:#edf4fc;--dim:#9aaac0;--muted:#8597ad;--mint:#2ad8b4;--pink:#ff788d;--gold:#ffba64;--mono:"SF Mono",Menlo,Consolas,monospace;font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;color:var(--text);background:var(--page);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}html,body,h1,h2,p,ul{margin:0;padding:0}h1,h2{line-height:1.35}button,a,select{font:inherit;color:inherit;cursor:pointer;transition:background-color .16s,color .16s,border-color .16s}button{background:none;border:0;padding:0}a{text-decoration:none}a:hover,button:hover{color:var(--mint)}:focus-visible{outline:2px solid var(--mint);outline-offset:3px}.ico{display:inline-block;width:17px;height:17px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{width:min(1400px,93%);margin:auto}header{background:#0e151f;border-bottom:1px solid var(--edge)}.top,.brand,.overview,#langs,.row,.key,.eyebrow,.links,.legend,.stockhead,.numbers,.quotes,.charthead,.filters,.reportfoot,.updates,.tiny,.title,.marketinfo{display:flex;align-items:center}.top{height:70px;gap:24px}.brand{font-size:23px;letter-spacing:-.85px;font-weight:710;gap:10px;line-height:1;color:#f7faff}.exchange,.clock{font-size:13px;color:var(--dim)}.exchange{padding-left:22px;border-left:1px solid var(--edge)}.clock{margin-left:auto;white-space:nowrap}.clock time{font:14px var(--mono);margin-right:4px;color:#d9e4f1}#langs{padding:3px;border-radius:9px;background:#0b1119;border:1px solid var(--edge)}#langs button{min-width:42px;padding:4px 8px;font-size:12px;border-radius:6px;color:var(--dim)}#langs [aria-pressed=true]{color:var(--mint);background:#113a37}
+.overview{gap:12px;justify-content:space-between;margin:27px 0 18px}h1{font-size:25px;letter-spacing:-.4px;font-weight:625}.updates{gap:10px;flex-wrap:wrap;font-size:12px;color:var(--dim)}.updates i,.key i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px #ffba6412}.updates.ok i{background:var(--mint);box-shadow:0 0 0 4px #2ad8b414}#stocks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.stock,.panel{border-radius:14px;border:1px solid var(--edge);background:var(--panel);min-width:0}.stock{padding:18px 19px 16px;text-align:left;position:relative}.stock:hover{border-color:#4c6076;color:inherit;background:#151e2b}.stock[aria-pressed=true]{border-color:#269b8b;background:linear-gradient(112deg,#26d5aa14,transparent 80%),#101c26;box-shadow:inset 0 0 0 .5px #269b8b}.stockhead{gap:10px;font-size:16px;letter-spacing:-.15px}.badge{width:30px;height:30px;display:grid;place-items:center;color:var(--tone);background:color-mix(in srgb,var(--tone) 12%,transparent);border-radius:8px;font:bold 18px/1 Arial}.code{font:12px var(--mono);margin-left:auto;color:var(--dim)}.numbers{margin:13px 0 6px;justify-content:space-between;gap:10px}.value{font-weight:645;font-size:30px;line-height:1.1;letter-spacing:-.9px}.tiny{font-size:12px;color:var(--dim);gap:7px;flex-wrap:wrap}.tiny strong{font-size:13px}.numbers svg{width:37%;max-width:106px;height:42px;overflow:visible}.pos{color:var(--mint)}.neg{color:var(--pink)}.stock small{display:block;color:var(--dim);font-size:11.5px;margin-top:6px}.stock small span{white-space:nowrap}
+#focus{margin:17px 0}.key{background:linear-gradient(105deg,#ffba6417,#ffba6408);border:1px solid #4c3829;border-radius:11px;padding:13px 18px;gap:15px;font-size:13px;color:#dfd7ca}.eyebrow{color:var(--gold);font-weight:600;gap:7px;white-space:nowrap}.key p{flex:1;line-height:1.55}.key .source{color:var(--gold);white-space:nowrap}.source{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--dim);white-space:nowrap}.source .ico{width:13px;height:13px}.source:hover{color:var(--mint)}
+.layout{display:grid;grid-template-columns:minmax(0,1.57fr) minmax(388px,1fr);gap:17px}.left{display:flex;flex-direction:column;gap:17px;min-width:0}.panel{padding:21px 23px}.row,.charthead,.reportfoot,.filters{justify-content:space-between;gap:12px}.title{font-size:17px;gap:9px;font-weight:610}.title .ico{color:var(--mint);width:19px;height:19px}.sub{font-size:12px;color:var(--dim);margin-top:4px}.charthead{margin-bottom:22px}.unit{font-size:12px;color:var(--dim);white-space:nowrap}.metrics{display:grid;grid-template-columns:1fr 1fr .85fr;gap:12px;margin-bottom:19px}.metric:not(:first-child){border-left:1px solid var(--edge);padding-left:18px}.metric span{font-size:12px;color:var(--dim)}.metric b{display:block;font-size:27px;line-height:1.25;letter-spacing:-.6px;font-weight:620;margin-top:4px}.metric em{display:inline-block;height:9px;width:9px;border-radius:2px;margin-right:7px;background:var(--color)}.graph{position:relative;height:232px;margin:8px 0 15px}.guide{height:0;border-top:1px dashed #2e3b4e;position:absolute;left:0;right:42px;pointer-events:none}.guide.zero{border-top:1px solid #536477}.guide span{position:absolute;right:-42px;width:42px;text-align:right;color:var(--muted);font:11px var(--mono);transform:translateY(-50%)}.bars{position:absolute;inset:0 42px 24px 0;display:grid;grid-template-columns:repeat(5,1fr)}.bar{position:relative;border-radius:8px}.bar:hover,.bar[aria-pressed=true]{background:linear-gradient(180deg,#2ad8b409,#2ad8b414)}.column{position:absolute;left:50%;width:min(24%,38px);border-radius:4px 4px 0 0;background:linear-gradient(#2ed9ba,#20bda299);transform:translateX(calc(-100% - 2px))}.column.net{transform:translateX(2px);background:linear-gradient(#85acf9,#498ddbb0)}.column.loss{border-radius:0 0 4px 4px;background:linear-gradient(#e95d7bab,#ff7b89)}.bar span{position:absolute;top:calc(100% + 9px);left:50%;transform:translateX(-50%);font:11px var(--mono);white-space:nowrap;color:var(--dim)}.bar[aria-pressed=true] span,.bar:hover span{color:var(--mint)}.reportfoot{border-top:1px solid var(--edge);padding-top:14px;color:var(--dim);font-size:12px;flex-wrap:wrap}.links{gap:11px}.links .source:first-child{color:var(--mint)}
+#market{flex:1}.quotes{gap:7px}.quotes a{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:#d1ddeb;background:#172230;border:1px solid #2e3c4e;padding:6px 11px;border-radius:7px;white-space:nowrap}.quotes a:hover{color:var(--mint);border-color:#2c746a}.quotes .ico{width:13px;height:13px}.marketinfo{flex-wrap:wrap;gap:5px;margin-top:12px;color:var(--dim);font-size:12px}.marketinfo a{color:var(--mint)}
+#timeline{display:flex;flex-direction:column;padding:0;overflow:hidden}.filters{padding:20px 20px 15px;border-bottom:1px solid var(--edge)}.filters select{padding:7px 10px;max-width:47%;font-size:12px;background:#151f2c;border:1px solid #304054;border-radius:8px}.timeline-list{list-style:none;padding:0 21px;max-height:476px;overflow:auto;scrollbar-color:#354358 transparent;scrollbar-width:thin;flex:1}.event{position:relative;padding:16px 0 16px 20px}.event:not(:last-child){border-bottom:1px solid #222e3f}.event:before{content:'';position:absolute;left:3px;top:0;bottom:0;width:1px;background:#293747}.event:first-child:before{top:26px}.event:last-child:before{bottom:calc(100% - 26px)}.event:after{content:'';position:absolute;left:0;top:24px;width:7px;height:7px;border-radius:50%;background:var(--tone);box-shadow:0 0 0 4px #111822}.tag{display:inline-block;padding:3px 8px;color:var(--tone);font-size:11px;font-weight:570;background:color-mix(in srgb,var(--tone) 11%,transparent);border-radius:5px}.event time{font:11px var(--mono);color:var(--dim)}.event p{font-size:13.5px;line-height:1.62;margin:8px 0 6px;overflow-wrap:anywhere}.event .links{gap:13px}.event .source{font-size:11.5px}.end{display:flex;justify-content:center;align-items:center;gap:6px;font-size:12px;color:var(--dim);border-top:1px solid var(--edge);padding:13px}.end .ico{width:14px;height:14px}footer.wrap{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;padding:20px 0 25px}
+@media(max-width:1100px){.wrap{width:95%}.stock{padding:15px}.layout{grid-template-columns:1.35fr 1fr}.panel{padding:18px}.metric b{font-size:24px}.stockhead{font-size:14px}.value{font-size:27px}.stock small{font-size:11px}.stockhead{gap:7px}#market .row{flex-wrap:wrap}}
+@media(max-width:910px){.wrap{width:92%}.layout{grid-template-columns:1fr}.left{gap:13px}#stocks{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.exchange{display:none}#market .row{flex-wrap:nowrap}.stock small span{white-space:normal}.stock small{font-size:12px}.timeline-list{max-height:none}.key{flex-wrap:wrap;gap:8px}.key p{order:3;flex-basis:100%}.key .source{margin-left:auto}.top{gap:14px}.panel{padding:20px}.clock{font-size:11px}.top{height:64px}.brand{font-size:21px}.overview{margin:21px 0 16px}.event p{font-size:14px}.timeline-list{padding:0 17px}.filters{padding:16px 17px}.updates{gap:7px}}
+@media(max-width:640px){.overview{align-items:flex-start;flex-direction:column;gap:7px}.updates{padding-left:4px;font-size:11px}.clock{display:none}#langs{margin-left:auto}.brand{font-size:19px;gap:7px}.brand img{width:29px}.top{height:60px;gap:5px}#langs button{padding:4px 6px;min-width:34px}h1{font-size:22px}.stock{padding:12px}.badge{display:none}.stockhead{font-size:13px}.code{font-size:11px}.numbers{margin:10px 0 3px;gap:6px}.value{font-size:24px}.numbers svg{height:30px}.stock small{font-size:10.5px}.tiny{font-size:11px;gap:5px}.tiny strong{font-size:12px}#stocks{gap:9px}.key{padding:12px 14px}#focus{margin:12px 0}.layout,.left{gap:12px}.title{font-size:16px}.panel{padding:16px}.metric:not(:first-child){padding-left:11px}.metric b{font-size:22px}.metric span,.unit,.sub{font-size:11px}.metric em{margin-right:4px;width:7px;height:7px}.metrics{gap:8px}.charthead{align-items:start;margin-bottom:17px;flex-wrap:wrap;gap:3px}.charthead .unit{flex-basis:100%}.graph{height:191px}.bars{right:33px}.guide{right:33px}.guide span{right:-33px;width:32px;font-size:10px}.bar span{font-size:10px}.reportfoot{gap:7px}.row{gap:7px}#market .row{flex-wrap:wrap;gap:12px}.quotes{gap:6px;flex-wrap:wrap}.quotes a{min-height:35px}.event p{font-size:13px}.event time{font-size:10px}footer.wrap{flex-direction:column;gap:6px;font-size:11px}.tag{font-size:10px}}
+@media(max-width:370px){.wrap{width:94%}.brand{font-size:17px}.brand img{width:26px}.stock{padding:10px}.value{font-size:21px}.stockhead{font-size:12px}.code{font-size:10px}.panel{padding:12px}.metric b{font-size:19px}.metric:not(:first-child){padding-left:8px}.metric span{font-size:10.5px}.metrics{gap:5px}.stock small{font-size:10px}.bar span{font-size:9px}.event{padding-left:14px}.filters{padding:13px}.timeline-list{padding:0 13px}}
+</style>
+</head>
+<body>
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg"><symbol id="Radio" viewBox="0 0 24 24"><path d="M16.247 7.761a6 6 0 0 1 0 8.478"/><path d="M19.075 4.933a10 10 0 0 1 0 14.134"/><path d="M4.925 19.067a10 10 0 0 1 0-14.134"/><path d="M7.753 16.239a6 6 0 0 1 0-8.478"/><circle cx="12" cy="12" r="2"/></symbol>
+<symbol id="Activity" viewBox="0 0 24 24"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></symbol>
+<symbol id="ChevronDown" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="ChevronRight" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+<symbol id="ArrowUpRight" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+<symbol id="ArrowRight" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+<symbol id="ExternalLink" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+<symbol id="Clock3" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6h4"/></symbol>
+<symbol id="Info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+<symbol id="CandlestickChart" viewBox="0 0 24 24"><path d="M9 5v4"/><rect width="4" height="6" x="7" y="9" rx="1"/><path d="M9 15v2"/><path d="M17 3v2"/><rect width="4" height="8" x="15" y="5" rx="1"/><path d="M17 13v3"/><path d="M3 3v16a2 2 0 0 0 2 2h16"/></symbol>
+<symbol id="ChartCandlestick" viewBox="0 0 24 24"><path d="M9 5v4"/><rect width="4" height="6" x="7" y="9" rx="1"/><path d="M9 15v2"/><path d="M17 3v2"/><rect width="4" height="8" x="15" y="5" rx="1"/><path d="M17 13v3"/><path d="M3 3v16a2 2 0 0 0 2 2h16"/></symbol>
+<symbol id="ChartNoAxesColumn" viewBox="0 0 24 24"><path d="M5 21v-6"/><path d="M12 21V3"/><path d="M19 21V9"/></symbol>
+<symbol id="ChartLine" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/></symbol>
+<symbol id="ChartColumnIncreasing" viewBox="0 0 24 24"><path d="M13 17V9"/><path d="M18 17V5"/><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M8 17v-3"/></symbol>
+<symbol id="TriangleAlert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+<symbol id="CalendarDays" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></symbol>
+<symbol id="FileText" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+<symbol id="Globe2" viewBox="0 0 24 24"><path d="M21.54 15H17a2 2 0 0 0-2 2v4.54"/><path d="M7 3.34V5a3 3 0 0 0 3 3a2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17"/><path d="M11 21.95V18a2 2 0 0 0-2-2a2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05"/><circle cx="12" cy="12" r="10"/></symbol>
+<symbol id="BookOpen" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol></svg>
+  <header><div class="wrap top">
+    <a class="brand" href="./"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSI+CiAgPHBhdGggZD0iTTIgMjRIOUwxNSA4TDIxIDMyTDI3IDE2SDM3IiBzdHJva2U9IiMyOGRiYjkiIHN0cm9rZS13aWR0aD0iNC42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSIzMyIgY3k9IjciIHI9IjMiIGZpbGw9IiMyOGRiYjkiLz4KPC9zdmc+Cg==" width="35" height="35" alt="">Marketing Stock</a>
+    <span class="exchange">Bursa Malaysia</span>
+    <span class="clock"><time id="clock"></time> MYT</span>
+    <div id="langs" role="group" aria-label="Language">
+      <button type="button" lang="zh-CN" data-lang="zh">中文</button>
+      <button type="button" lang="en" data-lang="en">EN</button>
+    </div>
+  </div></header>
+  <main class="wrap">
+    <div class="overview"><h1 id="heading"></h1><span id="status" role="status"></span></div>
+    <div id="stocks" role="group"></div>
+    <div id="focus"></div>
+    <div class="layout">
+      <div class="left">
+        <section class="panel" id="quarterly"></section>
+        <section class="panel" id="market"></section>
+      </div>
+      <section class="panel" id="timeline"></section>
+    </div>
+    <noscript>请启用 JavaScript 查看公司公告和季报。 Enable JavaScript to view filings and quarterly results.</noscript>
+  </main>
+  <footer class="wrap" id="foot"></footer>
+  <script type="module">// Single-quarter figures from the "Individual period" column of the linked
+// filings. Both series are in MYR thousands. Net result includes non-controlling
+// interests. Reporting years differ, so use calendar quarter-end dates.
+const periods = ['2025-09-30','2025-12-31','2026-03-31','2026-06-30','2026-09-30']
+const rows = {
+  '0200': [
+    [63911,-12940,3612222,10719119], [56446,-2665,3637523,11173985],
+    [51254,-1725,3669080,11599849], [54168,-3126,3699183,11655785],
+    [57029,-4511,3729292,11711441]
+  ],
+  '5216': [
+    [77101,19302,3613822,10726517], [79285,-131599,3638413,11176351],
+    [103322,-37940,3668373,11598501], [49242,-3887,3699018,11655491],
+    [84676,18439,3729305,11711421]
+  ],
+  '0041': [
+    [2680,27010,3613788,10726487], [4097,-48553,3635424,11140101],
+    [4395,-12368,3670353,11602231], [10555,-16299,3699453,11656299],
+    [8617,-17467,3730368,11713407]
+  ],
+  '0034': [
+    [196084,-13531,3613098,10724905], [210051,-895,3640359,11182713],
+    [166008,-121645,3670603,11602747], [166092,-24863,3699123,11655675],
+    [187792,-18649,3730170,11713027]
+  ]
+}
+const financials = Object.fromEntries(Object.entries(rows).map(([code, values]) => [
+  code, values.map(([revenue,net,annId,mirrorId], index) => ({
+    period: periods[index], revenue, net,
+    url: 'https://www.bursamalaysia.com/market_information/announcements/company_announcement/announcement_details?ann_id='+annId,
+    mirror: 'https://www.klsescreener.com/v2/announcements/view/'+mirrorId
+  }))
+]))
+
+const reviewedAt = '2026-12-18T11:00:00+08:00'
+const companies = [
+  ['0200','REVENUE','Revenue IF Berhad','配股与承销','Rights issue',11719010],
+  ['5216','DATASONIC','Datasonic Group Berhad','股权出售洽谈','Stake sale talks',11716925],
+  ['0041','AIMAX','AIMAX Berhad','上市证券投资','Listed investments',11718523],
+  ['0034','MMAG','MMAG Holdings Berhad','财务资助与减资','Lending and capital',11713061]
+].map(([code,symbol,name,zh,en,focus]) => ({code,symbol,name,zh,en,focus:'klse-ann-'+focus}))
+
+// Dates are release times in Kuala Lumpur. Each entry refers to a specific
+// published filing. Official links and a readable copy are offered separately.
+const selection = {
+  '0200': [
+    [11719275,3736444,'12-17T17:50','增资配股',
+      '原定每持有 1 股获配 4 股的安排失效。新安排须以进一步公告为准。',
+      'The original offer of four rights shares per existing share no longer applies. Any revised terms require a further filing.'],
+    [11719251,3736422,'12-17T17:44','增资配股',
+      '交易所通知撤销 12 月 8 日公布的配股时间表，原定 12 月 22 日开始的配股权交易不再适用。',
+      'The exchange withdrew the 8 December timetable, including the scheduled start of rights trading on 22 December.'],
+    [11719239,3736340,'12-17T17:34','股东变动',
+      '一名股东于 12 月 15 日卖出 1,606,200 股，随后不再是主要股东。公告未说明是否清仓。',
+      'A holder sold 1,606,200 shares on 15 December and ceased to be a substantial shareholder. The filing does not establish a full exit.'],
+    [11719011,3736177,'12-17T16:02','停复牌',
+      '交易所宣布 12 月 17 日 15:50 起暂停交易，通知列明 12 月 18 日 09:00 复牌。这是当时的安排。',
+      'Trading halted at 15:50 on 17 December. The notice scheduled a restart at 09:00 on 18 December. This describes the original schedule.'],
+    [11719010,3736175,'12-17T15:56','承销退出',
+      'TA Securities 辞任附送认股权证配股计划的首席顾问及承销商。交易所随后撤销了原定配股时间表。',
+      'TA Securities resigned as principal adviser and underwriter for the rights issue with warrants. The exchange subsequently withdrew the original timetable.'],
+    [11718644,3735799,'12-16T13:27','股东变动',
+      '一家机构于 12 月 15 日通过直接交易取得 3,750 万股，申报直接持股 6.197%。',
+      'An institutional buyer acquired 37.5 million shares in a direct transaction on 15 December and reported a 6.197% direct stake.'],
+    [11711441,3729292,'11-26T17:59','季度业绩',
+      '截至 9 月的三个月，集团营收 5,702.9 万令吉，期内净亏损 451.1 万令吉。',
+      'The group reported RM57.029 million in revenue and a net loss of RM4.511 million for the three months through September.']
+  ],
+  '5216': [
+    [11717228,3734312,'12-10T18:06','股权交易',
+      '公司补充披露拟出售 MMR Capital 全部股权的资料。交易双方为 NexG Asset 与 Savepro Systems。',
+      'Datasonic provided additional details on the proposed sale of all shares in MMR Capital by NexG Asset to Savepro Systems.'],
+    [11716925,3734004,'12-10T12:33','股权交易',
+      'Datasonic 原则上同意与 Revenue IF 探讨出售 MyNasional EKYC Holdings 51% 股权。公告尚未确认成交。',
+      'Datasonic agreed in principle to explore selling 51% of MyNasional EKYC Holdings to Revenue IF. The filing does not confirm a completed sale.'],
+    [11716460,3733507,'12-08T18:39','股东变动',
+      '因认购期权行权，一名主要股东于 12 月 7 日转出 2,000 万股，直接持股比例降至 8.705%。',
+      'A call option exercise transferred 20 million shares on 7 December, reducing a substantial shareholder’s direct stake to 8.705%.'],
+    [11711421,3729305,'11-26T18:00','季度业绩',
+      '截至 9 月的三个月，集团营收 8,467.6 万令吉，期内净利润 1,843.9 万令吉。',
+      'The group reported RM84.676 million in revenue and net profit of RM18.439 million for the three months through September.']
+  ],
+  '0041': [
+    [11718523,3735646,'12-15T18:14','股权交易',
+      '过去 12 个月，此前未单独公告的上市证券买入金额合计 1,700.8 万令吉，占最近经审计综合净资产的 5.45%。',
+      'Previously unannounced purchases of listed securities totalled RM17.008 million over 12 months, equivalent to 5.45% of the group’s most recent audited net assets.'],
+    [11716085,3733076,'12-07T18:38','股权交易',
+      'AIMAX Assets 与 Datasonic 修改拟出售 PDSB 的部分条款。另一项涉及 IFSS 的出售协议维持不变。',
+      'AIMAX Assets and Datasonic amended terms of the proposed PDSB sale. The separate agreement covering IFSS remained unchanged.'],
+    [11713443,3730367,'11-27T19:01','融资动态',
+      '截至 9 月 30 日，子公司 AIMAX Capital 在日常业务中向客户提供的贷款为 71,267,617 令吉。',
+      'At 30 September, AIMAX Capital reported RM71,267,617 in loans to customers in the ordinary course of business.'],
+    [11713407,3730368,'11-27T18:55','季度业绩',
+      '截至 9 月的三个月，集团营收 861.7 万令吉，期内净亏损 1,746.7 万令吉。',
+      'The group reported RM8.617 million in revenue and a net loss of RM17.467 million for the three months through September.']
+  ],
+  '0034': [
+    [11713061,3730177,'11-27T18:00','融资动态',
+      'MMAG 披露旗下 MOV Capital 的日常放贷情况。公司称这项业务对截至 9 月的财期净资产和每股盈利没有重大影响。',
+      'MMAG disclosed routine lending by MOV Capital. It reported no material impact on net assets or earnings per share for the period through September.'],
+    [11713027,3730170,'11-27T17:56','季度业绩',
+      '截至 9 月的三个月，集团营收 18,779.2 万令吉，期内净亏损 1,864.9 万令吉。',
+      'The group reported RM187.792 million in revenue and a net loss of RM18.649 million for the three months through September.'],
+    [11700619,3723653,'11-11T18:14','交易限制',
+      'MMAG 表示，此前被冻结的部分集团银行账户已解除冻结限制。',
+      'MMAG said the restrictions on the previously frozen group bank accounts had been lifted.'],
+    [11698193,3722414,'11-05T17:19','增资配股',
+      '股东特别大会通过削减股本议案。表决通过日期与实际生效日期可能不同。',
+      'Shareholders approved a proposed capital reduction at an extraordinary meeting. The approval date may differ from the effective date.']
+  ]
+}
+const reviewed = Object.fromEntries(Object.entries(selection).map(([code,list]) => [
+  code,list.map(([id,annId,time,category,zh,en])=>({
+    id:'klse-ann-'+id,category,zh,en,publishedAt:'2026-'+time+':00+08:00',
+    url:'https://www.bursamalaysia.com/market_information/announcements/company_announcement/announcement_details?ann_id='+annId,
+    mirror:'https://www.klsescreener.com/v2/announcements/view/'+id
+  }))
+]))
+
+
+
+
+const feedURL = 'https://marketing-stock-briefs.f1inoyang.chatgpt.site/api/briefs'
+const refreshInterval = 15 * 60 * 1000
+const tickerColours = ['#2ad8b4','#82adff','#b8a0ff','#ffbd66']
+const categories = {
+  '股东变动':['Shareholding','#88b8ff'], '停复牌':['Trading halt / restart','#ff8899'],
+  '承销退出':['Underwriter exit','#ff9677'], '增资配股':['Share capital','#bea0ff'],
+  '股权交易':['Equity transactions','#55daca'], '融资动态':['Financing','#f6ba71'],
+  '交易限制':['Restrictions','#ffb76c'], '季度业绩':['Quarterly results','#74b6ef'],
+  '股价下跌':['Price decline','#ff8294'], '其他公告':['Other filings','#afbdd0']
+}
+const $ = selector => document.querySelector(selector)
+const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')
+const ico = name => `<svg class="ico" aria-hidden="true"><use href="#${name}"/></svg>`
+const external = (url,txt,cls='source') => `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(txt)} ${ico('ArrowUpRight')}</a>`
+const calendar = new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Kuala_Lumpur', year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'})
+const stamp = time => calendar.format(new Date(time)).slice(0,16)
+const money = n => (n/1000).toFixed(2).replace('-','−')
+const percent = n => (n > 0 ? '+' : '') + n.toFixed(1).replace('-','−') + '%'
+const query = new URL(location.href).searchParams
+let lang = query.get('lang') === 'en' ? 'en' : 'zh'
+let current = companies.find(c => c.code === query.get('stock')) || companies[0]
+let quarter = 4, filter = '', count = 7, state = 'checking', cutOff = null, latest = new Map()
+const tr = (zh,en) => lang === 'en' ? en : zh
+const category = k => tr(k,categories[k][0])
+const links = item => `<div class="links">${external(item.url,item.mirror ? tr('交易所原文','Bursa filing') : tr('公告全文','Read filing'))}${item.mirror ? external(item.mirror,tr('公告副本','Filing copy')) : ''}</div>`
+const selected = () => latest.get(current.code)
+function list(){
+  const all = new Map((selected()?.events || []).map(e=>[e.id,e]))
+  for(const item of reviewed[current.code]) all.set(item.id,item)
+  return [...all.values()].sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt))
+}
+function status(){
+  const row = selected()
+  const available = state === 'loaded' && row
+  const fresh = available && !row.stale && row.checkedAt && Date.now() - Date.parse(row.checkedAt) <= 2*refreshInterval
+  const note = fresh ? tr('公告核查','Filings checked')+' '+stamp(row.checkedAt) :
+    available ? tr('缓存公告','Cached filings')+' '+stamp(row.checkedAt || cutOff) :
+    tr('精选公告截至','Selected filings as of')+' '+stamp(reviewedAt)
+  $('#status').innerHTML = `<span class="updates ${fresh?'ok':''}"><i></i>${esc(note)} MYT <span>· ${state === 'checking' ? tr('检查中','Checking') : tr('每 15 分钟检查','Checked every 15 min')}</span></span>`
+}
+
+function sparkline(rows,color){
+  const data = rows.map(r=>r.revenue)
+  const lo=Math.min(...data), hi=Math.max(...data)
+  const points=data.map((v,i)=>[3+24*i,36-31*(v-lo)/Math.max(hi-lo,1)])
+  const curve = points.map(p=>p.join(',')).join(' ')
+  const [x,y]=points.at(-1)
+  return `<svg viewBox="0 0 102 42" aria-hidden="true"><polygon fill="${color}" opacity=".08" points="3,41 ${curve} 99,41"/>
+    <polyline stroke="${color}" stroke-width="1.9" points="${curve}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle fill="${color}" r="2.8" cx="${x}" cy="${y}"/></svg>`
+}
+function cards(){
+  $('#stocks').setAttribute('aria-label',tr('选择上市公司','Select a company'))
+  $('#stocks').innerHTML = companies.map((c,index)=>{
+    const rows=financials[c.code], r=rows.at(-1), change=(r.revenue/rows.at(-2).revenue-1)*100
+    const color=change>=0?'#2ad8b4':'#ff788d'
+    return `<button class="stock" data-code="${c.code}" aria-pressed="${c.code===current.code}" style="--tone:${tickerColours[index]}">
+      <span class="stockhead"><span class="badge">${c.symbol[0]}</span><strong>${c.symbol}</strong><span class="code">${c.code}</span></span>
+      <span class="numbers"><span class="value">${money(r.revenue)}</span>${sparkline(rows,color)}</span>
+      <span class="tiny"><strong style="color:${color}">${percent(change)}</strong>${tr('环比','QoQ')}</span>
+      <small>${tr('2026.09 季营收 · 百万令吉','Sep ’26 qtr revenue · RM m')}</small></button>`
+  }).join('')
+}
+
+function focusNote(){
+  const focus = reviewed[current.code].find(e=>e.id===current.focus)
+  const first = list()[0]
+  const e = Date.parse(first.publishedAt) > Date.parse(reviewedAt) ? first : focus
+  $('#focus').innerHTML=`<div class="key"><span class="eyebrow">${ico('FileText')}${current.symbol} · ${stamp(e.publishedAt).slice(0,10)}</span><p>${esc(e[lang])}</p>${external(e.url,tr('查看公告','Open filing'))}</div>`
+}
+
+function quarterly(){
+  const rows = financials[current.code], pick = rows[quarter]
+  const name = tr('季度业绩','Quarterly results')
+  const series = rows.flatMap(r=>[r.revenue/1000,r.net/1000])
+  const high = Math.max(...series,0), low = Math.min(...series,0)
+  const target=(high-low)/4
+  const power=10**Math.floor(Math.log10(target))
+  const step=[1,2,2.5,5,10].map(v=>v*power).reduce((a,b)=>Math.abs(a-target)<Math.abs(b-target)?a:b)
+  const max = Math.ceil(high/step)*step, min=Math.floor(low/step)*step
+  const y = n=>100*(max-n)/(max-min)
+  let guides=''
+  for(let n=max;n>=min;n-=step){
+    guides+=`<div class="guide ${n===0?'zero':''}" style="top:calc(${y(n)}% - ${24*y(n)/100}px)"><span>${n}</span></div>`
+  }
+  const columns = rows.map((r,i)=>{
+    const bar = (value,cls='')=>`<i class="column ${cls} ${value<0?'loss':''}" style="height:${Math.abs(y(0)-y(value/1000))}%;top:${y(Math.max(0,value/1000))}%"></i>`
+    const title=tr('截至 '+r.period+'，营收 '+money(r.revenue)+'，净损益 '+money(r.net)+' 百万令吉',
+      r.period+' · Revenue '+money(r.revenue)+' · Net result '+money(r.net)+' RM million')
+    return `<button class="bar" data-quarter="${i}" title="${title}" aria-label="${title}" aria-pressed="${quarter===i}">${bar(r.revenue)}${bar(r.net,'net')}<span>${r.period.slice(2,7).replace('-','/')}</span></button>`
+  }).join('')
+  $('#quarterly').innerHTML=`<div class="charthead"><div><h2 class="title">${ico('ChartColumnIncreasing')}${current.name}</h2>
+    <p class="sub">${name} · ${pick.period}</p></div><span class="unit">${tr('单季数据 · 百万令吉','Single quarter · RM million')}</span></div>
+    <div class="metrics" aria-live="polite">
+      <div class="metric"><span><em style="--color:var(--mint)"></em>${tr('营业收入','Revenue')}</span><b>${money(pick.revenue)}</b></div>
+      <div class="metric"><span><em style="--color:${pick.net<0?'var(--pink)':'#85acf9'}"></em>${tr('净损益','Net result')}</span><b class="${pick.net<0?'neg':'pos'}">${money(pick.net)}</b></div>
+      <div class="metric"><span>${tr('净利率','Net margin')}</span><b>${percent(pick.net/pick.revenue*100)}</b></div>
+    </div>
+    <div class="graph">${guides}<div class="bars" role="group" aria-label="${tr('选择报告季度','Select a quarter')}">${columns}</div></div>
+    <div class="reportfoot"><span>${tr('选择柱形查看当季数据','Select a bar to view that quarter')}</span>${links(pick)}</div>`
+}
+
+function market(){
+  const symbol='MYX:'+current.symbol
+  const chart='https://www.tradingview.com/chart/?symbol='+encodeURIComponent(symbol)+'&interval='
+  $('#market').innerHTML=`<div class="row"><h2 class="title">${ico('ChartCandlestick')}${tr('股价走势','Share price')} · ${current.symbol}</h2>
+    <div class="quotes">${external('https://www.tradingview.com/symbols/MYX-'+current.symbol+'/',tr('行情','Quote'),'')}${external(chart+'1D',tr('日 K','Daily'),'')}${external(chart+'1W',tr('周 K','Weekly'),'')}</div></div>
+    <div class="marketinfo">${tr('马股图表在 TradingView 打开，免费行情约延迟 15 分钟。小时线请在图表中选择。','MYX charts open on TradingView. Free quotes are delayed about 15 minutes. Select the hourly interval there.')}</div>`
+}
+
+function timeline(){
+  const entries = list()
+  const tags = [...new Set(entries.map(e=>e.category))]
+  if(!tags.includes(filter))filter=''
+  const visible = entries.filter(e=>!filter || e.category===filter)
+  const opts=tags.map(k=>`<option value="${esc(k)}" ${k===filter?'selected':''}>${category(k)}</option>`).join('')
+  const items = visible.slice(0,count).map(e=>`<li class="event" style="--tone:${categories[e.category][1]}">
+    <div class="row"><span class="tag">${category(e.category)}</span><time datetime="${esc(e.publishedAt)}">${stamp(e.publishedAt)}</time></div>
+    <p>${esc(e[lang])}</p>${links(e)}</li>`).join('')
+  const more = visible.length>count
+  $('#timeline').innerHTML=`<div class="filters"><h2 class="title">${ico('Radio')}${tr('公告时间线','Filings')} · ${visible.length}</h2>
+    <select id="category" aria-label="${tr('按公告类型筛选','Filter by filing type')}"><option value="">${tr('全部类型','All categories')}</option>${opts}</select></div>
+    <ul class="timeline-list">${items}</ul>
+    ${more ? `<button class="end" id="more">${tr('更多公告','More filings')} ${ico('ChevronDown')}</button>` :
+      `<a class="end" target="_blank" rel="noopener noreferrer" href="https://www.klsescreener.com/v2/announcements/stock/${current.code}">${tr('查看公司全部公告','All company filings')} ${ico('ArrowUpRight')}</a>`}`
+}
+
+function render(){
+  document.documentElement.lang=lang==='en'?'en':'zh-CN'
+  document.title='Marketing Stock · '+current.symbol
+  for(const b of document.querySelectorAll('[data-lang]'))b.setAttribute('aria-pressed',String(lang===b.dataset.lang))
+  $('#heading').textContent=tr('马股公司概览','Bursa Malaysia overview')
+  $('#foot').innerHTML=`<span>${tr('时间均为马来西亚时间（UTC+8）。公告摘要仅供参考，以交易所原文为准。','All times are MYT (UTC+8). Summaries are for information only. Refer to the exchange filings.')}</span>
+    <span>${tr('季报截至 2026-09-30 · 净损益含非控股权益','Results through 30 Sep 2026 · Net result includes non-controlling interests')}</span>`
+  cards()
+  status()
+  focusNote()
+  quarterly()
+  market()
+  timeline()
+}
+function route(){
+  const locationURL = new URL(location.href)
+  locationURL.search='?stock='+current.code+'&lang='+lang
+  history.replaceState(null,'',locationURL)
+  render()
+}
+
+document.addEventListener('click',e=>{
+  const button=e.target.closest('button')
+  if(!button)return
+  if(button.dataset.lang){
+    lang=button.dataset.lang
+    route()
+  }else if(button.dataset.code){
+    current=companies.find(c=>c.code===button.dataset.code)
+    quarter=4
+    filter=''
+    count=7
+    route()
+    document.querySelector('[data-code="'+current.code+'"]').focus({preventScroll:true})
+  }else if(button.dataset.quarter){
+    quarter=Number(button.dataset.quarter)
+    quarterly()
+    document.querySelector('[data-quarter="'+quarter+'"]').focus({preventScroll:true})
+  }else if(button.id==='more'){
+    const ul=$('.timeline-list'),top=ul.scrollTop,last=ul.children.length
+    count+=7
+    timeline()
+    $('.timeline-list').scrollTop=top
+    $('.timeline-list').children[last]?.querySelector('a')?.focus({preventScroll:true})
+    if($('.timeline-list').scrollHeight>$('.timeline-list').clientHeight) $('.timeline-list').scrollTop=$('.timeline-list').children[last].offsetTop-$('.timeline-list').children[0].offsetTop
+  }
+})
+document.addEventListener('change',e=>{
+  if(e.target.id==='category'){
+    filter=e.target.value
+    count=7
+    timeline()
+    $('#category').focus({preventScroll:true})
+  }
+})
+
+function validTime(t){
+  return typeof t==='string' && Number.isFinite(Date.parse(t)) && Date.parse(t)<=Date.now()+300000
+}
+function safeEvent(e){
+  if(!e || !/^klse-ann-\d+$/.test(e.id) || !validTime(e.publishedAt))return false
+  if(typeof e.zh!=='string' || typeof e.en!=='string' || !e.zh || !e.en || e.zh.length>600 || e.en.length>800)return false
+  return e.url==='https://www.klsescreener.com/v2/announcements/view/'+e.id.slice(9) && Object.hasOwn(categories,e.category)
+}
+let busy=false, lastCheck=0
+async function refresh(){
+  if(busy)return
+  busy=true
+  lastCheck=Date.now()
+  try{
+    const result=await fetch(feedURL,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(13000)})
+    if(!result.ok)throw Error()
+    const data=await result.json()
+    if(!validTime(data.asOf) || !Array.isArray(data.companies))throw Error()
+    const next=new Map()
+    for(const company of companies){
+      const entry=data.companies.find(c=>c?.code===company.code && c.symbol===company.symbol)
+      if(!entry || !Array.isArray(entry.events))continue
+      next.set(entry.code,{
+        checkedAt:validTime(entry.checkedAt)?entry.checkedAt:null,
+        stale:entry.stale!==false,events:entry.events.filter(safeEvent).slice(0,100)
+      })
+    }
+    latest=next
+    cutOff=data.asOf
+    state='loaded'
+  }catch{
+    latest=new Map()
+    state='offline'
+  }finally{
+    busy=false
+    const scroll=$('.timeline-list')?.scrollTop||0
+    status()
+    focusNote()
+    timeline()
+    $('.timeline-list').scrollTop=scroll
+  }
+}
+function clock(){ $('#clock').textContent=calendar.format(new Date()).slice(11) }
+clock()
+render()
+refresh()
+setInterval(clock,1000)
+setInterval(refresh,refreshInterval)
+document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden && Date.now()-lastCheck>=refreshInterval)refresh()
+})
+
+</script>
+</body>
+</html>
+<!--
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-->
