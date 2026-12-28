@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0b1018">
   <meta name="color-scheme" content="dark">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; frame-src https://klse.i3investor.com; connect-src 'self' https://marketing-stock-briefs.f1inoyang.chatgpt.site; script-src 'sha256-Z+RYIi+DIWCtYfgU78Ffzmk/YvspQv9ZHYJDTk51pU0='; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; frame-src https://klse.i3investor.com; connect-src 'self' https://marketing-stock-briefs.f1inoyang.chatgpt.site; script-src 'sha256-yZa/YJFflujhwr25e+yZFlVy2YulZyrlmT29CfOEaOI='; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <title>Marketing Stock · 每日市场简报</title>
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSI+CiAgPHBhdGggZD0iTTIgMjRIOUwxNSA4TDIxIDMyTDI3IDE2SDM3IiBzdHJva2U9IiMyOGRiYjkiIHN0cm9rZS13aWR0aD0iNC42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSIzMyIgY3k9IjciIHI9IjMiIGZpbGw9IiMyOGRiYjkiLz4KPC9zdmc+Cg==">
   <style>:root{color-scheme:dark;--page:#0b1018;--panel:#111822;--edge:#243041;--text:#edf4fc;--dim:#9aaac0;--muted:#8597ad;--mint:#2ad8b4;--pink:#ff788d;--gold:#ffba64;--mono:"SF Mono",Menlo,Consolas,monospace;font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;color:var(--text);background:var(--page);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
@@ -1424,7 +1424,7 @@ function recordLink(id){
 function showStory(id){
  const url=recordLink(id)
  if(!sheet.open)history.pushState({detail:true},'',url)
- else if(history.state?.detail)history.replaceState({detail:true},'',url)
+ else if(history.state?.detail||new URL(location.href).searchParams.has('story'))history.replaceState(history.state,'',url)
  openRecord(id)
 }
 
@@ -1670,7 +1670,7 @@ document.addEventListener('click',e=>{
   const button=e.target.closest('button')
   if(!button)return
   const d=button.dataset
-  if('close' in d)return sheet.close()
+  if('close' in d)return dismissSheet()
   if('back' in d)return library(archiveState)
   if('report' in d)return showReport()
   if(d.step){
@@ -1738,22 +1738,25 @@ document.addEventListener('change',e=>{
   }
 })
 
-sheet.addEventListener('close',()=>{
- if(sheet.open)return
+// Wait for the same-document traversal before accepting new navigation.
+// A delayed history.back() after close can cancel an immediate link click.
+function dismissSheet(){
+ if(history.state?.detail)return history.back()
  const url=new URL(location.href)
  if(url.searchParams.has('story')){
-   if(history.state?.detail)return history.back()
    url.searchParams.delete('story')
    history.replaceState(null,'',url)
  }
-})
+ sheet.close()
+}
+sheet.addEventListener('cancel',e=>{e.preventDefault();dismissSheet()})
 window.addEventListener('popstate',()=>{
  const key=new URL(location.href).searchParams.get('story')
  if(key)openRecord(key)
  else if(sheet.open)sheet.close()
 })
 sheet.addEventListener('input',e=>{if(e.target.id==='lookup')search()})
-sheet.addEventListener('click',e=>{if(e.target===sheet)sheet.close()})
+sheet.addEventListener('click',e=>{if(e.target===sheet)dismissSheet()})
 function validTime(t){
   return typeof t==='string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?(?:Z|[+-]\d{2}:\d{2})$/.test(t) && Number.isFinite(Date.parse(t)) && Date.parse(t)<=Date.now()+300000
 }
