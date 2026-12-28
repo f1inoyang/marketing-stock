@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#0b1018">
   <meta name="color-scheme" content="dark">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; frame-src https://klse.i3investor.com; connect-src 'self' https://marketing-stock-briefs.f1inoyang.chatgpt.site; script-src 'sha256-up44sUVL/jS/U6s69KBw4r9uAzXrq114jB2ZDh3aIMw='; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
-  <title>Marketing Stock · Bursa Malaysia</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; frame-src https://klse.i3investor.com; connect-src 'self' https://marketing-stock-briefs.f1inoyang.chatgpt.site; script-src 'sha256-Z+RYIi+DIWCtYfgU78Ffzmk/YvspQv9ZHYJDTk51pU0='; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Marketing Stock · 每日市场简报</title>
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSI+CiAgPHBhdGggZD0iTTIgMjRIOUwxNSA4TDIxIDMyTDI3IDE2SDM3IiBzdHJva2U9IiMyOGRiYjkiIHN0cm9rZS13aWR0aD0iNC42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSIzMyIgY3k9IjciIHI9IjMiIGZpbGw9IiMyOGRiYjkiLz4KPC9zdmc+Cg==">
   <style>:root{color-scheme:dark;--page:#0b1018;--panel:#111822;--edge:#243041;--text:#edf4fc;--dim:#9aaac0;--muted:#8597ad;--mint:#2ad8b4;--pink:#ff788d;--gold:#ffba64;--mono:"SF Mono",Menlo,Consolas,monospace;font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;color:var(--text);background:var(--page);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
 *{box-sizing:border-box}html,body,h1,h2,p,ul{margin:0;padding:0}h1,h2{line-height:1.35}button,a,select{font:inherit;color:inherit;cursor:pointer;transition:background-color .16s,color .16s,border-color .16s}button{background:none;border:0;padding:0}a{text-decoration:none}a:hover,button:hover{color:var(--mint)}:focus-visible{outline:2px solid var(--mint);outline-offset:3px}.ico{display:inline-block;width:17px;height:17px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -171,6 +171,158 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:700px){.money-label{display:none}.embed iframe{height:470px}}
 
 .embed iframe{position:relative}.embed:has(.ready) .loading-frame{display:none}
+
+/* Daily edition */
+#newsDesk{margin-top:22px;scroll-margin-top:12px;--inset:clamp(22px,3vw,46px)}
+.bulletin{position:relative;border:1px solid #28505d;overflow:hidden;border-radius:20px;background:#0c1926;box-shadow:0 14px 40px #0001}
+.hero-main{position:relative;isolation:isolate;padding:25px var(--inset) 32px;overflow:hidden;background:radial-gradient(ellipse at 80% 60%,#0e4951 0,transparent 49%),linear-gradient(112deg,#121f32 0,#0e1d2d 46%,#092531 85%,#0c253b)}
+.hero-main:before{content:'';position:absolute;inset:0;z-index:-2;background-image:linear-gradient(90deg,#7ccade12 1px,transparent 1px),linear-gradient(#7ccade12 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(90deg,transparent 20%,black)}
+.edition-art{position:absolute;pointer-events:none;inset:0;z-index:-1;overflow:hidden}
+.edition-wave{position:absolute;right:0;top:0;height:100%;width:61%;mask-image:linear-gradient(90deg,transparent 2%,#000 50%)}
+.edition-orbit{position:absolute;right:18%;top:50%;transform:translate(50%,-50%);height:93%;aspect-ratio:1;max-width:36%;display:grid;place-items:center;container-type:inline-size;color:#9decdf}
+.edition-orbit svg{position:absolute;width:100%;filter:drop-shadow(0 0 8px #07776966)}
+.edition-orbit div{position:relative;text-align:center;display:grid;gap:2.7cqw;justify-items:center;align-items:center;line-height:1;font-size:4.8cqw;font-weight:500;letter-spacing:.12em}
+.edition-orbit strong{font:680 42cqw/.85 'Helvetica Neue',Arial,sans-serif;letter-spacing:-.065em;padding-right:.065em;color:#cefff8;background:linear-gradient(#ecfffe,#75ffdf);background-clip:text;-webkit-text-fill-color:transparent}
+.edition-orbit div span:last-child{font-size:5.6cqw;font-weight:600;letter-spacing:.32em;padding-left:.32em;color:#e4fffb}
+.edition-head,.edition-head h1,.day-controls,.day-select,.lead-meta,.lead-actions,.read-lead,.lead-link,.desk-counts button,.edition-range{display:flex;align-items:center}
+.edition-head{gap:18px}
+.edition-head h1{gap:9px;font-size:19px;letter-spacing:.055em;color:#7df4da}
+.edition-head h1 .ico{width:22px;height:22px}
+.day-controls{font-size:13px;gap:2px;line-height:1.1;color:#c0d5e6}
+.day-controls>button,.day-select{display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:32px;gap:7px;border-radius:7px}
+.day-select{position:relative;font:13px var(--mono);letter-spacing:.02em;color:#d9ebfa;padding:0 3px}
+.day-select .ico{width:15px}
+.day-select input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.day-select input::-webkit-calendar-picker-indicator{cursor:pointer;position:absolute;width:100%;height:100%;inset:0}
+.day-select:focus-within{outline:2px solid var(--mint)}
+.day-back .ico{transform:rotate(180deg)}
+.day-controls>button:disabled{opacity:.28;cursor:default}
+.day-controls>button:hover:not(:disabled),.day-select:hover{background:#ffffff0d;color:#61f2d7}
+.day-today{font-size:12px;color:var(--mint)}
+#deskCheck{color:#9cbaca;font-size:12px;display:flex;align-items:center;gap:9px}
+#deskCheck:before{content:'';width:6px;height:6px;background:#38e8c2;box-shadow:0 0 10px #35e5c888;border-radius:50%}
+#deskCheck.problem{color:var(--gold)}#deskCheck.problem:before{background:currentColor;box-shadow:none}
+.lead-area{width:63%;margin-top:27px;overflow-wrap:anywhere}
+.lead-meta{gap:12px;color:#adc4d7;font-size:13px;flex-wrap:wrap}
+.lead-meta b{color:#6ff2d7;font-size:14px;letter-spacing:.05em}
+.lead-meta b small{font:12px var(--mono);letter-spacing:0;padding-left:4px}
+.lead-meta span{padding:0 12px;border-inline:1px solid #3a515f;line-height:1.05}
+.lead-meta time{font:13px var(--mono)}
+.lead-area h2{font-size:clamp(27px,2.65vw,42px);font-weight:680;letter-spacing:.003em;line-height:1.32;margin:10px 0 12px;color:#f3fbff;text-wrap:balance}
+.lead-area h2 button{text-align:left;line-height:inherit;font-weight:inherit;overflow-wrap:anywhere}
+.lead-summary{color:#bdd0df;max-width:42em;font-size:clamp(14px,1.1vw,17px);line-height:1.8;text-wrap:balance}
+.lead-actions{gap:20px;margin-top:22px;color:#aec7d6;font-size:13px;flex-wrap:wrap}
+.read-lead{background:#46e7c4;color:#062725;gap:20px;font-weight:650;font-size:14px;border-radius:8px;padding:10px 17px}
+.read-lead:hover{color:#011c16;background:#80ffdf}
+.lead-link{gap:5px}.lead-link:after{content:'↗';font:15px Arial;color:var(--mint)}
+.lead-actions button[data-daily]{padding-left:18px;border-left:1px solid #546373}
+.quiet-day{margin-bottom:16px;color:#f5cb88;font-size:15px;font-weight:550}
+.desk-counts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #28505d;background:linear-gradient(105deg,#0f2132,#0e2530)}
+.desk-counts button{position:relative;gap:15px;padding:19px var(--inset);text-align:left;white-space:nowrap}
+.desk-counts button:not(:first-child):before{content:'';left:0;height:44%;width:1px;background:#2a4652;position:absolute}
+.desk-counts button:hover,.recent-peers button:hover{background:#77deff09}
+.desk-counts button .ico:first-child{color:var(--tint,#4ee8c7);height:21px;width:21px}
+.desk-counts button:nth-child(2){--tint:#80c7ff}
+.desk-counts button:nth-child(3){--tint:#cfb6ff}
+.desk-counts button:nth-child(4){--tint:#ffcb87}
+.desk-counts button strong{font:630 34px/1.1 'Helvetica Neue',Arial,sans-serif;letter-spacing:-.03em}
+.desk-counts button span{color:#c6d9e3;font-size:14px}
+.desk-counts button .ico:last-child{width:16px;color:#7699ac;margin-left:auto}
+.desk-counts button:hover .ico:last-child,.recent-peers button:hover .ico{color:var(--mint)}
+.recent-peers{display:grid;grid-template-columns:110px repeat(3,minmax(0,1fr));border-bottom:1px solid var(--edge);align-items:center;padding:14px 0;gap:0}
+.recent-peers>strong{font-size:13px;font-weight:550;color:#8daabe;line-height:1.55;padding:0 16px}
+.recent-peers button{display:grid;text-align:left;gap:4px;padding:4px 7%;border-left:1px solid #263747}
+.recent-peers button span:first-child{display:flex;align-items:center;gap:11px;font-size:12px;color:#8eb9d5}
+.recent-peers b{letter-spacing:.035em;font-weight:600}
+.recent-peers time{font:11px var(--mono);color:#93a9bf}
+.recent-peers button span:last-child{font-size:13px;line-height:1.55;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}
+.recent-peers .ico{width:14px;color:#7b97a9;vertical-align:-4px}
+.edition-range{flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:15px}
+.edition-range p{font-size:12px;color:#a5b9ce}.edition-range .day-controls{margin-left:-8px}
+.day-firm button{display:grid;width:100%;text-align:left;grid-template-columns:auto auto 1fr;align-items:center;gap:8px;color:#6ceccb;padding:14px}
+.day-firm span{color:#b5cede;font-size:12px;text-align:right}.day-firm strong{grid-column:1/-1;color:#eef9ff;font-weight:500}
+.day-firm button:hover{background:#132433}
+@media(max-width:1100px){
+ .desk-counts button{gap:11px;padding:16px 20px}
+ .desk-counts button strong{font-size:31px}
+ .edition-head{gap:10px}
+ .recent-peers{grid-template-columns:92px repeat(3,minmax(0,1fr))}
+ .lead-area{width:64%}
+}
+@media(max-width:940px){
+ .desk-counts button .ico:first-child{display:none}
+ .desk-counts button{gap:9px;padding:17px}
+ .lead-actions{gap:14px}
+ .lead-area{width:64%;margin-top:20px}
+ .edition-head{gap:6px 10px;flex-wrap:wrap;max-width:65%}
+ #deskCheck{width:100%;font-size:11px}
+ .hero-main{padding-block:18px 23px}
+ .edition-orbit{right:18%;width:34%}
+ .edition-head h1{font-size:17px}
+ .edition-head .day-controls{gap:0}
+ .edition-wave{width:65%;height:90%;top:10%}
+}
+@media(max-width:760px){
+ #newsDesk{margin-top:15px;--inset:18px}
+ .desk-counts button{flex-direction:column;align-items:start;padding:12px 0;gap:2px;padding-left:16%}
+ .desk-counts button strong{font-size:27px}
+ .desk-counts button span{font-size:12px}
+ .desk-counts button .ico:last-child{position:absolute;top:12px;right:14%;width:13px}
+ .recent-peers{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .recent-peers>strong{display:none}
+ .recent-peers button:first-of-type{border:0}
+ .recent-peers button{padding-inline:9px;align-content:start;height:100%}
+ .recent-peers button span:last-child{font-size:12px}
+ .lead-area h2{font-size:25px}
+ .lead-actions button[data-daily]{border:0;padding:0}
+ .edition-head h1{font-size:16px}
+}
+@media(max-width:640px){
+ .top .clock{display:block;font-size:10px}.top .clock time{font-size:12px}
+ .bulletin{border-radius:15px}
+ .hero-main{padding-block:16px 19px;background:radial-gradient(ellipse at 86% 12%,#154551 0,transparent 46%),linear-gradient(122deg,#142438,#0c1c2a)}
+ .edition-art{height:154px}
+ .edition-orbit{max-width:140px;width:34%;right:20%;top:46%}
+ .edition-wave{width:77%;height:100%;top:0;opacity:.8}
+ .edition-head{display:grid;gap:4px;width:max-content;max-width:68%}
+ .edition-head h1{font-size:17px}
+ .day-controls{margin-left:-7px}
+ .edition-head .day-controls>button{min-width:26px}
+ .day-select{font-size:12px;font-weight:550}
+ .day-select .ico{display:none}
+ .lead-area{width:100%;margin-top:clamp(25px,8vw,44px)}
+ .lead-meta{font-size:12px;gap:9px}
+ .lead-meta b{font-size:13px}.lead-meta span{padding:0 9px}
+ .lead-meta time,.lead-meta b small{font-size:11px}
+ .lead-area h2{font-size:clamp(21px,5.85vw,26px);margin:9px 0;line-height:1.4}
+ .lead-summary{font-size:13px;line-height:1.68}
+ .lead-actions{gap:11px 15px;margin-top:16px;font-size:12px}
+ .read-lead{font-size:13px;gap:8px;padding:9px 13px}
+ .recent-peers{grid-template-columns:1fr;padding:8px 0}
+ .recent-peers button{display:flex;align-items:center;border-left:0;padding:8px 3px;gap:9px;position:relative}
+ .recent-peers button span:first-child{font-size:11px;flex-basis:67px;flex-shrink:0}
+ .recent-peers button span:last-child{display:block;white-space:nowrap;text-overflow:ellipsis;padding-right:0;max-width:calc(100% - 120px)}
+ .recent-peers time{position:absolute;right:3px;font-size:11px}
+ .recent-peers .ico{display:none}
+ .overview{margin:16px 0 10px}
+}
+@media(max-width:370px){
+ #newsDesk{--inset:14px}
+ .desk-counts button .ico:last-child{display:none}
+ .desk-counts button{align-items:center;padding-left:0}
+ .desk-counts button span{font-size:11px}
+ .lead-actions{gap:10px;font-size:11px}
+ .read-lead{padding:9px 10px}
+ nav>*{font-size:11.5px}
+ .day-firm button{grid-template-columns:1fr auto}
+ .day-firm span{grid-column:1/-1;text-align:left}
+}
+
+
+.lead-stepper{gap:5px;color:#91cfcd;font:12px var(--mono);border:1px solid #284855;border-radius:9px}
+#deskWarning:not(:empty){margin-top:13px;font-size:12px;color:var(--gold)}
+.desk-counts button:focus-visible{outline-offset:-4px}
+@media(max-width:640px){.lead-summary{text-wrap:pretty}.edition-head{max-width:70%}.edition-range .day-controls>button{min-width:30px}}
 </style>
 </head>
 <body>
@@ -197,16 +349,13 @@ body:has(dialog[open]){overflow:hidden}
     <a class="brand" href="./"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSI+CiAgPHBhdGggZD0iTTIgMjRIOUwxNSA4TDIxIDMyTDI3IDE2SDM3IiBzdHJva2U9IiMyOGRiYjkiIHN0cm9rZS13aWR0aD0iNC42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSIzMyIgY3k9IjciIHI9IjMiIGZpbGw9IiMyOGRiYjkiLz4KPC9zdmc+Cg==" width="35" height="35" alt="">Marketing Stock</a>
     <nav id="navigation"></nav>
     <span class="clock"><time id="clock"></time> MYT</span>
-    <div id="langs" role="group" aria-label="Language">
-      <button type="button" lang="zh-CN" data-lang="zh">中文</button>
-      <button type="button" lang="en" data-lang="en">EN</button>
-    </div>
   </div></header>
   <main class="wrap">
+    <section id="newsDesk" aria-label="每日市场简报"></section>
     <div class="overview">
-      <div class="heading-line"><h1 id="heading"></h1><span class="exchange">Bursa Malaysia</span></div>
+      <div class="heading-line"><h1 id="heading"></h1><span class="exchange">马来西亚交易所</span></div>
       <span id="status" role="status" aria-atomic="true"></span>
-      <button type="button" id="refresh" aria-controls="stocks timeline"><svg class="ico" aria-hidden="true"><use href="#RefreshCw"/></svg><span>刷新公告</span></button>
+      <button type="button" id="refresh" aria-controls="newsDesk stocks timeline"><svg class="ico" aria-hidden="true"><use href="#RefreshCw"/></svg><span>刷新动态</span></button>
     </div>
     <div id="stocks" role="group"></div>
     <div id="focus"></div>
@@ -222,7 +371,7 @@ body:has(dialog[open]){overflow:hidden}
       <section class="panel" id="peers"></section>
     </div>
     <section class="panel" id="resources"></section>
-    <noscript>请启用 JavaScript 查看公司公告和季报。 Enable JavaScript to view filings and quarterly results.</noscript>
+    <noscript>请启用 JavaScript 查看公司公告和季报。</noscript>
   </main>
   <footer class="wrap" id="foot"></footer>
   <dialog id="sheet" aria-labelledby="sheetTitle"></dialog>
@@ -260,7 +409,7 @@ const financials = Object.fromEntries(Object.entries(rows).map(([code, values]) 
   }))
 ]))
 
-const reviewedAt = '2026-12-18T11:00:00+08:00'
+const reviewedAt = '2026-12-28T15:32:00+08:00'
 const companies = [
   ['0200','REVENUE','Revenue IF Berhad','配股与承销','Rights issue',11719010],
   ['5216','DATASONIC','Datasonic Group Berhad','股权出售洽谈','Stake sale talks',11716925],
@@ -272,6 +421,9 @@ const companies = [
 // published filing. Official links and a readable copy are offered separately.
 const selection = {
   '0200': [
+    [11720363,3737563,'12-22T13:03','增资配股',
+      '银丰配股暂缓，董事会尚未决定取消。',
+      'The proposed offer is on hold pending resolution of a dispute.'],
     [11719275,3736444,'12-17T17:50','增资配股',
       '原定每持有 1 股获配 4 股的安排失效。新安排须以进一步公告为准。',
       'The original offer of four rights shares per existing share no longer applies. Any revised terms require a further filing.'],
@@ -348,6 +500,7 @@ const reviewed = Object.fromEntries(Object.entries(selection).map(([code,list]) 
 // Original bilingual abstracts. Keys pair the listing code with the filing ID.
 // A blank URL means the exchange link was not independently mapped.
 const ledger = {
+  "0200/11720363": ["银丰配股暂缓，董事会尚未决定取消","Revenue IF puts rights issue on hold","银丰表示，达证券辞任后，附认股权证的配股计划暂缓，待双方解决分歧。董事会尚未决定取消计划。交易所于 12 月 18 日拒绝了公司的停牌申请。","The rights issue with warrants is on hold pending resolution of the dispute with TA Securities. The board has not decided to cancel it. Bursa declined the requested suspension on 18 December.","https://www.bursamalaysia.com/market_information/announcements/company_announcement/announcement_details?ann_id=3737563"],
   "0200/11719275": ["原定每股配四股的安排失效","Four-for-one offer terms withdrawn","12 月 17 日通告撤回原配股安排。原定 12 月 18 日除权、21 日登记的日期均已失效。","The 17 December notice invalidated the four-for-one offer terms, including the 18 December ex-date and 21 December record date.","https://www.bursamalaysia.com/market_information/announcements/company_announcement/announcement_details?ann_id=3736444"],
   "0200/11719251": ["配股权交易及缴款时间表撤回","Rights trading and payment dates withdrawn","原定 12 月 22 日起交易配股权、2027 年 1 月 7 日截止认购缴款。交易所已撤回这两个日期。","The exchange withdrew the 22 December start for rights trading and the 7 January 2027 subscription and payment deadline.","https://www.bursamalaysia.com/market_information/announcements/company_announcement/announcement_details?ann_id=3736422"],
   "0200/11719239": ["股东售出 160.62 万股后不再是主要股东","Sale of 1.6062m shares ends substantial holding","一名股东于 12 月 15 日卖出 1,606,200 股，随后不再属于主要股东。公告未列剩余持股。","A 15 December sale of 1,606,200 shares took the seller below substantial-holder status. The notice does not specify the balance.","https://www.bursamalaysia.com/market_information/announcements/company_announcement/announcement_details?ann_id=3736340"],
@@ -751,6 +904,17 @@ const archive={"5216":[["11719642","2026-12-18T09:28:00.000Z","其他公告"],["
 
 // Local publication times. For syndicated entries, the index time can differ from the publisher's edition date.
 const pressNotes = [
+  ["5216", "1846005", "2026-12-28T14:55:00+08:00", "东方日报", "德达飞讯澄清与受查厂房无关", "Datasonic denies ties to factory in Ops Nano", "德达飞讯表示，12 月 21 日在武吉加里尔接受执法检查的厂房，集团及旗下子公司均未持有或经营。", "Datasonic said neither the group nor its subsidiaries own or operate the Bukit Jalil facility inspected on 21 December.", "https://www.orientaldaily.com.my/news/business/2026/12/28/873380"],
+  ["5216", "1845990", "2026-12-28T13:56:00+08:00", "The Star", "德达飞讯回应网上有关武吉加里尔厂房的讨论", "Datasonic responds to reports about the Bukit Jalil premises", "《星报》报道，针对媒体和社交平台的讨论，集团发声明否认与该设施及相关执法事件有任何关联。", "The Star reported that Datasonic issued a statement after media coverage and online discussion, denying any link to the premises or the incident.", "https://www.thestar.com.my/business/business-news/2026/12/28/datasonic-not-affiliated-with-bukit-jalil-factory-raided-on-dec-21"],
+  ["5216", "1845973", "2026-12-28T13:16:34+08:00", "New Straits Times · KLSE Screener", "集团称涉事厂房亦非子公司经营", "Denial covers Datasonic subsidiaries", "《新海峡时报》引述公司声明称，集团及其子公司均未拥有或经营行动涉及的厂房。", "New Straits Times reported that the company’s denial of ownership and operation of the facility extends to all subsidiaries.", "https://www.klsescreener.com/v2/news/view/1845973"],
+  ["5216", "1845975", "2026-12-28T13:13:55+08:00", "Berita Harian · KLSE Screener", "德达飞讯就 Ops Nano 发表声明", "Datasonic issues statement on Ops Nano", "《每日新闻》报道，德达飞讯否认与 12 月 21 日行动有关，并重申其证件业务遵循安全和监管要求。", "Berita Harian reported that Datasonic denied a connection with the 21 December operation and reiterated its security and regulatory obligations in identity production.", "https://www.klsescreener.com/v2/news/view/1845975"],
+  ["0200", "1844932", "2026-12-22T23:17:55+08:00", "The Edge Malaysia", "银丰确认配股暂缓，董事会尚未决定取消", "Revenue IF puts rights issue on hold pending resolution", "银丰表示，将先处理与达证券之间的分歧，再决定附认股权证配股计划的下一步。公司也将寻求法律意见。", "Revenue IF said the rights issue with warrants is on hold while it works through a dispute with TA Securities. It also plans to seek legal advice.", "https://theedgemalaysia.com/node/830763"],
+  ["0200", "1844904", "2026-12-22T20:39:20+08:00", "星洲日报 · KLSE Screener", "银丰称未授权达证券宣布终止配股", "Revenue IF disputes authority for the cancellation notice", "《星洲日报》引述银丰声明称，达证券 12 月 17 日的说法未经公司批准，董事会尚未决定终止计划。", "Sin Chew reported that Revenue IF had not authorised the 17 December notice from TA Securities and its board had not decided to cancel the offer.", "https://www.klsescreener.com/v2/news/view/1844904"],
+  ["0200", "1845075", "2026-12-22T17:52:58+08:00", "南洋商报 · KLSE Screener", "顾问兼承销商辞任，银丰配股暂缓", "Adviser and underwriter resigns from Revenue IF offer", "《南洋商报》报道，达证券辞去首席顾问和承销商两项职务，银丰的供股计划暂缓。", "Nanyang reported that TA Securities stepped down as both principal adviser and underwriter, putting the proposed rights issue on hold.", "https://www.klsescreener.com/v2/news/view/1845075"],
+  ["0200", "1844838", "2026-12-22T16:49:59+08:00", "The Edge Malaysia", "银丰与达证券存分歧，停牌请求遭拒", "Revenue IF reports rejection of trading suspension request", "银丰在 12 月 22 日澄清，配股安排暂缓。公司此前要求暂停交易以待澄清，交易所在 12 月 18 日拒绝了该申请。", "Revenue IF confirmed the offer was on hold. Bursa had declined the company’s 18 December request to suspend trading while it clarified the situation.", "https://theedgemalaysia.com/node/830703"],
+  ["0200", "1844395", "2026-12-21T11:30:00+08:00", "The Edge Malaysia · KLSE Screener", "评论关注银丰与承销商的不同表述", "Commentary examines differing statements on the offer", "《The Edge》评论梳理了银丰与达证券对配股安排的不同表述。该评论早于银丰 12 月 22 日的正式澄清。", "The Edge reviewed conflicting accounts of the proposed rights issue. This commentary appeared before Revenue IF’s formal clarification on 22 December.", "https://www.klsescreener.com/v2/news/view/1844395"],
+  ["5216", "1844345", "2026-12-21T08:10:00+08:00", "The Star", "星报回顾外劳卡供货合约延期", "The Star recaps extension of foreign worker card contract", "《星报》回顾 12 月 18 日的公告，原有合约延长两年至 2029 年 4 月，金额上限保持不变。", "The Star recapped the 18 December filing. The existing card contract runs until April 2029 after a two-year extension, with its ceiling unchanged.", "https://www.thestar.com.my/business/business-news/2026/12/21/trading-ideas-al-039aqar-bina-puri-datasonic-mgb-talam-pos-reservoir-link-sunview-zetrix-avangaad-es-sunlogy-ict-zone-mce"],
+  ["0034", "dagang-79620", "2026-12-18T17:34:00+08:00", "DagangNews", "MMAG 已提交减资决议和通知", "MMAG files its capital reduction resolution and notice", "报道援引公司当日公告，MMAG 已向公司注册官提交减资决议和通知副本。拟削减已发行股本最多 1.3 亿令吉，提交文件不等于减资已生效。", "Citing the company’s filing, DagangNews reported that MMAG lodged a resolution and notice with the Registrar of Companies for a proposed reduction of up to RM130 million in issued share capital. The filing alone does not establish completion.", "https://www.dagangnews.com/article/terkini/mmag-holdings-kemuka-dokumen-pengurangan-modal-saham-rm130-juta-79620"],
   ['5216','1844122','2026-12-18T22:52:06+08:00','Berita Harian',
     'i-Kad 合同续至 2029 年，金额上限不变','i-Kad contract extended to 2029 with no increase in its cap',
     '据报道，Datasonic 子公司获准继续供卡 24 个月，至 2029 年 4 月 30 日。供货数量和合同金额上限维持不变，1.4 亿令吉为原合同金额。',
@@ -843,6 +1007,67 @@ const pressNotes = [
     'https://theedgemalaysia.com/node/821286']
 ]
 
+// Calendar boundaries follow Bursa, independently of the reader's device.
+const dayInMalaysia=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Kuala_Lumpur',year:'numeric',month:'2-digit',day:'2-digit'})
+const dayKey=t=>dayInMalaysia.format(new Date(t))
+const moveDay=(day,step)=>new Date(Date.parse(day+'T00:00:00Z')+step*86400000).toISOString().slice(0,10)
+function dailyGroups(items,keyOf,byCompany=false){
+ const groups=new Map()
+ for(const item of items){
+  const key=byCompany?item.code:keyOf(item)||item
+  if(!groups.has(key))groups.set(key,{...item,coverage:0,filings:0})
+  const group=groups.get(key)
+  group[item.type==='news'?'coverage':'filings']++
+ }
+ return [...groups.values()]
+}
+function editionFor(rows,day,keyOf){
+ const eligible=rows.filter(e=>dayKey(e.publishedAt)<=day)
+ const today=eligible.filter(e=>dayKey(e.publishedAt)===day)
+ const events=dailyGroups(today,keyOf)
+ const companies=dailyGroups(today,keyOf,true)
+ const news=today.filter(e=>e.type==='news')
+ const filing=today.filter(e=>e.type==='filing')
+ const lead=events[0]||eligible[0]
+ const latestByIssuer=dailyGroups(eligible,keyOf,true)
+ return {lead,events,news,filing,companies,latestByIssuer}
+}
+
+// The radial calendar is decoration. Its ticks denote hours, never prices.
+const dialTicks=Array.from({length:120},(_,i)=>`<path d="M200 19v${i%5===0?11:4}" transform="rotate(${i*3} 200 200)" stroke="${i%5===0?'#89f7ec':'#4d99a4'}" stroke-width="${i%5===0?1.5:1}"/>`).join('')
+const ribbons=Array.from({length:24},(_,n)=>{
+ const y=163+n*5
+ return `<path d="M-40 ${y+52} C110 ${y+210},163 ${(y-135)+n*7},344 ${y-12} S590 ${390-n*8},838 ${y-127+n*3}" opacity="${(0.58-0.015*n).toFixed(2)}"/>`
+}).join('')
+function dateArt(day){
+ const [,mm,dd]=day.split('-'),weekday='日一二三四五六'[new Date(day+'T00:00:00Z').getUTCDay()]
+ return `<div class="edition-art" aria-hidden="true">
+ <svg class="edition-wave" viewBox="0 0 800 400" preserveAspectRatio="none">
+  <defs>
+   <linearGradient id="crest"><stop stop-color="#44abff" stop-opacity="0"/><stop offset=".38" stop-color="#2bcdd5"/><stop offset=".85" stop-color="#44f3cd"/><stop offset="1" stop-color="#488dff"/></linearGradient>
+  </defs>
+  <g stroke="url(#crest)" stroke-width="1" fill="none">${ribbons}</g>
+ </svg>
+ <div class="edition-orbit">
+ <svg viewBox="0 0 400 400" fill="none">
+  <defs>
+   <radialGradient id="glass"><stop stop-color="#102635"/><stop offset=".76" stop-color="#082331" stop-opacity=".93"/><stop offset="1" stop-color="#1f7880" stop-opacity=".32"/></radialGradient>
+   <linearGradient id="arc" x1="0" x2="1" y1="1" y2=".2"><stop stop-color="#3195fa"/><stop offset=".52" stop-color="#5dffde"/><stop offset="1" stop-color="#309194" stop-opacity=".2"/></linearGradient>
+  </defs>
+  <circle cx="200" cy="200" r="196" stroke="#5ceedd" stroke-opacity=".28" stroke-dasharray="1 6"/>
+  <circle cx="200" cy="200" r="187" stroke="#4dffdd" stroke-opacity=".2"/>
+  ${dialTicks}
+  <circle cx="200" cy="200" r="163" stroke="url(#arc)" fill="url(#glass)"/>
+  <circle cx="200" cy="200" r="156" stroke="#47e5dc" stroke-opacity=".32" stroke-dasharray="1 5"/>
+  <path d="M51 87A187 187 0 0 1 311 49 M348 315A187 187 0 0 1 236 384" stroke="url(#arc)" stroke-width="3"/>
+  <g fill="#83ffeb"><circle cx="51" cy="87" r="4"/><circle cx="348" cy="315" r="4"/><circle cx="200" cy="37" r="3"/></g>
+  <circle cx="51" cy="87" r="9" stroke="#83ffeb" stroke-opacity=".5"/>
+ </svg>
+ <div><span>${day.slice(0,4)} 年 ${mm} 月</span><strong>${dd}</strong><span>星期${weekday}</span></div>
+ </div></div>`
+}
+
+
 
 
 
@@ -872,13 +1097,12 @@ const stamp = time => calendar.format(new Date(time)).slice(0,16)
 const money = n => (n/1000).toFixed(2).replace('-','−')
 const percent = n => (n > 0 ? '+' : '') + n.toFixed(1).replace('-','−') + '%'
 const query = new URL(location.href).searchParams
-let lang = query.get('lang') === 'en' ? 'en' : 'zh'
 let current = companies.find(c => c.code === query.get('stock')) || companies[0]
 let quarter = 4, filter = '', count = 7
 const latest = new Map()
 let busy=false, lastRead=0, failed=new Set(), feedback='', retries=0, timer, due=0, active
 let refreshing=false, backoff=false, waiting=false, reconnect=false
-const tr = (zh,en) => lang === 'en' ? en : zh
+const tr = zh => zh
 const category = k => tr(k,categories[k]?.[0]||k)
 const links = item => `<div class="links"><button class="source" data-report>${tr('财报详情与来源','Report & sources')}</button>${external((filingSources[filingCode(item)]||[])[0]||item.mirror,tr('查阅报告','Read report'))}</div>`
 function briefTime(time){
@@ -915,7 +1139,7 @@ function status(){
     delayed?tr('来源核查延迟','Source check delayed'):''
   const label=busy?tr('正在读取公告','Fetching filings'):issue||
     (feedback==='same'?tr('已刷新，公告无变化','Refreshed · No changes'):feedback==='changed'?tr('公告已更新','Filings updated'):'')
-  const note=[label,success].filter(Boolean).join(' · ')
+  const note=[label,mediaPending?'正在读取新闻':newsDelta,success].filter(Boolean).join(' · ')
   const detail=failed.size||backoff?tr('当前记录已保留，稍后自动重试','Keeping available records · Retrying automatically'):
     refreshing?tr('核查期间自动读取进度','Updates appear as each check finishes'):hint
   const markup=`<span class="updates ${busy?'pending':issue?'':'ok'}"><i></i>${esc(note)}</span><span class="interval">${detail}</span>`
@@ -923,8 +1147,9 @@ function status(){
   const button=$('#refresh')
   button.disabled=busy
   button.setAttribute('aria-busy',String(busy))
-  button.title=tr('读取四家公司的最新公开公告摘要','Fetch the latest available summaries for all four companies')
-  $('#refresh span').textContent=busy?tr('读取中','Loading'):failed.size?tr('重试','Retry'):tr('刷新公告','Refresh')
+  sourceClock()
+  button.title=tr('读取全部公司的新闻与公告','Fetch the latest available summaries for all four companies')
+  $('#refresh span').textContent=busy?tr('读取中','Loading'):failed.size?tr('重试','Retry'):tr('刷新动态','Refresh')
 }
 
 function sparkline(rows,color){
@@ -961,11 +1186,18 @@ const formatId=e=>e.code+'/'+e.id
 const filingKinds={...Object.fromEntries(Object.values(reviewed).flat().map(e=>[e.id.slice(9),e.category])),
  '11719642':'重大合同','11719516':'减资','11698193':'减资','11719638':'资金用途'}
 const mediaTypes={contract:['合约与业务进展','Contract coverage'],rights:['配股与融资报道','Rights issue coverage'],trading:['交易状态报道','Trading status coverage'],equity:['股权交易报道','Equity coverage'],results:['业绩相关报道','Earnings coverage'],company:['公司相关报道','Company coverage']}
-let subset=query.get('stock')&&codes.has(query.get('stock'))?current.code:'',kind='all',windowDays=30
+const readingNotes={
+ rights:'报道涉及配股或融资。请核对发行条件、承销安排和最新时间表。',
+ contract:'报道涉及合约或供货。请核对金额上限、履约期及是否属于续约。',
+ equity:'报道涉及股权交易。请核对交易双方、持股变化与成交条件。',
+ results:'报道涉及经营业绩。请核对报告期和同比基数。',
+ trading:'报道涉及交易状态。请以交易所公布的停复牌时间为准。',
+ company:'公司相关报道已收录，具体内容待核对。点击下方来源查看原文。'
+}
+let subset='',kind='all',windowDays=30
 let media=[],mediaState='',contrast=true,mediaPending=false
 let mediaTimer,mediaDue=0,mediaRetries=0,mediaActive
 let archiveState=null
-const focusId=code=>({'0200':'11719010','5216':'11719642','0041':'11718523','0034':'11719638'})[code]
 const byTime=(a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt)
 function disclosures(c){
  const grouped=new Map()
@@ -976,9 +1208,8 @@ function disclosures(c){
    const code=c.code,id=e.id.slice(9),l=ledger[code+'/'+id]
    const tag=filingKinds[id]||e.category
    const ref=l?.[4]||e.mirror&&e.url||''
-   const short=lang==='en'?1:0
-   const title=l?.[short]||e[lang]||category(tag)
-   const description=l?.[short+2]||e[lang]||tr('请按公告编号核对详细内容。','Check the reference for full terms.')
+   const title=l?.[0]||e.zh||category(tag)
+   const description=l?.[2]||e.zh||tr('请按公告编号核对详细内容。','Check the reference for full terms.')
    return {...e,code,category:tag,bursa:ref.match(/ann_id=(\d+)$/)?.[1],type:'filing',title,description,
     precise:!!(l||e.mirror),url:klse(id),record:id}
  }).sort(byTime)
@@ -989,16 +1220,19 @@ function holdings(){
    notes.set(code+'/'+id,{code,id:'report-'+id,type:'news',source,title:tr(zh,en),description:tr(a,b),publishedAt,url,category:'媒体报道',precise:true})
  }
  for(const v of media)for(const item of v.items){
-  const label=tr(...mediaTypes[item.topic])
+  const label=mediaTypes[item.topic][0]
   if(!notes.has(v.code+'/'+item.id))notes.set(v.code+'/'+item.id,{code:v.code,id:'report-'+item.id,type:'news',source:'KLSE Screener',title:codes.get(v.code).symbol+' · '+label,
-    description:tr('根据媒体标题归类。涉及金额、交易状态或生效条件时，请核对公司披露。','Classified by headline. Verify terms, dates and trading status against filings.'),category:'媒体报道',publishedAt:item.publishedAt,url:'https://www.klsescreener.com/v2/news/view/'+item.id})
+    description:readingNotes[item.topic],category:'媒体报道',publishedAt:item.publishedAt,url:'https://www.klsescreener.com/v2/news/view/'+item.id})
  }
  return [...companies.flatMap(disclosures),...notes.values()].sort(byTime)
 }
 // Only reviewed clusters share a row. A new article or separate filing is
 // always visible, even on a date with several stories about one issuer.
 const threads=[
- ['5216','11719642','1844122','1844119','1844100','1844062','1844052','star-ikad-20261218'],
+ ['5216','','1846005','1845990','1845973','1845975'],
+ ['0200','11720363','1844932','1844904','1845075','1844838'],
+ ['0034','11719516','dagang-79620'],
+ ['5216','11719642','1844345','1844122','1844119','1844100','1844062','1844052','star-ikad-20261218'],
  ['0200','11719010','1844090','1844045','1843788','1843780','1843776','edge-830157']
 ]
 function threadOf(e){
@@ -1040,10 +1274,12 @@ function mediaLate(){
 }
 // Poll separately. A succession of filing progress updates must never postpone
 // the next media request. A media outage must never hold the refresh button.
-async function updateMedia(){
+async function updateMedia(manual=false){
  if(mediaPending)return
  clearTimeout(mediaTimer)
  mediaPending=true
+ newsDelta=''
+ const before=new Set(holdings().filter(e=>e.type==='news').map(formatId))
  const controller=new AbortController()
  mediaActive=controller
  const timeout=setTimeout(()=>controller.abort(),12000)
@@ -1063,7 +1299,9 @@ async function updateMedia(){
     if(!old)media.push(v)
     else Object.assign(old,v)
    }
+   const added=holdings().filter(e=>e.type==='news'&&!before.has(formatId(e))).length
    mediaState=applied!==companies.length||media.some(sourceLate)?'delayed':'ok'
+   newsDelta=manual&&mediaState==='ok'?(added?'新增 '+added+' 篇新闻':'新闻无变化'):''
    try{localStorage.setItem(mediaCache,JSON.stringify({publications:media}))}catch{}
  }catch{mediaState='stored'}
  finally{
@@ -1079,17 +1317,127 @@ async function updateMedia(){
    if(changed)displayData();else resources()
  }
 }
+let editionDay='',renderedToday='',newsDelta='',pendingStory=query.get('story')
+let currentEdition,activeHeadline=''
+const selectedDay=()=>editionDay||dayKey(Date.now())
+const two=n=>String(n).padStart(2,'0')
+function dayLabel(day){
+ const [year,m,d]=day.split('-')
+ return year+' 年 '+Number(m)+' 月 '+Number(d)+' 日'
+}
+function sourceClock(){
+ const el=$('#deskCheck')
+ if(!el)return
+ const stamps=media.map(r=>Date.parse(r.checkedAt)).filter(Number.isFinite)
+ const checked=stamps.length?' · '+briefTime(Math.min(...stamps)):''
+ const warning=mediaState==='stored'||mediaLate()
+ const filingGap=failed.size||backoff||companies.some(c=>sourceLate(latest.get(c.code)))
+ const note=$('#deskWarning')
+ if(note)note.textContent=busy||mediaPending?'':warning||filingGap?
+   [warning?'新闻':'',filingGap?'公告':''].filter(Boolean).join('和')+'核查未完成，数字仅计已收录内容。':''
+ el.classList.toggle('problem',warning)
+ const msg=mediaState==='stored'?'新闻未连接，显示已存记录':mediaLate()?'新闻核查延迟':
+   mediaState==='ok'?'新闻核查':mediaPending?'正在读取新闻':'新闻存档'
+ el.textContent=msg+checked
+}
+function dailyDesk(){
+ const today=renderedToday=dayKey(Date.now()),day=selectedDay(),now=day===today
+ const rows=holdings()
+ const edition=currentEdition=editionFor(rows,day,threadOf)
+ const {events}=edition
+ const index=Math.max(0,events.findIndex(e=>formatId(e)===activeHeadline))
+ const lead=edition.lead=events[index]||edition.lead
+ const others=edition.latestByIssuer.filter(e=>e.code!==lead?.code)
+ const stepper=events.length>1?`<div class="day-controls lead-stepper">
+  <button class="day-back" data-step="-1" aria-label="上一件事">${ico('ChevronRight')}</button>
+  <span>${two(index+1)} / ${two(events.length)}</span>
+  <button data-step="1" aria-label="下一件事">${ico('ChevronRight')}</button></div>`:''
+ const noEvents=!events.length
+ const leadCompany=lead?codes.get(lead.code):null
+ const date=lead?stamp(lead.publishedAt):''
+ const type=lead?.type==='news'?(lead.precise?'媒体报道':'新闻索引'):lead?.category
+ const label=now?'今日简报':'简报回顾'
+ const counts=[['events','重要事件','Radio'],['news','媒体报道','BookOpen'],['filing','公司公告','FileText'],['companies','涉及公司','ChartNoAxesColumn']]
+ const dayControls=`<div class="day-controls">
+   <button type="button" class="day-back" data-day="-1" aria-label="前一天" ${day<=dayKey(rows.at(-1).publishedAt)?'disabled':''}>${ico('ChevronRight')}</button>
+   <label class="day-select">${ico('CalendarDays')}<time datetime="${day}">${day.replaceAll('-','.')}</time><input type="date" aria-label="查看指定日期" id="editionDate" max="${today}" min="${dayKey(rows.at(-1).publishedAt)}" value="${day}"></label>
+   <button type="button" class="day-next" data-day="1" aria-label="后一天" ${now?'disabled':''}>${ico('ChevronRight')}</button>
+   ${now?'':'<button class="day-today" data-day="0">今天</button>'}
+  </div>`
+ const headline=lead?`<div class="lead-meta"><b>${leadCompany.symbol} <small>${lead.code}</small></b><span>${esc(type)}</span><time datetime="${esc(lead.publishedAt)}">${noEvents?date:date.slice(11)}</time></div>
+ <h2><button data-open="${esc(formatId(lead))}">${esc(lead.title)}</button></h2>
+ <p class="lead-summary">${esc(lead.title===lead.description?'点击查看披露编号、公告时间与来源。':lead.description)}</p>
+ <div class="lead-actions"><button class="read-lead" data-story="${esc(formatId(lead))}">阅读详情 ${ico('ArrowRight')}</button>
+ ${external(lead.url,lead.type==='news'?lead.source:'查看公告','lead-link')}
+ ${lead.coverage>1?`<button data-daily="related">同一事件 · ${lead.coverage} 篇报道</button>`:''}
+ ${stepper}</div>`:''
+ const metrics=counts.map(([key,text,icon])=>`<button data-daily="${key}" aria-label="${text} ${edition[key].length}，查看列表">
+  ${ico(icon)}<strong>${two(edition[key].length)}</strong><span>${text}</span>${ico('ArrowUpRight')}</button>`).join('')
+ const more=others.map(v=>`<button data-open="${esc(formatId(v))}"><span><b>${codes.get(v.code).symbol}</b>
+ <time datetime="${esc(v.publishedAt)}">${dayKey(v.publishedAt)===day?stamp(v.publishedAt).slice(11):stamp(v.publishedAt).slice(5,10).replace('-','/')}</time></span>
+ <span>${esc(v.title)} ${ico('ArrowUpRight')}</span></button>`).join('')
+ const active=document.activeElement,desk=$('#newsDesk')
+ const restore=desk.contains(active)?['open','story','daily','day','step'].find(k=>k in active.dataset):null
+ desk.innerHTML=`<div class="bulletin">
+  <div class="hero-main">${dateArt(day)}
+   <div class="edition-head"><h1>${ico('Radio')}${label}</h1>${dayControls}<span id="deskCheck"></span></div>
+   <div class="lead-area">
+    ${noEvents?`<div class="quiet-day">${now?'今日':'当日'}暂无新记录${lead?' · 以下为最近进展':''}</div>`:''}
+    ${headline}
+    <p id="deskWarning" role="status"></p>
+   </div>
+  </div>
+  <div class="desk-counts" role="group" aria-label="${dayLabel(day)}收录统计">${metrics}</div>
+ </div>
+ ${more?`<div class="recent-peers"><strong>其他公司<br>最近进展</strong>${more}</div>`:''}`
+ sourceClock()
+ if(restore)[...desk.querySelectorAll('button')].find(b=>b.dataset[restore]===active.dataset[restore])?.focus({preventScroll:true})
+ if(archiveState?.date&&sheet.open&&$('#lookup')){
+   const scrolled=$('#results').scrollTop
+   search()
+   $('#results').scrollTop=scrolled
+ }
+ if(pendingStory&&rows.some(e=>formatId(e)===pendingStory)){
+   const id=pendingStory
+   pendingStory=null
+   openRecord(id)
+ }
+}
+function setEdition(day){
+ const today=dayKey(Date.now())
+ if(!day||day>today||day<dayKey(holdings().at(-1).publishedAt))return dailyDesk()
+ activeHeadline=''
+ editionDay=day===today?'':day
+ dailyDesk()
+}
+function dailyList(mode){
+ const tab=['filing','news','related'].includes(mode)?(mode==='related'?'news':mode):'all'
+ library({tab,date:selectedDay(),mode,cluster:mode==='related'?threadOf(currentEdition.lead):null})
+}
+function recordLink(id){
+ const url=new URL(location.href)
+ url.searchParams.set('story',id)
+ url.searchParams.delete('lang')
+ url.hash=''
+ return url
+}
+function showStory(id){
+ const url=recordLink(id)
+ if(!sheet.open)history.pushState({detail:true},'',url)
+ else if(history.state?.detail)history.replaceState({detail:true},'',url)
+ openRecord(id)
+}
+
+
 function nav(){
- $('#navigation').innerHTML=`<a href="#heading" class="nav-active">${ico('Activity')}${tr('监控总览','Overview')}</a><button data-library>${ico('BookOpen')}${tr('情报中心','Intelligence')}</button><a href="#comparison">${ico('ChartColumnIncreasing')}${tr('财务对比','Financials')}</a><a href="#resources">${ico('Globe2')}${tr('来源中心','Sources')}</a>`
+ $('#navigation').innerHTML=`<a href="#newsDesk" class="nav-active">${ico('Radio')}今日简报</a><a href="#heading">${ico('Activity')}市场总览</a><button data-library>${ico('BookOpen')}${tr('情报中心','Intelligence')}</button><a href="#comparison">${ico('ChartColumnIncreasing')}${tr('财务对比','Financials')}</a><a href="#resources">${ico('Globe2')}${tr('来源中心','Sources')}</a>`
 }
 function eventButton(e,txt){
  return `<button class="source read" data-open="${esc(formatId(e))}">${esc(txt)}</button>`
 }
 function focusNote(){
- const entries=disclosures(current)
- const top=entries[0],spot=entries.find(e=>e.record===focusId(current.code))||top
- const e=Date.parse(top.publishedAt)>Date.parse('2026-12-18T17:29:00+08:00')?top:spot
- $('#focus').innerHTML=`<div class="key"><span class="eyebrow">${ico('TriangleAlert')}${tr('重点跟进','In focus')}</span><p><strong>${current.symbol}</strong>${esc(e.description)}</p>${eventButton(e,tr('事件详情','Details'))}</div>`
+ const e=disclosures(current)[0]
+ $('#focus').innerHTML=`<div class="key"><span class="eyebrow">${ico('TriangleAlert')}最新公告 · ${stamp(e.publishedAt).slice(5,10).replace('-','/')}</span><p><strong>${current.symbol}</strong>${esc(e.description)}</p>${eventButton(e,tr('事件详情','Details'))}</div>`
 }
 function market(){
  const c=current
@@ -1173,7 +1521,9 @@ function pressLinks(e,cluster){
  const links=[]
  if(e.code==='5216'&&e.id==='report-1844122')links.push(external('https://www.klsescreener.com/v2/news/view/1844122',tr('报道副本 · KLSE','KLSE copy')))
  links.push(external(e.url,e.url.includes('klsescreener.com')?tr('报道副本 · KLSE','KLSE copy'):e.source))
- const official=cluster&&filingSources[cluster[1]]?.[0]
+ const id=e.id.slice(7)
+ if(/^\d+$/.test(id)&&!e.url.includes('klsescreener.com')&&id!=='1844122')links.push(external('https://www.klsescreener.com/v2/news/view/'+id,'报道副本 · KLSE'))
+ const official=cluster?.[1]&&(filingSources[cluster[1]]?.[0]||klse(cluster[1]))
  if(official)links.push(external(official,tr('相关公司披露','Related filing')))
  links.push(external(directory(e.code,'news-blogs'),tr('相关报道目录','More coverage')),external(directory(e.code),tr('公司公告目录','Filings index')))
  return '<div class="route-links">'+links.join('')+'</div>'
@@ -1189,7 +1539,7 @@ function resources(){
  $('#resources').innerHTML=`<div class="row"><h2 class="title">${ico('Globe2')}${tr('来源中心','Sources')} <small>${c.symbol} · ${c.code}</small></h2>${selectBox('sourceCompany',tr('来源公司','Source company'),firms().slice(1),current.code)}</div>
  <div class="resource-grid">${links.map(([t,u,n,v,b])=>`<div><b>${t}</b>${external(u,n)}${external(v,b)}</div>`).join('')}</div>
  <div class="source-info">${tr('公告核查','Filings checked')} ${latest.get(c.code)?.checkedAt?stamp(latest.get(c.code).checkedAt):tr('存档','Archive')} · ${tr('新闻索引','Media index')} ${checks?stamp(checks):tr('精选报道','Selected articles')}${mediaState==='stored'?tr(' · 索引未连接',' · Index offline'):mediaLate()?tr(' · 部分延迟',' · Partial delay'):''} · MYT</div>
- <p class="sub">${tr('外站可能要求验证。打开站内详情可查看披露时间、编号、双语摘要与备用链接。媒体报道单独标注。','External sites may request verification. Details include dates, references, bilingual summaries and alternate links. News is labelled separately.')}</p>`
+ <p class="sub">${tr('外站可能要求验证。打开站内详情可查看披露时间、编号、中文摘要与备用链接。媒体报道单独标注。','External sites may request verification. Details include dates, references, bilingual summaries and alternate links. News is labelled separately.')}</p>`
 }
 const sheet=$('#sheet')
 function modal(title,html,back=false){
@@ -1229,21 +1579,34 @@ function showReport(){
 }
 function library(options={}){
  const state=archiveState={code:'',tab:'all',where:'',word:'',days:0,scroll:0,...options}
- modal(tr('情报中心','Intelligence'),`<div class="finder"><input id="lookup" maxlength="120" type="search" autocomplete="off" aria-label="${tr('搜索情报','Search')}" placeholder="${tr('搜索公司、关键词、公告编号','Company, keyword or filing ID')}" value="${esc(state.word)}">
+ const modeLabel={events:'事件汇总',companies:'涉及公司',news:'媒体报道',filing:'公司公告',related:'相关报道',all:'当日动态'}
+ const title=state.date?modeLabel[state.mode]:'情报中心'
+ const period=state.date?`<div class="edition-range"><div class="day-controls">
+  <button class="day-back" data-day="-1" aria-label="前一天" ${state.date<=dayKey(holdings().at(-1).publishedAt)?'disabled':''}>${ico('ChevronRight')}</button>
+  <time>${dayLabel(state.date)}</time><button data-day="1" aria-label="后一天" ${state.date===dayKey(Date.now())?'disabled':''}>${ico('ChevronRight')}</button>
+  <button class="day-today" data-day="0">今天</button></div>
+  <p>${state.mode==='events'?'已核对的同一事件合并展示，未核对的线索单列。':state.mode==='companies'?'每家公司展示当日最新一条，可查看全部进展。':'按马来西亚时间统计当日收录的记录。'}</p></div>`:''
+ modal(title,`${period}<div class="finder"><input id="lookup" maxlength="120" type="search" autocomplete="off" aria-label="${tr('搜索情报','Search')}" placeholder="${tr('搜索公司、关键词、公告编号','Company, keyword or filing ID')}" value="${esc(state.word)}">
  ${selectBox('scope',tr('选择公司','Company'),firms(),state.code)}
  ${selectBox('only',tr('来源类型','Kind'),tabsList(),state.tab)}</div>
  <div class="findstate"><span id="found"></span><button data-all>${tr('重置筛选','Reset')}</button></div>
  <ul id="results"></ul>`)
  search()
  $('#results').scrollTop=state.scroll
- if(!state.where)$('#lookup').focus({preventScroll:true})
+ if(!state.where&&!state.date)$('#lookup').focus({preventScroll:true})
 }
 function search(){
  const s=archiveState
  s.code=$('#scope').value;s.word=$('#lookup').value;s.tab=$('#only').value
- const rows=contentFilter(holdings(),s.code,s.tab,s.where,s.word,s.days)
+ let rows=contentFilter(holdings(),s.code,s.tab,s.where,s.word,s.days)
+ if(s.date)rows=rows.filter(e=>dayKey(e.publishedAt)===s.date)
+ if(s.cluster)rows=rows.filter(e=>threadOf(e)===s.cluster)
+ if(s.mode==='events'||s.mode==='companies')rows=dailyGroups(rows,threadOf,s.mode==='companies')
+
  $('#found').textContent=[s.days?tr('近 '+s.days+' 天',s.days+' days'):'',s.where?category(s.where):'',rows.length+tr(' 条记录',' records')].filter(Boolean).join(' · ')
- $('#results').innerHTML=rows.map(eventRow).join('')||`<li class="blank">${tr('没有符合条件的记录','No matching records')}</li>`
+ $('#results').innerHTML=rows.map(e=>s.mode==='companies'?
+   `<li class="day-firm"><button data-firmnews="${e.code}">${codes.get(e.code).symbol} · ${e.code} ${ico('ArrowRight')}<span>${e.coverage} 篇报道 · ${e.filings} 条公告</span><strong>${esc(e.title)}</strong></button></li>`:
+   eventRow(e.coverage>1?{...e,relatedCount:e.coverage}:e)).join('')||`<li class="blank">${s.date?'当日暂无符合条件的记录':'没有符合条件的记录'}</li>`
  $('#results').scrollTop=0
 }
 
@@ -1280,15 +1643,14 @@ function quarterly(){
 
 
 function render(){
-  document.documentElement.lang=lang==='en'?'en':'zh-CN'
-  document.title='Marketing Stock · '+current.symbol
-  for(const b of document.querySelectorAll('[data-lang]'))b.setAttribute('aria-pressed',String(lang===b.dataset.lang))
-  $('#heading').textContent=tr('市场总览','Market overview')
+  document.title='Marketing Stock · 每日简报 · '+current.symbol
+  $('#heading').textContent='市场总览'
   $('#foot').innerHTML=`<span>${tr('时间均为马来西亚时间（UTC+8）。公告摘要仅供参考，以交易所原文为准。','All times are MYT (UTC+8). Summaries are for information only. Refer to the exchange filings.')}</span>
     <span>${tr('季报截至 2026-09-30 · 净损益含非控股权益','Results through 30 Sep 2026 · Net result includes non-controlling interests')}</span>`
   nav()
   cards()
   status()
+  dailyDesk()
   focusNote()
   quarterly()
   market()
@@ -1299,7 +1661,7 @@ function render(){
 }
 function route(){
   const locationURL = new URL(location.href)
-  locationURL.search='?stock='+current.code+'&lang='+lang
+  locationURL.search='?stock='+current.code
   history.replaceState(null,'',locationURL)
   render()
 }
@@ -1311,17 +1673,30 @@ document.addEventListener('click',e=>{
   if('close' in d)return sheet.close()
   if('back' in d)return library(archiveState)
   if('report' in d)return showReport()
-  if(d.open)return openRecord(d.open)
+  if(d.step){
+    const {lead,events}=currentEdition
+    const next=(events.indexOf(lead)+Number(d.step)+events.length)%events.length
+    activeHeadline=formatId(events[next])
+    return dailyDesk()
+  }
+  if(d.daily)return dailyList(d.daily)
+  if(d.day!==undefined){
+    const delta=Number(d.day)
+    const date=delta?moveDay(selectedDay(),delta):dayKey(Date.now())
+    const mode=sheet.open&&archiveState?.date&&archiveState.mode
+    setEdition(date)
+    if(mode)dailyList(mode==='related'?'news':mode)
+    return
+  }
+  if(d.story||d.open)return showStory(d.story||d.open)
+  if(d.firmnews)return library({code:d.firmnews,date:archiveState.date,mode:'all'})
   if('library' in d||'all' in d)return library()
   if(d.cell)return library({code:d.cell,tab:'filing',where:d.type,days:windowDays})
   if(button.id==='theme'){contrast=!contrast;return chartStyle()}
   if(button.id==='reloadChart')return market()
-  if('reset' in d||d.kind){kind=d.kind||'all';filter='';count=7;timeline();return}
+  if('reset' in d||d.kind){if('reset' in d)subset='';kind=d.kind||'all';filter='';count=7;timeline();return}
   if(d.pick){current=codes.get(d.pick);subset=current.code;kind='all';filter='';count=7;route();if(button.classList.contains('firm'))$('#market').scrollIntoView();return}
-  if(button.dataset.lang){
-    lang=button.dataset.lang
-    route()
-  }else if(button.dataset.code){
+  if(button.dataset.code){
     current=companies.find(c=>c.code===button.dataset.code)
     quarter=4
     subset=current.code
@@ -1348,6 +1723,7 @@ document.addEventListener('click',e=>{
 })
 document.addEventListener('change',e=>{
   const el=e.target
+  if(el.id==='editionDate')return setEdition(el.value)
   if(el.id==='scope'||el.id==='only')return search()
   if(el.id==='windowDays'){windowDays=Number(el.value);return heat()}
   if(el.id==='sourceCompany'){current=codes.get(el.value);subset=el.value;kind='all';filter='';count=7;return route()}
@@ -1362,6 +1738,20 @@ document.addEventListener('change',e=>{
   }
 })
 
+sheet.addEventListener('close',()=>{
+ if(sheet.open)return
+ const url=new URL(location.href)
+ if(url.searchParams.has('story')){
+   if(history.state?.detail)return history.back()
+   url.searchParams.delete('story')
+   history.replaceState(null,'',url)
+ }
+})
+window.addEventListener('popstate',()=>{
+ const key=new URL(location.href).searchParams.get('story')
+ if(key)openRecord(key)
+ else if(sheet.open)sheet.close()
+})
 sheet.addEventListener('input',e=>{if(e.target.id==='lookup')search()})
 sheet.addEventListener('click',e=>{if(e.target===sheet)sheet.close()})
 function validTime(t){
@@ -1404,6 +1794,7 @@ function displayData(){
   const scroll=$('.timeline-list')?.scrollTop||0
   const focus=document.activeElement
   const link=focus?.closest('#timeline [data-open]')?.dataset.open
+  dailyDesk()
   focusNote()
   timeline()
   heat()
@@ -1424,7 +1815,7 @@ async function refresh(manual=false){
   if(busy)return
   clearTimeout(timer)
   busy=true
-  if(manual||!mediaState)void updateMedia()
+  if(manual||!mediaState)void updateMedia(manual)
   feedback=''
   status()
   const initialRead=!latest.size
@@ -1483,10 +1874,12 @@ async function refresh(manual=false){
   }
 }
 function clock(){
+  if(renderedToday&&renderedToday!==dayKey(Date.now())){activeHeadline='';dailyDesk()}
   $('#clock').textContent=calendar.format(new Date()).slice(11)
 }
 function resume(){
   if(document.hidden)return
+  clock()
   if(Date.now()>=mediaDue)void updateMedia()
   if(Date.now()>=due||failed.size||waiting&&Date.now()-lastRead>23000)refresh()
 }
