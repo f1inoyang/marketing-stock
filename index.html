@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0b1018">
   <meta name="color-scheme" content="dark">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; frame-src https://klse.i3investor.com https://www.tradingview-widget.com; connect-src 'self' https://marketing-stock-briefs.f1inoyang.chatgpt.site; script-src 'sha256-D4j0UHYT2pIqSvKM3Rh7pdJwnNyuMoILEYjZrefgcNU='; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; frame-src https://klse.i3investor.com https://www.tradingview-widget.com; connect-src 'self' https://marketing-stock-briefs.f1inoyang.chatgpt.site; script-src 'sha256-6Skk2K0TveiwKiUXvc81CW4QlEeBU/4JM0ya87u39XQ='; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <title>Marketing Stock · 每日市场简报</title>
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSI+CiAgPHBhdGggZD0iTTIgMjRIOUwxNSA4TDIxIDMyTDI3IDE2SDM3IiBzdHJva2U9IiMyOGRiYjkiIHN0cm9rZS13aWR0aD0iNC42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSIzMyIgY3k9IjciIHI9IjMiIGZpbGw9IiMyOGRiYjkiLz4KPC9zdmc+Cg==">
   <style>:root{color-scheme:dark;--page:#0b1018;--panel:#111822;--edge:#243041;--text:#edf4fc;--dim:#9aaac0;--muted:#8597ad;--mint:#2ad8b4;--pink:#ff788d;--gold:#ffba64;--mono:"SF Mono",Menlo,Consolas,monospace;font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;color:var(--text);background:var(--page);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
@@ -537,6 +537,17 @@ const refId=(code,id)=>id.slice(code==='JTPE'?8:9)
 const backgroundOnly=(code,id)=>code==='0010'&&['1846042','1846075'].includes(id)
 
 const issuerRef=c=>c.market==='IDX'?'IDX':c.code
+// Company disclosure directories and financials are different destinations.
+// Keep them tied to a known company, even when the selection comes from a URL.
+function publicDirectory(code,kind='announcement'){
+ const row=companies.find(c=>c.code===code)
+ if(!row)throw Error('Unknown public company')
+ if(code==='JTPE')return kind==='financial-quarter'?idxReports:kind==='news-blogs'?idxNewsHome:idxFilingHome
+ if(kind==='financial-quarter')return 'https://stockanalysis.com/quote/klse/'+row.symbol+'/financials/?p=quarterly'
+ if(kind==='news-blogs')return 'https://www.klsescreener.com/v2/news/stock/'+code+'?filter=company'
+ return code==='0010'?'https://www.iris.com.my/bursa-announcements/':
+  'https://www.insage.com.my/ir/cmn/trps02/BursaAnn_Trps02.aspx?Symbol='+code
+}
 const directoriesFor=c=>c.market==='IDX'?[idxFilingHome,idxNewsHome]:[
   'https://www.klsescreener.com/v2/announcements/stock/'+c.code,
   'https://www.klsescreener.com/v2/news/stock/'+c.code+'?filter=company'
@@ -1757,9 +1768,7 @@ const idxEmbed=()=> 'https://www.tradingview-widget.com/embed-widget/advanced-ch
   style:'1',allow_symbol_change:false,hide_side_toolbar:true,save_image:false,calendar:false,withdateranges:true
 }))
 const marketURL=c=>c.market==='IDX'?idxEmbed():'https://klse.i3investor.com/mqtrader/app/chart/em-stock/'+c.code+'?theme=dark'
-const directory=(code,kind='announcement')=>code==='JTPE'?
- (kind==='news-blogs'?idxNewsHome:kind==='financial-quarter'?idxReports:idxFilingHome):
- 'https://klse.i3investor.com/web/stock/'+kind+'/'+code
+const directory=publicDirectory
 const klse=id=>'https://www.klsescreener.com/v2/announcements/view/'+id
 const filingCode=item=>(item.mirror||item.url||'').match(/\/view\/(\d+)$/)?.[1]||item.id?.slice(9)
 const codes=new Map(companies.map(c=>[c.code,c]))
@@ -2208,7 +2217,7 @@ function linkSet(id,code,finance=false,href=''){
    return '<div class="route-links">'+entries.filter(([u])=>u&&!seen.has(u)&&seen.add(u)).map(([u,n])=>external(u,n)).join('')+'</div>'
  }
 
- const opts=(filingSources[id]||[]).map(u=>external(u,u.includes('insage.com')?tr('公司披露 · InSage','Issuer · InSage'):tr('I3investor 详情','I3investor filing')))
+ const opts=(filingSources[id]||[]).filter(u=>!u.includes('i3investor.com')).map(u=>external(u,tr('公司披露 · InSage','Issuer · InSage')))
  if(code==='0010'&&id==='11183213')opts.unshift(external(financials[code][1].url,'经营主体报表 · 附录第 2 页'))
  opts.push(external(klse(id),tr('KLSE 公告副本','KLSE filing')))
  if(!filingSources[id]?.length)opts.push(external('https://cdn.klsescreener.com/v2/announcements/view/'+id,tr('KLSE 备用线路','KLSE alternate')))
@@ -2225,12 +2234,12 @@ function pressLinks(e,cluster){
  const links=[]
  if(e.code==='5216'&&e.id==='report-1846008')links.push(external('https://www.orientaldaily.com.my/news/business/2026/12/28/873380','同一声明 · 东方日报'))
  if(e.code==='5216'&&e.id==='report-1844122')links.push(external('https://www.klsescreener.com/v2/news/view/1844122',tr('报道副本 · KLSE','KLSE copy')))
- links.push(external(e.url,e.url.includes('klsescreener.com')?tr('报道副本 · KLSE','KLSE copy'):e.source))
+ links.push(external(e.url,e.id==='report-mplus-20261223'?'Mplus 晨报 · 可能需要验证':e.url.includes('klsescreener.com')?tr('报道副本 · KLSE','KLSE copy'):e.source))
  const id=e.id.slice(7)
  if(/^\d+$/.test(id)&&!e.url.includes('klsescreener.com')&&id!=='1844122')links.push(external('https://www.klsescreener.com/v2/news/view/'+id,'报道副本 · KLSE'))
  if(['tmr-20261222-revenue','bt-20261222-revenue','tu-4818442'].includes(id))links.unshift(external('https://theedgemalaysia.com/node/830703','同一事件 · The Edge'))
  const official=cluster?.[1]&&(filingSources[cluster[1]]?.[0]||klse(cluster[1]))
- if(official)links.push(external(official,tr('相关公司披露','Related filing')))
+ if(official&&(!e.id.endsWith('-20261223')||![klse('11720363'),klse('11719251')].includes(official)))links.push(external(official,tr('相关公司披露','Related filing')))
  if(e.id.endsWith('-20261223'))links.unshift(external(klse('11720363'),'原公告 · 配股暂缓'),external(klse('11719251'),'原时间表失效通知'))
  links.push(external(directory(e.code,'news-blogs'),tr('相关报道目录','More coverage')),external(directory(e.code),tr('公司公告目录','Filings index')))
  return '<div class="route-links">'+links.join('')+'</div>'
@@ -2244,8 +2253,8 @@ function resources(){
  ['季报',last?.url||idxFilingHome,'季度报告',idxReports,'财务数据'],
  ['新闻',idxNewsHome,'IDX Channel',idxIssuerNews,'公司动态'],
  ['行情',idxChart,'TradingView',idxPrices,'历史价格']]:[
- ['公告',ann,'KLSE Screener',directory(c.code),'I3investor'],
- ['季报',last?primaryReport(last,c):ann,'最近一期',directory(c.code,'financial-quarter'),'I3investor'],
+ ['公告',ann,'KLSE Screener',directory(c.code),'公司公告目录'],
+ ['季报',last?primaryReport(last,c):ann,'最近一期',directory(c.code,'financial-quarter'),'季度数据'],
  ['新闻',news,'公司新闻','https://www.klsescreener.com/v2/stocks/view/'+c.code,'公司资料'],
  ['行情','https://www.tradingview.com/symbols/MYX-'+c.symbol+'/','TradingView','https://www.thestar.com.my/business/marketwatch/stocks?qcounter='+c.symbol,'The Star']]
  const checks=media.find(v=>v.code===c.code)?.checkedAt
